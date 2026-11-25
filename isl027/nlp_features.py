@@ -26,6 +26,7 @@ def extract_top_keywords(text: str, top_n: int = 8) -> str:
         result += f"- **{word.capitalize()}** (appears {count} times)\n"
     return result
 
+# Visualization: keyword frequency bar chart shown in the UI.
 def create_keyword_chart(text: str):
     """Generates a dark-themed bar chart for the top keywords in the JD."""
     top_words = Counter(get_filtered_words(text)).most_common(7)
@@ -50,6 +51,7 @@ def create_keyword_chart(text: str):
     plt.tight_layout()
     return fig
 
+# Visualization: matched vs missing skills pie chart.
 def create_skill_gap_chart(matched: List[str], missing: List[str]):
     """Generates a pie chart visually showing the ratio of matched vs missing skills."""
     if not matched and not missing:
@@ -72,6 +74,7 @@ def create_skill_gap_chart(matched: List[str], missing: List[str]):
     plt.tight_layout()
     return fig
 
+# Visualization: candidate comparison bar chart; the top three are highlighted in green.
 def create_comparison_chart(candidate_names: List[str], scores: List[float], top_n: int = 3):
     """
     Generates a bar chart comparing multiple candidates.
@@ -239,6 +242,7 @@ def generate_interview_questions(matched_skills: List[str], max_skills: int = 6)
             result += f"- **{display_name.capitalize()}**: {question}\n"
     return result
 
+# Heuristic job authenticity check: flags known scam keywords and free email domains.
 def detect_fake_job(jd_text: str) -> str:
     jd_lower = jd_text.lower()
     red_flags = []
@@ -271,6 +275,7 @@ def detect_fake_job(jd_text: str) -> str:
     result += "\n\n*Note: Always verify the company independently.*"
     return result
 
+# Rule-based ATS compatibility score with fixed deductions.
 def check_ats_compatibility(cv_text: str, missing_skills: List[str], matched_skills: List[str]) -> str:
     score = 100
     issues = []

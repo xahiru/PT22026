@@ -10,6 +10,7 @@ from sentence_transformers import SentenceTransformer, util
 os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["TRANSFORMERS_OFFLINE"] = "1"
 
+# Pre-trained SentenceTransformer model, loaded from the local cache (inference only).
 MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
 # Predefined skill dictionary for keyword extraction
@@ -101,6 +102,7 @@ def extract_text_from_pdf(path: str) -> str:
     return text
 
 
+# Scores CV vs JD using model embeddings plus rule-based skill matching.
 def analyze_match(cv_text: str, jd_text: str) -> Dict:
     """
     Compares the CV and Job Description to calculate a reliable match score.
@@ -112,10 +114,12 @@ def analyze_match(cv_text: str, jd_text: str) -> Dict:
     if not cv_text or not jd_text:
         raise ValueError("Both CV and Job Description are required.")
 
+    # Loads the cached model (inference only; no training).
     model = load_model()
     
     # 1. Semantic Similarity (Contextual meaning)
     # Encode both texts into dense vectors and calculate cosine similarity
+    # Inference: encode both texts into sentence embeddings and compare them with cosine similarity.
     cv_emb = model.encode(cv_text, convert_to_tensor=True, normalize_embeddings=True)
     jd_emb = model.encode(jd_text, convert_to_tensor=True, normalize_embeddings=True)
     raw_similarity = float(util.cos_sim(cv_emb, jd_emb)[0][0])
@@ -125,6 +129,7 @@ def analyze_match(cv_text: str, jd_text: str) -> Dict:
     cv_skills = set(extract_skills(cv_text))
     jd_skills = set(extract_skills(jd_text))
     
+    # Skill matching: matched skills are shared by CV and JD; missing skills are JD-only.
     matched_skills = sorted(cv_skills & jd_skills)
     missing_skills = sorted(jd_skills - cv_skills)
     

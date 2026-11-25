@@ -194,6 +194,8 @@ def run_cover_letter(cv_text: str, jd_text: str, skills_text: str) -> str:
     except Exception as error:
         return f"Could not generate the cover letter: {error}"
 
+# Theme: Gradio's built-in Soft theme (blue/slate); light/dark appearance is managed
+# by Gradio itself - there is no custom dark/light toggle in this code.
 theme = gr.themes.Soft(primary_hue="blue", secondary_hue="slate")
 
 # Build the main UI
@@ -212,7 +214,9 @@ with gr.Blocks(title="Resume Optimization System") as demo:
                         jd_text = gr.Textbox(label="Job Description", lines=6, placeholder="Paste the target job description here...")
                         
                     with gr.Row():
+                        # UI button: Analyze Match (its click handler is registered below).
                         btn = gr.Button("Analyze Match", variant="primary", size="lg")
+                        # UI button: Clear (resets the 12 output components only).
                         stop1 = gr.Button("Clear", variant="secondary", size="lg")
 
                 with gr.Column(scale=1):
@@ -246,11 +250,13 @@ with gr.Blocks(title="Resume Optimization System") as demo:
                     with gr.Accordion("Document Preview (Highlighted Skills)", open=False):
                         out_highlight = gr.Markdown()
 
+            # Event handler: Analyze Match -> run_analysis() mapped to the 12 output components.
             event1 = btn.click(
                 fn=run_analysis, 
                 inputs=[cv_text, jd_text, cv_file], 
                 outputs=[out_score, out_matched, out_missing, out_gap_chart, out_scam, out_ats, out_keywords, out_keyword_chart, out_questions, out_feedback, out_learning, out_highlight]
             )
+            # Event handler: Clear -> blank values; the input fields are left unchanged.
             stop1.click(fn=lambda: ("", "", "", None, "", "", "", None, "", "", "", ""), inputs=None, outputs=[out_score, out_matched, out_missing, out_gap_chart, out_scam, out_ats, out_keywords, out_keyword_chart, out_questions, out_feedback, out_learning, out_highlight])
 
         # --- TAB 2: Cover Letter Generator ---
@@ -258,24 +264,29 @@ with gr.Blocks(title="Resume Optimization System") as demo:
             with gr.Row():
                 with gr.Column(scale=1):
                     with gr.Group():
+                        # Letter details: inputs for the resume, job description and optional skills.
                         gr.Markdown("### Letter Details")
                         cl_cv = gr.Textbox(label="Resume Text", lines=5)
                         cl_jd = gr.Textbox(label="Job Description", lines=5)
                         cl_skills = gr.Textbox(label="Key Skills to Highlight (comma separated)", lines=2, placeholder="e.g., Python, SQL, Machine Learning")
                         
                         with gr.Row():
+                            # UI button: Generate Letter (its click handler is registered below).
                             cl_btn = gr.Button("Generate Letter", variant="primary", size="lg")
+                            # UI button: Clear (resets the generated letter only).
                             stop2 = gr.Button("Clear", variant="secondary", size="lg")
                 
                 with gr.Column(scale=1):
                     with gr.Group():
                         cl_output = gr.Textbox(label="Generated Cover Letter Draft", lines=16)
             
+            # Event handler: Generate Letter -> run_cover_letter() (template-based, no LLM).
             event2 = cl_btn.click(
                 fn=run_cover_letter, 
                 inputs=[cl_cv, cl_jd, cl_skills], 
                 outputs=[cl_output]
             )
+            # Event handler: Clear -> resets the letter output.
             stop2.click(fn=lambda: ("",), inputs=None, outputs=[cl_output])
 
         # --- TAB 3: Recruiter Mode (Batch Compare) ---
@@ -288,7 +299,9 @@ with gr.Blocks(title="Resume Optimization System") as demo:
                     
                     
                     with gr.Row():
+                        # UI button: Compare Candidates (its click handler is registered below).
                         batch_btn = gr.Button("Compare Candidates", variant="primary", size="lg")
+                        # UI button: Clear (resets the chart and ranking table).
                         stop3 = gr.Button("Clear", variant="secondary", size="lg")
                 
                 with gr.Column(scale=2):
@@ -305,7 +318,9 @@ with gr.Blocks(title="Resume Optimization System") as demo:
                         )
 
             # Updated to only take JD and Files as inputs (no slider)
+            # Event handler: Compare Candidates -> run_batch_analysis() -> chart + ranking table.
             batch_btn.click(fn=run_batch_analysis, inputs=[batch_jd, batch_files], outputs=[batch_chart, batch_table])
+            # Event handler: Clear -> empty chart and empty DataFrame; inputs stay unchanged.
             stop3.click(fn=lambda: (None, pd.DataFrame()), inputs=None, outputs=[batch_chart, batch_table])
 
 if __name__ == "__main__":
