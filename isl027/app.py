@@ -197,8 +197,7 @@ def run_cover_letter(cv_text: str, jd_text: str, skills_text: str) -> str:
 theme = gr.themes.Soft(primary_hue="blue", secondary_hue="slate")
 
 # Build the main UI
-with gr.Blocks(theme=theme, title="Resume Optimization System") as demo:
-    
+with gr.Blocks(title="Resume Optimization System") as demo:
     gr.Markdown("# Resume Optimization System\n**Advanced NLP Analysis for Job Seekers and Professionals**")
     
     with gr.Tabs():
@@ -310,8 +309,10 @@ with gr.Blocks(theme=theme, title="Resume Optimization System") as demo:
             stop3.click(fn=lambda: (None, pd.DataFrame()), inputs=None, outputs=[batch_chart, batch_table])
 
 if __name__ == "__main__":
-    def open_browser():
-        webbrowser.open_new("http://127.0.0.1:7860")
-    
-    threading.Timer(2, open_browser).start()
-    demo.launch(server_name="127.0.0.1", server_port=7860)
+    demo.launch(
+        server_name="127.0.0.1",
+        server_port=8080,
+        theme=theme,
+        inbrowser=True,
+        share=False
+    )
