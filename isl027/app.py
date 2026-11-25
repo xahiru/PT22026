@@ -195,7 +195,7 @@ def run_cover_letter(cv_text: str, jd_text: str, skills_text: str) -> str:
         return f"Could not generate the cover letter: {error}"
 
 # Theme: Gradio's built-in Soft theme (blue/slate); light/dark appearance is managed
-# by Gradio itself - there is no custom dark/light toggle in this code.
+# cm1 by Gradio itself - there is no custom dark/light toggle in this code.
 theme = gr.themes.Soft(primary_hue="blue", secondary_hue="slate")
 
 # Build the main UI
