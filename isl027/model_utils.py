@@ -119,7 +119,7 @@ def analyze_match(cv_text: str, jd_text: str) -> Dict:
     
     # 1. Semantic Similarity (Contextual meaning)
     # Encode both texts into dense vectors and calculate cosine similarity
-    # Inference: encode both texts into sentence embeddings and compare them with cosine similarity.
+    # JR Inference: encode both texts into sentence embeddings and compare them with cosine similarity.
     cv_emb = model.encode(cv_text, convert_to_tensor=True, normalize_embeddings=True)
     jd_emb = model.encode(jd_text, convert_to_tensor=True, normalize_embeddings=True)
     raw_similarity = float(util.cos_sim(cv_emb, jd_emb)[0][0])
