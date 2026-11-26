@@ -93,6 +93,7 @@ def run_analysis(cv_text: str, jd_text: str, cv_file) -> tuple:
     except Exception as e:
         return f"Error: {str(e)}", "", "", None, "", "", "", None, "", "", "", ""
 
+# Recruiter Mode candidate selection RM select.
 def run_batch_analysis(jd_text: str, files: list):
     """
     Handles multiple CVs for Recruiter Mode.
@@ -100,7 +101,10 @@ def run_batch_analysis(jd_text: str, files: list):
     """
     if not jd_text or not files:
         return None, pd.DataFrame([["Error", "Please provide JD and at least one CV", "", "", ""]], columns=["Candidate", "Score", "Details", "Level", "Status"])
-    
+     
+     ##if len(files) > 10:
+        ##raise gr.Error("Maximum 10 resumes are allowed.")
+        
     results = []
     names = []
     scores = []
@@ -203,7 +207,7 @@ with gr.Blocks(title="Resume Optimization System") as demo:
     gr.Markdown("# Resume Optimization System\n**Advanced NLP Analysis for Job Seekers and Professionals**")
     
     with gr.Tabs():
-        # --- TAB 1: Resume Analyzer ---
+        # --- TAB 1:RA Resume Analyzer ---
         with gr.TabItem("Resume Analyzer"):
             with gr.Row():
                 with gr.Column(scale=1):
@@ -259,7 +263,7 @@ with gr.Blocks(title="Resume Optimization System") as demo:
             # Event handler: Clear -> blank values; the input fields are left unchanged.
             stop1.click(fn=lambda: ("", "", "", None, "", "", "", None, "", "", "", ""), inputs=None, outputs=[out_score, out_matched, out_missing, out_gap_chart, out_scam, out_ats, out_keywords, out_keyword_chart, out_questions, out_feedback, out_learning, out_highlight])
 
-        # --- TAB 2: Cover Letter Generator ---
+        # --- TAB 2:CVG Cover Letter Generator ---
         with gr.TabItem("Cover Letter Generator"):
             with gr.Row():
                 with gr.Column(scale=1):
@@ -289,7 +293,7 @@ with gr.Blocks(title="Resume Optimization System") as demo:
             # Event handler: Clear -> resets the letter output.
             stop2.click(fn=lambda: ("",), inputs=None, outputs=[cl_output])
 
-        # --- TAB 3: Recruiter Mode (Batch Compare) ---
+        # --- TAB 3:RC Recruiter Mode (Batch Compare) ---
         with gr.TabItem("Recruiter Mode"):
             gr.Markdown("### Batch Candidate Analysis\nUpload multiple PDF resumes against a single Job Description. The system will automatically rank all candidates and highlight the top matches.")
             with gr.Row():
