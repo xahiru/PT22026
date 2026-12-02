@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Alex Morgan | Software Engineer</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #e9edf2;
+    color: #263449;
+    line-height: 1.65;
+    padding: 35px 15px;
+}
+
+.resume {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    background: white;
+    box-shadow: 0 12px 40px rgba(20, 35, 55, 0.12);
+    overflow: hidden;
+}
+
+/* LEFT SIDEBAR */
+
+.sidebar {
+    background: #172b46;
+    color: #e8eef6;
+    padding: 42px 30px;
+}
+
+.profile {
+    text-align: center;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #40516a;
+}
+
+.avatar {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: #294767;
+    border: 3px solid #6da8b5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    font-size: 35px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.profile h1 {
+    font-size: 25px;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+}
+
+.profile p {
+    color: #9fc5d1;
+    font-size: 13px;
+    margin-top: 9px;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.side-section {
+    margin-top: 30px;
+}
+
+.side-title {
+    color: #80bdc9;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 17px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #40516a;
+}
+
+.contact-item {
+    margin-bottom: 13px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.contact-item strong {
+    display: block;
+    color: white;
+    font-size: 12px;
+    margin-bottom: 2px;
+}
+
+.skill-group {
+    margin-bottom: 16px;
+}
+
+.skill-group h4 {
+    color: white;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.skill-group p {
+    color: #bdc9d7;
+    font-size: 12.5px;
+    line-height: 1.9;
+}
+
+.language {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+}
+
+.language span:last-child {
+    color: #9fc5d1;
+    text-align: right;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    padding: 45px 43px;
+}
+
+.main-header {
+    padding-bottom: 23px;
+    border-bottom: 3px solid #dce8ec;
+    margin-bottom: 28px;
+}
+
+.main-header h2 {
+    color: #172b46;
+    font-size: 27px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.main-header p {
+    color: #63818c;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.section {
+    margin-bottom: 30px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #172b46;
+    font-size: 17px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 17px;
+}
+
+.section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #dce5eb;
+}
+
+.section p {
+    font-size: 13.5px;
+    color: #536276;
+}
+
+.entry {
+    margin-bottom: 20px;
+    padding-left: 15px;
+    border-left: 2px solid #77aeba;
+}
+
+.entry h3 {
+    font-size: 15px;
+    color: #1d354f;
+}
+
+.entry .company {
+    color: #518998;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 3px 0;
+}
+
+.entry .date {
+    color: #8b98a6;
+    font-size: 11.5px;
+    margin-bottom: 7px;
+}
+
+.entry ul {
+    padding-left: 18px;
+    margin-top: 7px;
+}
+
+.entry li {
+    font-size: 12.5px;
+    color: #536276;
+    margin-bottom: 4px;
+}
+
+.education-degree {
+    color: #526479;
+    font-size: 13px;
+}
+
+.project-tech {
+    color: #518998 !important;
+    font-size: 11.5px !important;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.education {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.education .year {
+    color: #64828e;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+footer {
+    background: #f5f7fa;
+    color: #7d8998;
+    padding: 16px;
+    text-align: center;
+    font-size: 11px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 720px) {
+    body {
+        padding: 10px;
+    }
+
+    .resume {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        padding: 30px;
+    }
+
+    .main {
+        padding: 30px 24px;
+    }
+
+    .education {
+        flex-direction: column;
+        gap: 2px;
+    }
+}
+
+/* PRINT DESIGN */
+
+@media print {
+    body {
+        padding: 0;
+        background: white;
+    }
+
+    .resume {
+        max-width: 100%;
+        box-shadow: none;
+    }
+
+    .sidebar {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .resume, .section, .entry {
+        break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="resume">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="profile">
+        <div class="avatar">AM</div>
+
+        <h1>Alex Morgan</h1>
+
+        <p>Software Engineer</p>
+    </div>
+
+    <section class="side-section">
+        <h2 class="side-title">Contact</h2>
+
+        <div class="contact-item">
+            <strong>Email</strong>
+            alex.morgan@example.com
+        </div>
+
+        <div class="contact-item">
+            <strong>Phone</strong>
+            +1 202-555-0147
+        </div>
+
+        <div class="contact-item">
+            <strong>Location</strong>
+            Northbridge, USA
+        </div>
+
+        <div class="contact-item">
+            <strong>Portfolio</strong>
+            alexmorgan.example.com
+        </div>
+    </section>
+
+    <section class="side-section">
+        <h2 class="side-title">Technical Skills</h2>
+
+        <div class="skill-group">
+            <h4>Programming Languages</h4>
+            <p>C · C++ · Python · Java · JavaScript · SQL</p>
+        </div>
+
+        <div class="skill-group">
+            <h4>Frameworks</h4>
+            <p>React · Node.js · Express · Django</p>
+        </div>
+
+        <div class="skill-group">
+            <h4>Databases</h4>
+            <p>MySQL · PostgreSQL · MongoDB</p>
+        </div>
+
+        <div class="skill-group">
+            <h4>Developer Tools</h4>
+            <p>Git · GitHub · Linux · Docker · Postman</p>
+        </div>
+
+        <div class="skill-group">
+            <h4>Core Competencies</h4>
+            <p>OOP · REST APIs · Data Structures · Algorithms · Database Design · Software Testing</p>
+        </div>
+    </section>
+
+    <section class="side-section">
+        <h2 class="side-title">Languages</h2>
+
+        <div class="language">
+            <span>English</span>
+            <span>Professional</span>
+        </div>
+
+        <div class="language">
+            <span>Bengali</span>
+            <span>Native</span>
+        </div>
+
+        <div class="language">
+            <span>Mandarin</span>
+            <span>Intermediate</span>
+        </div>
+
+        <div class="language">
+            <span>Japanese</span>
+            <span>Beginner</span>
+        </div>
+    </section>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <div class="main-header">
+        <h2>Curriculum Vitae</h2>
+        <p>Software Engineering | Backend Development | Web Technologies</p>
+    </div>
+
+    <section class="section">
+        <h2 class="section-title">Professional Summary</h2>
+
+        <p>
+            Software Engineer with a strong foundation in computer
+            science, object-oriented programming, backend development,
+            and database management. Experienced in developing
+            academic and industry-based software solutions through
+            collaborative projects and practical development
+            assignments. Interested in scalable applications,
+            clean code architecture, software testing, and
+            continuous technical improvement.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Work Experience</h2>
+
+        <div class="entry">
+            <h3>Junior Software Developer Intern</h3>
+            <p class="company">CedarStack Software Studio</p>
+            <p class="date">January 2026 – May 2026</p>
+
+            <ul>
+                <li>Developed backend features using Python and Django.</li>
+                <li>Designed relational database structures and SQL queries.</li>
+                <li>Implemented REST API endpoints and input validation.</li>
+                <li>Participated in debugging and application testing.</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <h3>Web Development Intern</h3>
+            <p class="company">ByteNest Digital Solutions</p>
+            <p class="date">June 2025 – September 2025</p>
+
+            <ul>
+                <li>Built responsive web interfaces using HTML, CSS and JavaScript.</li>
+                <li>Integrated frontend components with backend APIs.</li>
+                <li>Worked with React and basic application state management.</li>
+                <li>Collaborated with developers to improve usability.</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <h3>Software Engineering Trainee</h3>
+            <p class="company">LoopLine Technology Works</p>
+            <p class="date">January 2025 – April 2025</p>
+
+            <ul>
+                <li>Implemented programming exercises and modules in C and C++.</li>
+                <li>Practiced object-oriented programming and data structures.</li>
+                <li>Assisted with debugging and code review activities.</li>
+                <li>Used Git for version control and team collaboration.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Selected Projects</h2>
+
+        <div class="entry">
+            <h3>Inventory Management REST API</h3>
+            <p>
+                Designed a backend application for inventory tracking,
+                product management, user authentication and database
+                operations.
+            </p>
+            <p class="project-tech">
+                Python · Django · PostgreSQL · REST API
+            </p>
+        </div>
+
+        <div class="entry">
+            <h3>Campus Event Management Platform</h3>
+            <p>
+                Developed a web application for managing campus events,
+                participant registrations and event information.
+            </p>
+            <p class="project-tech">
+                React · Node.js · Express · MySQL
+            </p>
+        </div>
+
+        <div class="entry">
+            <h3>File Indexing and Search Utility</h3>
+            <p>
+                Created a command-line utility for organizing and
+                searching files using efficient data structures
+                and file handling techniques.
+            </p>
+            <p class="project-tech">
+                C++ · STL · File Handling · Algorithms
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Education</h2>
+
+        <div class="entry">
+            <div class="education">
+                <div>
+                    <h3>Bachelor of Science in Computer Science</h3>
+                    <p class="education-degree">
+                        Westbridge Institute of Technology
+                    </p>
+                </div>
+
+                <span class="year">2022–2026</span>
+            </div>
+        </div>
+
+        <div class="entry">
+            <div class="education">
+                <div>
+                    <h3>Higher Secondary Certificate</h3>
+                    <p class="education-degree">
+                        Northbridge Science College
+                    </p>
+                </div>
+
+                <span class="year">2020–2022</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Professional Strengths</h2>
+
+        <p>
+            Analytical Problem Solving · Team Collaboration ·
+            Technical Documentation · Software Debugging ·
+            Continuous Learning · Communication
+        </p>
+    </section>
+
+</main>
+</div>
+
+<footer>
+    Academic Homework 3 — Fictional CV Profile and Organizations
+</footer>
+
+</body>
+</html>
