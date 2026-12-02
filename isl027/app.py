@@ -263,7 +263,7 @@ with gr.Blocks(title="Resume Optimization System") as demo:
             # Event handler: Clear -> blank values; the input fields are left unchanged.
             stop1.click(fn=lambda: ("", "", "", None, "", "", "", None, "", "", "", ""), inputs=None, outputs=[out_score, out_matched, out_missing, out_gap_chart, out_scam, out_ats, out_keywords, out_keyword_chart, out_questions, out_feedback, out_learning, out_highlight])
 
-        # --- TAB 2:CVG Cover Letter Generator ---
+        # --- TAB 2:CLG Cover Letter Generator ---
         with gr.TabItem("Cover Letter Generator"):
             with gr.Row():
                 with gr.Column(scale=1):
@@ -293,7 +293,7 @@ with gr.Blocks(title="Resume Optimization System") as demo:
             # Event handler: Clear -> resets the letter output.
             stop2.click(fn=lambda: ("",), inputs=None, outputs=[cl_output])
 
-        # --- TAB 3:RC Recruiter Mode (Batch Compare) ---
+        # --- TAB 3:RM Recruiter Mode (Batch Compare) ---
         with gr.TabItem("Recruiter Mode"):
             gr.Markdown("### Batch Candidate Analysis\nUpload multiple PDF resumes against a single Job Description. The system will automatically rank all candidates and highlight the top matches.")
             with gr.Row():
