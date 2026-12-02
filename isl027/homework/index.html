@@ -1,11 +1,23 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daniel Tan | Software Engineer CV</title>
+    <meta name="description" content="Fictional Software Engineer CV for Academic Homework 3">
+    <title>Daniel Tan | Software Engineer</title>
 
     <style>
+        :root {
+            --navy: #142b43;
+            --navy-light: #203d59;
+            --teal: #42a6a2;
+            --text: #26384b;
+            --muted: #68798a;
+            --line: #e3eaf0;
+            --light: #f3f7fa;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -14,251 +26,337 @@
 
         body {
             font-family: "Segoe UI", Arial, sans-serif;
-            background: #eef2f7;
-            color: #243447;
-            line-height: 1.6;
-            padding: 30px 14px;
+            background: #e9eef3;
+            color: var(--text);
+            line-height: 1.65;
+            padding: 35px 16px;
         }
 
         .resume {
-            max-width: 1100px;
+            max-width: 1120px;
             margin: auto;
             display: grid;
-            grid-template-columns: 320px 1fr;
-            background: #ffffff;
-            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.08);
+            grid-template-columns: 305px 1fr;
+            background: white;
+            box-shadow: 0 15px 45px rgba(20, 43, 67, 0.12);
+            border-radius: 8px;
             overflow: hidden;
-            border-radius: 10px;
         }
 
+        /* SIDEBAR */
+
         .sidebar {
-            background: linear-gradient(180deg, #10233b, #183b5b);
-            color: #eef5fb;
+            background: linear-gradient(160deg, var(--navy), #1d405d);
+            color: #eaf1f7;
             padding: 38px 28px;
         }
 
-        .profile-box {
+        .profile {
             text-align: center;
-            border-bottom: 1px solid rgba(255,255,255,0.18);
-            padding-bottom: 24px;
-            margin-bottom: 26px;
+            padding-bottom: 26px;
+            border-bottom: 1px solid rgba(255,255,255,.17);
         }
 
         .avatar {
-            width: 95px;
-            height: 95px;
-            margin: 0 auto 16px;
+            width: 100px;
+            height: 100px;
+            border: 3px solid var(--teal);
             border-radius: 50%;
-            background: #2b5b80;
+            margin: 0 auto 18px;
             display: flex;
             align-items: center;
             justify-content: center;
+            background: #294c68;
+            color: white;
             font-size: 32px;
-            font-weight: bold;
-            border: 3px solid #86b7c8;
+            font-weight: 700;
+            letter-spacing: 2px;
         }
 
-        .profile-box h1 {
-            font-size: 27px;
-            margin-bottom: 6px;
+        .profile h1 {
+            font-size: 25px;
+            letter-spacing: .5px;
         }
 
-        .profile-box p {
+        .profile .role {
+            color: #8dd0ce;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 7px;
+        }
+
+        .sidebar-section {
+            margin-top: 28px;
+        }
+
+        .sidebar-title {
+            color: #82c9c8;
             font-size: 13px;
             text-transform: uppercase;
-            letter-spacing: 1.2px;
-            color: #bcd6e5;
-        }
-
-        .side-section {
-            margin-bottom: 28px;
-        }
-
-        .side-section h2 {
-            font-size: 14px;
-            color: #8ec6d8;
-            text-transform: uppercase;
-            letter-spacing: 1.6px;
-            margin-bottom: 14px;
-            padding-bottom: 6px;
-            border-bottom: 1px solid rgba(255,255,255,0.16);
-        }
-
-        .side-section p,
-        .side-section li,
-        .side-section div {
-            font-size: 13px;
-            color: #e2edf5;
+            letter-spacing: 1.7px;
+            padding-bottom: 9px;
+            border-bottom: 1px solid rgba(255,255,255,.17);
+            margin-bottom: 15px;
         }
 
         .contact-item {
-            margin-bottom: 12px;
+            margin-bottom: 13px;
+            font-size: 12.5px;
+            overflow-wrap: anywhere;
+            color: #d6e2ec;
         }
 
         .contact-item strong {
             display: block;
-            color: #ffffff;
+            color: white;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+        }
+
+        .skill-group {
+            margin-bottom: 16px;
+        }
+
+        .skill-group h3 {
             font-size: 12px;
-            margin-bottom: 3px;
-        }
-
-        .skill-block {
-            margin-bottom: 14px;
-        }
-
-        .skill-block strong {
-            display: block;
+            color: white;
             margin-bottom: 5px;
-            color: #ffffff;
-            font-size: 13px;
+        }
+
+        .skill-group p {
+            color: #d0dce7;
+            font-size: 12px;
+            line-height: 1.9;
         }
 
         .language-item {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 9px;
-            gap: 10px;
+            gap: 8px;
+            margin-bottom: 11px;
+            font-size: 12px;
         }
 
+        .language-item span:last-child {
+            color: #8dd0ce;
+            text-align: right;
+        }
+
+        /* MAIN CONTENT */
+
         .main {
-            padding: 42px 40px;
+            padding: 43px 42px;
         }
 
         .main-header {
+            padding-bottom: 22px;
+            border-bottom: 3px solid var(--line);
             margin-bottom: 28px;
-            padding-bottom: 16px;
-            border-bottom: 3px solid #e3ebf3;
+        }
+
+        .main-header .eyebrow {
+            color: var(--teal);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
         .main-header h2 {
-            font-size: 28px;
-            color: #16324c;
-            margin-bottom: 4px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            font-size: 29px;
+            color: var(--navy);
+            letter-spacing: 1.3px;
+            margin: 5px 0;
         }
 
         .main-header p {
-            color: #6b7c8f;
-            font-size: 14px;
+            color: var(--muted);
+            font-size: 13px;
         }
 
         .section {
-            margin-bottom: 28px;
+            margin-bottom: 29px;
         }
 
-        .section-title {
-            font-size: 17px;
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--navy);
+            font-size: 16px;
             text-transform: uppercase;
-            color: #173450;
-            margin-bottom: 14px;
-            padding-bottom: 6px;
-            border-bottom: 2px solid #e8eef4;
-            letter-spacing: 0.8px;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .section-heading::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--line);
         }
 
         .summary {
-            font-size: 14px;
-            color: #4b5f73;
+            color: #536579;
+            font-size: 13px;
             text-align: justify;
         }
 
         .entry {
-            margin-bottom: 20px;
-            padding-left: 14px;
-            border-left: 3px solid #6fa4b5;
+            position: relative;
+            padding-left: 16px;
+            border-left: 2px solid #9accca;
+            margin-bottom: 21px;
         }
 
         .entry h3 {
-            font-size: 16px;
-            color: #18314d;
-            margin-bottom: 3px;
+            color: #203a55;
+            font-size: 14px;
+            margin-bottom: 2px;
         }
 
-        .entry .sub {
-            color: #4d8a9a;
-            font-weight: 600;
-            font-size: 13px;
-            margin-bottom: 4px;
+        .organization {
+            color: #348c8b;
+            font-size: 12.5px;
+            font-weight: 650;
         }
 
-        .entry .date {
-            color: #7d8c9c;
-            font-size: 12px;
-            margin-bottom: 8px;
+        .date {
+            color: #8794a1;
+            font-size: 11px;
+            margin: 3px 0 7px;
         }
 
         .entry p {
-            font-size: 13.5px;
-            color: #55687b;
+            color: #586a7c;
+            font-size: 12.5px;
         }
 
         .entry ul {
             padding-left: 18px;
-            margin-top: 8px;
+            margin-top: 7px;
         }
 
         .entry li {
-            font-size: 13px;
-            color: #55687b;
+            color: #586a7c;
+            font-size: 12px;
             margin-bottom: 4px;
         }
 
-        .highlight {
-            color: #4d8a9a;
-            font-weight: 600;
-            font-size: 12px;
+        .tech {
+            color: #368e8d !important;
+            font-size: 11.5px !important;
+            font-weight: 650;
+            margin-top: 6px;
+        }
+
+        .award {
+            display: inline-block;
+            background: #edf6f5;
+            color: #287a79;
+            border-radius: 3px;
+            padding: 3px 8px;
+            font-size: 10px;
+            font-weight: 700;
             margin-top: 5px;
         }
 
-        .footer-note {
-            text-align: center;
-            padding: 14px;
-            font-size: 12px;
-            color: #748394;
-            background: #f7f9fb;
+        .education-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
         }
 
-        @media (max-width: 780px) {
+        .education-year {
+            color: #66818c;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .footer {
+            text-align: center;
+            color: #7c8996;
+            background: #f4f7f9;
+            padding: 14px;
+            font-size: 10px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 760px) {
+            body {
+                padding: 10px;
+            }
+
             .resume {
                 grid-template-columns: 1fr;
             }
 
-            .main {
-                padding: 28px 24px;
+            .sidebar {
+                padding: 30px 25px;
             }
 
-            .sidebar {
-                padding: 30px 24px;
+            .main {
+                padding: 30px 23px;
+            }
+
+            .main-header h2 {
+                font-size: 23px;
             }
         }
 
+        @media (max-width: 420px) {
+            .education-details {
+                flex-direction: column;
+                gap: 2px;
+            }
+        }
+
+        /* PRINT */
+
         @media print {
             body {
-                background: white;
                 padding: 0;
+                background: white;
             }
 
             .resume {
+                max-width: 100%;
                 box-shadow: none;
                 border-radius: 0;
+            }
+
+            .sidebar {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            .entry {
+                break-inside: avoid;
             }
         }
     </style>
 </head>
+
 <body>
 
 <div class="resume">
 
+    <!-- LEFT SIDEBAR -->
+
     <aside class="sidebar">
-        <div class="profile-box">
+
+        <header class="profile">
             <div class="avatar">DT</div>
             <h1>Daniel Tan</h1>
-            <p>Software Engineer</p>
-        </div>
+            <p class="role">Software Engineer</p>
+        </header>
 
-        <section class="side-section">
-            <h2>Contact</h2>
+        <section class="sidebar-section">
+            <h2 class="sidebar-title">Contact Information</h2>
 
             <div class="contact-item">
                 <strong>Email</strong>
@@ -267,7 +365,7 @@
 
             <div class="contact-item">
                 <strong>Phone</strong>
-                +65 9123 4567
+                +65 5550 0147
             </div>
 
             <div class="contact-item">
@@ -277,195 +375,291 @@
 
             <div class="contact-item">
                 <strong>Portfolio</strong>
-                danieltan.dev
-            </div>
-
-            <div class="contact-item">
-                <strong>LinkedIn</strong>
-                linkedin.com/in/danieltan
+                danieltan.example.com
             </div>
         </section>
 
-        <section class="side-section">
-            <h2>Technical Skills</h2>
+        <section class="sidebar-section">
+            <h2 class="sidebar-title">Technical Skills</h2>
 
-            <div class="skill-block">
-                <strong>Programming</strong>
-                <div>C, C++, Python, Java, JavaScript, SQL</div>
+            <div class="skill-group">
+                <h3>Programming Languages</h3>
+                <p>C · C++ · Python · Java · JavaScript · SQL</p>
             </div>
 
-            <div class="skill-block">
-                <strong>Frontend</strong>
-                <div>HTML5, CSS3, React</div>
+            <div class="skill-group">
+                <h3>Frontend Development</h3>
+                <p>HTML5 · CSS3 · React</p>
             </div>
 
-            <div class="skill-block">
-                <strong>Backend</strong>
-                <div>Node.js, Express, Django</div>
+            <div class="skill-group">
+                <h3>Backend Development</h3>
+                <p>Node.js · Express · Django · REST APIs</p>
             </div>
 
-            <div class="skill-block">
-                <strong>Database</strong>
-                <div>MySQL, PostgreSQL, MongoDB</div>
+            <div class="skill-group">
+                <h3>Database Technologies</h3>
+                <p>MySQL · PostgreSQL · MongoDB</p>
             </div>
 
-            <div class="skill-block">
-                <strong>Tools</strong>
-                <div>Git, GitHub, Linux, Docker, Postman</div>
+            <div class="skill-group">
+                <h3>Development Tools</h3>
+                <p>Git · GitHub · Linux · Docker · Postman</p>
             </div>
 
-            <div class="skill-block">
-                <strong>Core Areas</strong>
-                <div>Data Structures, Algorithms, OOP, REST APIs, Software Testing</div>
+            <div class="skill-group">
+                <h3>Computer Science</h3>
+                <p>OOP · Data Structures · Algorithms · Software Testing · Database Design</p>
             </div>
         </section>
 
-        <section class="side-section">
-            <h2>Speaking Languages</h2>
+        <section class="sidebar-section">
+            <h2 class="sidebar-title">Speaking Languages</h2>
+
+            <div class="language-item">
+                <span>Bengali</span>
+                <span>Native</span>
+            </div>
+
+            <div class="language-item">
+                <span>Chinese (Mandarin)</span>
+                <span>Intermediate</span>
+            </div>
+
+            <div class="language-item">
+                <span>Hindi</span>
+                <span>Conversational</span>
+            </div>
 
             <div class="language-item">
                 <span>English</span>
                 <span>Professional</span>
             </div>
-            <div class="language-item">
-                <span>Bengali</span>
-                <span>Native</span>
-            </div>
-            <div class="language-item">
-                <span>Chinese</span>
-                <span>Intermediate</span>
-            </div>
-            <div class="language-item">
-                <span>Hindi</span>
-                <span>Intermediate</span>
-            </div>
+
             <div class="language-item">
                 <span>Japanese</span>
                 <span>Beginner</span>
             </div>
         </section>
+
     </aside>
 
+    <!-- MAIN CONTENT -->
+
     <main class="main">
-        <div class="main-header">
+
+        <header class="main-header">
+            <p class="eyebrow">Professional Profile</p>
             <h2>Curriculum Vitae</h2>
-            <p>Software Engineering | Backend Development | Web Applications</p>
-        </div>
+            <p>Software Engineering | Backend Development | System Design</p>
+        </header>
+
+        <!-- PROFILE -->
 
         <section class="section">
-            <h3 class="section-title">Professional Summary</h3>
+            <h2 class="section-heading">Professional Summary</h2>
+
             <p class="summary">
-                Detail-oriented Software Engineer with academic and practical experience in software
-                development, backend engineering, database design, and web application development.
-                Strong foundation in object-oriented programming, algorithmic problem solving, and
-                clean code practices. Experienced in building structured software solutions, developing
-                APIs, implementing responsive interfaces, and contributing to collaborative engineering
-                projects. Interested in scalable systems, reliable application architecture, and
-                continuous professional growth in modern software engineering environments.
+                Software Engineer with a strong academic background and
+                practical experience in software development, backend
+                engineering, database management, and web application
+                architecture. Proficient in multiple programming languages
+                with a solid understanding of object-oriented programming,
+                data structures, algorithms, and software engineering
+                principles. Experienced in developing application modules,
+                designing database solutions, implementing REST APIs, and
+                collaborating on technical projects. Interested in building
+                maintainable, efficient, and scalable software systems.
             </p>
         </section>
 
+        <!-- EXPERIENCE -->
+
         <section class="section">
-            <h3 class="section-title">Work Experience</h3>
+            <h2 class="section-heading">Professional Experience</h2>
 
-            <div class="entry">
-                <h3>Junior Software Engineer</h3>
-                <div class="sub">NovaGrid Systems</div>
-                <div class="date">Jan 2026 – Present</div>
+            <article class="entry">
+                <h3>Junior Software Engineer (Part-time)</h3>
+                <p class="organization">Pinebyte Solutions</p>
+                <p class="date">January 2026 – Present</p>
+
                 <ul>
-                    <li>Developed backend modules for internal business applications using Python and Django.</li>
-                    <li>Designed SQL queries and improved relational database structures.</li>
-                    <li>Implemented REST API endpoints and validated user input for secure processing.</li>
-                    <li>Worked with team members during testing, debugging, and feature refinement.</li>
+                    <li>Developed backend application modules using Python and Django.</li>
+                    <li>Designed relational database schemas and optimized SQL queries.</li>
+                    <li>Implemented REST API endpoints and request validation.</li>
+                    <li>Participated in debugging, testing, and code review activities.</li>
                 </ul>
-            </div>
+            </article>
 
-            <div class="entry">
+            <article class="entry">
                 <h3>Software Development Intern</h3>
-                <div class="sub">CrestWave Tech Solutions</div>
-                <div class="date">Jun 2025 – Dec 2025</div>
-                <ul>
-                    <li>Built responsive web pages using HTML, CSS, and JavaScript.</li>
-                    <li>Integrated frontend forms with backend services and handled API responses.</li>
-                    <li>Supported bug fixing, code maintenance, and feature testing activities.</li>
-                    <li>Used Git-based workflows for version control and collaboration.</li>
-                </ul>
-            </div>
+                <p class="organization">CloudHarbor Labs</p>
+                <p class="date">June 2025 – December 2025</p>
 
-            <div class="entry">
-                <h3>Programming Trainee</h3>
-                <div class="sub">BluePeak Digital Lab</div>
-                <div class="date">Jan 2025 – Apr 2025</div>
                 <ul>
-                    <li>Practiced implementation of problem-solving tasks in C and C++.</li>
-                    <li>Worked on data structure exercises and object-oriented programming concepts.</li>
-                    <li>Contributed to small utility tools and internal coding assignments.</li>
+                    <li>Developed responsive web interfaces using HTML, CSS, and JavaScript.</li>
+                    <li>Integrated frontend components with backend API services.</li>
+                    <li>Assisted with application testing and software maintenance.</li>
+                    <li>Collaborated with developers using Git-based workflows.</li>
                 </ul>
-            </div>
+            </article>
+
+            <article class="entry">
+                <h3>Web Development Trainee</h3>
+                <p class="organization">PixelRoute Studio</p>
+                <p class="date">January 2025 – April 2025</p>
+
+                <ul>
+                    <li>Created responsive webpage components and reusable layouts.</li>
+                    <li>Practiced JavaScript programming and frontend debugging.</li>
+                    <li>Contributed to small website development assignments.</li>
+                </ul>
+            </article>
         </section>
 
-        <section class="section">
-            <h3 class="section-title">Education</h3>
-
-            <div class="entry">
-                <h3>Master of Science in Software Engineering</h3>
-                <div class="sub">East Asia Institute of Technology, Singapore</div>
-                <div class="date">2026 – 2028</div>
-                <p>Focused on software architecture, advanced programming, distributed systems, and software quality assurance.</p>
-            </div>
-
-            <div class="entry">
-                <h3>Bachelor of Science in Computer Science</h3>
-                <div class="sub">Metropolitan School of Computing, Singapore</div>
-                <div class="date">2022 – 2026</div>
-                <p>Studied programming, database systems, algorithms, operating systems, and web development.</p>
-            </div>
-        </section>
+        <!-- EDUCATION -->
 
         <section class="section">
-            <h3 class="section-title">Selected Projects</h3>
+            <h2 class="section-heading">Education</h2>
 
-            <div class="entry">
-                <h3>Inventory Management REST API</h3>
+            <article class="entry">
+                <div class="education-details">
+                    <div>
+                        <h3>Master of Science in Software Engineering</h3>
+                        <p class="organization">Meridian Institute of Technology, Singapore</p>
+                    </div>
+                    <span class="education-year">2026 – 2028</span>
+                </div>
+
+                <p class="date">Currently pursuing</p>
                 <p>
-                    Designed and developed a backend system for managing products, stock levels,
-                    authentication, and reporting workflows for small retail operations.
+                    Focus areas: Advanced Software Architecture,
+                    Distributed Systems, Cloud Computing, and Software Quality.
                 </p>
-                <div class="highlight">Python · Django · PostgreSQL · REST API</div>
-            </div>
+            </article>
 
-            <div class="entry">
+            <article class="entry">
+                <div class="education-details">
+                    <div>
+                        <h3>Bachelor of Science in Computer Science</h3>
+                        <p class="organization">Eastbridge University, Singapore</p>
+                    </div>
+                    <span class="education-year">2022 – 2026</span>
+                </div>
+
+                <p>
+                    Coursework: Programming, Data Structures,
+                    Algorithms, Database Systems, Operating Systems,
+                    and Software Engineering.
+                </p>
+            </article>
+
+            <article class="entry">
+                <div class="education-details">
+                    <div>
+                        <h3>Senior Secondary School Certificate</h3>
+                        <p class="organization">Northview Science College, Singapore</p>
+                    </div>
+                    <span class="education-year">2020 – 2022</span>
+                </div>
+
+                <p>
+                    Academic focus: Mathematics, Physics,
+                    Computer Science, and Information Technology.
+                </p>
+            </article>
+        </section>
+
+        <!-- PROJECTS -->
+
+        <section class="section">
+            <h2 class="section-heading">Selected Projects</h2>
+
+            <article class="entry">
+                <h3>Inventory Management System</h3>
+                <p>
+                    Designed a database-driven application for product
+                    management, inventory tracking, stock monitoring,
+                    and reporting.
+                </p>
+                <p class="tech">Python · Django · PostgreSQL · REST API</p>
+            </article>
+
+            <article class="entry">
                 <h3>Campus Event Management Platform</h3>
                 <p>
-                    Built a full-stack web application for event posting, participant registration,
-                    and administration of campus activities.
+                    Developed a web platform for event publishing,
+                    registration management, and participant tracking.
                 </p>
-                <div class="highlight">React · Node.js · Express · MySQL</div>
-            </div>
+                <p class="tech">React · Node.js · Express · MySQL</p>
+            </article>
 
-            <div class="entry">
-                <h3>File Search and Indexing Utility</h3>
+            <article class="entry">
+                <h3>File Indexing and Search Utility</h3>
                 <p>
-                    Created a command-line utility for indexing files and searching records efficiently
-                    using structured data handling and algorithmic logic.
+                    Created a command-line utility for structured file
+                    indexing and efficient search operations using
+                    fundamental data structures.
                 </p>
-                <div class="highlight">C++ · STL · File Handling · Algorithms</div>
-            </div>
+                <p class="tech">C++ · STL · Algorithms · File Handling</p>
+            </article>
         </section>
+
+        <!-- COMPETITIONS -->
 
         <section class="section">
-            <h3 class="section-title">Professional Strengths</h3>
+            <h2 class="section-heading">Competitions & Achievements</h2>
+
+            <article class="entry">
+                <h3>Singapore Student Software Innovation Challenge</h3>
+                <p class="organization">Team Finalist · 2025</p>
+                <p>
+                    Presented a prototype inventory management solution
+                    focused on practical business workflow automation.
+                </p>
+                <span class="award">Finalist Recognition</span>
+            </article>
+
+            <article class="entry">
+                <h3>Regional Algorithm & Coding Challenge</h3>
+                <p class="organization">2024</p>
+                <p>
+                    Participated in programming and algorithmic problem-solving
+                    challenges involving data structures and computational logic.
+                </p>
+                <span class="award">Second Place · Student Division</span>
+            </article>
+
+            <article class="entry">
+                <h3>Campus Innovation Hackathon</h3>
+                <p class="organization">2023</p>
+                <p>
+                    Collaborated with a student team to develop a prototype
+                    for a digital campus service platform.
+                </p>
+                <span class="award">Best Technical Prototype</span>
+            </article>
+        </section>
+
+        <!-- ADDITIONAL SKILLS -->
+
+        <section class="section">
+            <h2 class="section-heading">Professional Competencies</h2>
+
             <p class="summary">
-                Analytical Thinking · Team Collaboration · Technical Documentation · Software Debugging ·
-                Clean Code Practices · Continuous Learning · Communication · Time Management
+                Analytical Problem Solving · Technical Documentation ·
+                Team Collaboration · Software Debugging ·
+                Systematic Testing · Communication ·
+                Time Management · Continuous Learning
             </p>
         </section>
+
     </main>
 </div>
 
-<div class="footer-note">
-    Fictional CV created for Academic Homework 3.
-</div>
+<footer class="footer">
+    Fictional Profile | Created for Professional Training II – Homework 3
+</footer>
 
 </body>
 </html>
