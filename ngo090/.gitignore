@@ -1,20 +1,3 @@
-# Downloaded dataset
-/data/
-
-# Assignment guidelines (course material, not project code)
-/guidelines/
-
-# Trained model weights
-/models/
-*.joblib
-*.pkl
-*.pt
-*.pth
-
-# Generated binary training data; regenerate with train/train.py
-/results/**/baseline_scores.npz
-*.parquet
-
 # Python
 __pycache__/
 *.py[cod]
@@ -34,10 +17,3 @@ venv/
 htmlcov/
 .DS_Store
 Thumbs.db
-
-# Technical report (submitted as hard copy, not part of the repo)
-/docs/FRAUDINTEL_Technical_Report.docx
-
-# WorkBuddy session data
-/.workbuddy/
-.pytest_tmp/
