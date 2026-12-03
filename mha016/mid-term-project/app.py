@@ -1,6 +1,6 @@
 import os
 import joblib
-import gradio as gr
+import gradio as 
 from transformers import pipeline
 
 # Model 1: a ready-made DistilBERT model from Hugging Face

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amir Lindqvist – Machine Learning Engineer</title>
+  <style>
+    :root {
+      --bg: #eef3f1;
+      --paper: #ffffff;
+      --ink: #1b2a2f;
+      --muted: #55656a;
+      --line: #c9d6d3;
+      --accent: #1f6f8b;
+      --side: #1b2a2f;
+      --side-text: #e6efed;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .page {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      max-width: 1000px;
+      margin: 32px auto;
+      background: var(--paper);
+      box-shadow: 0 2px 12px rgba(27, 42, 47, 0.12);
+    }
+
+    /* ---------- Left column ---------- */
+    aside {
+      background: var(--side);
+      color: var(--side-text);
+      padding: 40px 28px;
+    }
+
+    aside h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2rem;
+      line-height: 1.15;
+      margin: 0 0 8px;
+      font-weight: 700;
+    }
+
+    aside .title {
+      margin: 0 0 32px;
+      color: #9fd0e0;
+      font-size: 1.05rem;
+    }
+
+    aside h2 {
+      font-size: 1rem;
+      margin: 28px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #3b4d53;
+    }
+
+    aside ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    aside li { margin-bottom: 6px; }
+    aside a { color: #9fd0e0; text-decoration: none; }
+    aside a:hover, aside a:focus { text-decoration: underline; }
+
+    .skill-group { margin-bottom: 14px; }
+    .skill-group strong { display: block; font-weight: 600; margin-bottom: 2px; }
+    .skill-group span { color: #b9c9c6; font-size: 0.95rem; }
+
+    /* ---------- Right column ---------- */
+    main { padding: 40px 44px; }
+
+    main h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.5rem;
+      margin: 0 0 14px;
+      color: var(--accent);
+    }
+
+    section { margin-bottom: 36px; }
+    section:last-child { margin-bottom: 0; }
+
+    .entry {
+      padding-left: 18px;
+      border-left: 3px solid var(--line);
+      margin-bottom: 22px;
+    }
+
+    .entry h3 { margin: 0; font-size: 1.1rem; }
+    .entry .where { margin: 0; color: var(--muted); }
+    .entry .when { margin: 0 0 6px; color: var(--muted); font-size: 0.92rem; }
+    .entry ul { margin: 6px 0 0; padding-left: 20px; }
+    .entry li { margin-bottom: 4px; }
+
+    /* ---------- Small screens ---------- */
+    @media (max-width: 760px) {
+      .page { grid-template-columns: 1fr; margin: 0; }
+      main { padding: 28px 22px; }
+      aside { padding: 28px 22px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { box-shadow: none; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ===== Left column: name, contact, skills ===== -->
+    <aside>
+      <header>
+        <h1>Amir Lindqvist</h1>
+        <p class="title">Machine Learning Engineer</p>
+      </header>
+
+      <section aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <ul>
+          <li>Email: <a href="mailto:amir.lindqvist@example.com">amir.lindqvist@example.com</a></li>
+          <li>Phone: +00 555 0142</li>
+          <li>Website: <a href="https://example.com/amir">example.com/amir</a></li>
+          <li>Location: Northvale, Imaginaria</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Technical skills</h2>
+        <div class="skill-group">
+          <strong>Languages</strong>
+          <span>Python, SQL, JavaScript, HTML, CSS</span>
+        </div>
+        <div class="skill-group">
+          <strong>Machine learning</strong>
+          <span>scikit-learn, PyTorch, text classification, model evaluation</span>
+        </div>
+        <div class="skill-group">
+          <strong>Data and tools</strong>
+          <span>MySQL, pandas, Git, GitHub, Docker, Gradio</span>
+        </div>
+        <div class="skill-group">
+          <strong>Languages spoken</strong>
+          <span>English, Swedish, Arabic</span>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ===== Right column: profile, experience, education, projects ===== -->
+    <main>
+      <section aria-labelledby="profile-heading">
+        <h2 id="profile-heading">Profile</h2>
+        <p>
+          Machine learning engineer with five years of experience turning messy
+          text data into small, reliable tools. I like clear code, honest
+          evaluation numbers, and explaining results to people who do not
+          write code. Currently looking for a team that ships useful
+          products.
+        </p>
+      </section>
+
+      <section aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Work experience</h2>
+
+        <article class="entry">
+          <h3>Machine Learning Engineer</h3>
+          <p class="where">Brightwave Analytics, Northvale</p>
+          <p class="when">2023 – Present</p>
+          <ul>
+            <li>Built a review-sentiment classifier used by the support team every day.</li>
+            <li>Cut model training time by 40% by cleaning and caching the data pipeline.</li>
+            <li>Wrote the team’s Git guide and reviewed pull requests from junior colleagues.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <h3>Junior Data Analyst</h3>
+          <p class="where">Fjordline Retail, Eastport</p>
+          <p class="when">2021 – 2023</p>
+          <ul>
+            <li>Wrote SQL reports on sales and stock for 30 stores.</li>
+            <li>Automated the weekly dashboard, saving about six hours of manual work each week.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+
+        <article class="entry">
+          <h3>Review Mood Checker</h3>
+          <p class="when">Personal project, 2026</p>
+          <p>
+            A small web app that reads a customer review and says whether it is
+            positive or negative. Two models were compared, and the better one
+            reached 87% accuracy on test data. Built with Python, scikit-learn
+            and Gradio.
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3>Campus Library Finder</h3>
+          <p class="when">University project, 2020</p>
+          <p>
+            A MySQL database and web page that let students search books by
+            title, author and shelf. Includes tables for books, members and
+            loans, linked with foreign keys.
+          </p>
+        </article>
+      </section>
+
+      <section aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+
+        <article class="entry">
+          <h3>M.Sc. in Computer Science</h3>
+          <p class="where">University of Northvale</p>
+          <p class="when">2019 – 2021</p>
+        </article>
+
+        <article class="entry">
+          <h3>B.Sc. in Information Technology</h3>
+          <p class="where">Eastport Institute of Technology</p>
+          <p class="when">2016 – 2019</p>
+        </article>
+      </section>
+    </main>
+
+  </div>
+</body>
+</html>
