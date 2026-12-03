@@ -18,6 +18,7 @@ from model_utils import analyze_match, extract_skills
 from nlp_features import detect_fake_job
 
 
+# Calculates precision, recall and F1-score from TP/FP/FN counts.
 def calculate_metrics(true_positive, false_positive, false_negative):
     """
     Calculates Precision, Recall, and F1-Score for the evaluation tests.
@@ -56,6 +57,7 @@ def calculate_metrics(true_positive, false_positive, false_negative):
     }
 
 
+# Runs labelled skill-extraction test cases and aggregates the metrics.
 def evaluate_skill_extraction():
     """
     Evaluates how accurately the regex-based skill extractor finds skills.
@@ -147,6 +149,7 @@ def evaluate_skill_extraction():
     return metrics, rows
 
 
+# Tests CV/JD matching against expected matched and missing skills.
 def evaluate_candidate_matching():
     """
     Tests if the CV-JD matcher correctly identifies matched and missing skills.
@@ -235,6 +238,7 @@ def evaluate_candidate_matching():
     return rows
 
 
+# Tests the scam detector and builds the confusion matrix.
 def evaluate_fake_job_detector():
     """
     Evaluates the rule-based scam detector using both normal and fake JDs.
@@ -356,6 +360,7 @@ def evaluate_fake_job_detector():
     return metrics, rows
 
 
+# Exports all evaluation rows to evaluation_results.csv.
 def save_results(rows):
     """
     Saves the evaluation results to a CSV file for reporting.
@@ -376,6 +381,7 @@ def save_results(rows):
     print(f"\nDetailed results saved to: {filename}")
 
 
+# Runs all evaluation groups and prints the final summary.
 def run_evaluation():
     """
     Main function to run all evaluation tests and print the final summary.

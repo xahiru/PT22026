@@ -114,6 +114,7 @@ def save_fig(fig, filename):
 # ==============================================================================
 # FIGURE 1: SYSTEM ARCHITECTURE
 # ==============================================================================
+# Builds figure 1: the layered system architecture diagram.
 def architecture():
     fig, ax = create_canvas(
         "System Architecture",
@@ -229,6 +230,7 @@ def architecture():
 # ==============================================================================
 # FIGURE 2: RESUME ANALYSIS PROCESS (CLEAN DUAL-STREAM)
 # ==============================================================================
+# Builds figure 2: the dual-stream resume analysis and scoring pipeline.
 def analysis_process():
     fig, ax = create_canvas(
         "Resume Analysis & Scoring Process",
@@ -345,6 +347,7 @@ def analysis_process():
 # ==============================================================================
 # FIGURE 3: OVERALL APPLICATION WORKFLOW
 # ==============================================================================
+# Builds figure 3: the end-to-end workflow across the three Gradio modes.
 def overall_workflow():
     fig, ax = create_canvas(
         "Overall Application Workflow",
@@ -431,6 +434,7 @@ def overall_workflow():
 # ==============================================================================
 # FIGURE 4: USE CASE DIAGRAM (STANDARD CLEAN UML, NO CROSSING LINES)
 # ==============================================================================
+# Builds figure 4: the UML use-case diagram for job seeker and recruiter.
 def use_case():
     fig, ax = create_canvas(
         "Use Case Diagram",
@@ -538,6 +542,7 @@ def use_case():
     save_fig(fig, "figure_04_use_case_diagram.png")
 
 
+# Generates all four report figures when run directly.
 if __name__ == "__main__":
     architecture()
     analysis_process()
