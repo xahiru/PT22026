@@ -351,9 +351,6 @@ def predict_panoptic_segments(
     return segmentation_map, segments_info
 
 
-# ==========================================================
-# MODEL INFORMATION
-# ==========================================================
 
 def get_model_information():
     """Return information about the semantic segmentation model."""

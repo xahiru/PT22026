@@ -1,0 +1,1238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Academic portfolio of Hosen Sakhawat, Artificial Intelligence student at Yunnan University.">
+
+    <title>Hosen Sakhawat | Academic Portfolio</title>
+
+    <style>
+
+        :root {
+            --forest: #173d35;
+            --lime: #d6e88a;
+            --cream: #f8f7f0;
+            --paper: #ffffff;
+            --ink: #25352f;
+            --muted: #68756d;
+            --line: #e6e9df;
+            --orange: #b66a46;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #eaece5;
+            color: var(--ink);
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.7;
+            padding: 35px 15px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .resume {
+            max-width: 1100px;
+            margin: auto;
+            background: var(--paper);
+            box-shadow: 0 20px 65px rgba(30, 50, 40, 0.10);
+            overflow: hidden;
+        }
+
+        /* Header */
+
+        .hero {
+            background: var(--forest);
+            color: white;
+            padding: 55px 65px 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border: 1px solid rgba(214, 232, 138, 0.2);
+            border-radius: 50%;
+            right: -100px;
+            top: -190px;
+            box-shadow:
+                0 0 0 35px rgba(214, 232, 138, 0.035),
+                0 0 0 75px rgba(214, 232, 138, 0.025);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--lime);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+        }
+
+        .intro-label {
+            color: var(--lime);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 13px;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(40px, 6vw, 66px);
+            line-height: 1.15;
+            font-weight: 400;
+            letter-spacing: -2px;
+            margin-bottom: 12px;
+        }
+
+        .hero h2 {
+            color: #d4e0d7;
+            font-size: 20px;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .hero-description {
+            max-width: 750px;
+            color: #d1ddd5;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* Main layout */
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 315px minmax(0, 1fr);
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            background: var(--cream);
+            padding: 45px 32px;
+            border-right: 1px solid var(--line);
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-number {
+            color: var(--orange);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #dce2d3;
+        }
+
+        /* Contact information */
+
+        .contact-item {
+            margin-bottom: 16px;
+        }
+
+        .contact-label {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .contact-value {
+            font-size: 12px;
+            color: var(--forest);
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-value a {
+            transition: color 0.2s ease;
+        }
+
+        .contact-value a:hover {
+            color: var(--orange);
+            text-decoration: underline;
+        }
+
+        /* Educational background */
+
+        .education-item {
+            position: relative;
+            border-left: 2px solid #c5d39a;
+            padding-left: 14px;
+            margin-bottom: 25px;
+        }
+
+        .education-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .education-item::before {
+            content: "";
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--forest);
+            border: 2px solid var(--cream);
+            border-radius: 50%;
+            left: -5px;
+            top: 6px;
+        }
+
+        .education-item h3 {
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--forest);
+            margin-bottom: 6px;
+        }
+
+        .education-item p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .education-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-top: 9px;
+        }
+
+        .year {
+            display: inline-block;
+            background: #e9edda;
+            color: var(--forest);
+            padding: 3px 9px;
+            font-size: 10px;
+            font-weight: 700;
+            border-radius: 3px;
+        }
+
+        .gpa {
+            display: inline-block;
+            background: var(--forest);
+            color: #e4efbb;
+            padding: 3px 9px;
+            font-size: 10px;
+            font-weight: 600;
+            border-radius: 3px;
+        }
+
+        /* Technical skills */
+
+        .skill-group {
+            margin-bottom: 18px;
+        }
+
+        .skill-group h3 {
+            font-size: 12px;
+            color: var(--forest);
+            margin-bottom: 8px;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .skill {
+            background: white;
+            border: 1px solid #e1e6d9;
+            padding: 5px 9px;
+            font-size: 11px;
+            color: #52645a;
+            border-radius: 3px;
+            transition: 0.2s ease;
+        }
+
+        .skill:hover {
+            background: var(--forest);
+            color: white;
+            border-color: var(--forest);
+        }
+
+        /* Languages */
+
+        .language-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 12px;
+            color: var(--ink);
+        }
+
+        .language-level {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* Main content */
+
+        .content {
+            padding: 45px 48px;
+        }
+
+        .content-section {
+            margin-bottom: 42px;
+        }
+
+        .content-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .heading-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 19px;
+        }
+
+        .heading-row .number {
+            color: var(--orange);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .heading-row h2 {
+            font-family: Georgia, serif;
+            font-weight: 400;
+            color: var(--forest);
+            font-size: 25px;
+        }
+
+        .heading-line {
+            height: 1px;
+            background: var(--line);
+            flex: 1;
+        }
+
+        .profile-text {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 2;
+        }
+
+        .profile-text + .profile-text {
+            margin-top: 12px;
+        }
+
+        /* AgriMind project */
+
+        .project-card {
+            background: var(--forest);
+            color: white;
+            padding: 27px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::after {
+            content: "A";
+            position: absolute;
+            right: 15px;
+            top: -48px;
+            font-family: Georgia, serif;
+            font-size: 190px;
+            color: rgba(255, 255, 255, 0.035);
+            pointer-events: none;
+        }
+
+        .project-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-category {
+            color: var(--lime);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .status {
+            font-size: 10px;
+            border: 1px solid rgba(214, 232, 138, 0.5);
+            color: var(--lime);
+            padding: 4px 9px;
+            border-radius: 20px;
+        }
+
+        .project-card h3 {
+            font-family: Georgia, serif;
+            font-size: 31px;
+            font-weight: 400;
+            margin: 15px 0 5px;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-subtitle {
+            color: #c8d8cc;
+            font-size: 13px;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-description {
+            color: #d9e3dc;
+            font-size: 13px;
+            line-height: 1.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-focus {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+            margin-top: 23px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.17);
+            position: relative;
+            z-index: 1;
+        }
+
+        .focus-item h4 {
+            color: var(--lime);
+            font-size: 11px;
+            margin-bottom: 5px;
+        }
+
+        .focus-item p {
+            color: #d3dfd6;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* Scholarships */
+
+        .award-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .award-icon {
+            width: 35px;
+            height: 35px;
+            flex-shrink: 0;
+            background: #eff1df;
+            color: var(--forest);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            border-radius: 50%;
+        }
+
+        .award-item h3 {
+            font-size: 13px;
+            color: var(--forest);
+            margin-bottom: 3px;
+        }
+
+        .award-item p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* Research interests */
+
+        .interest-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .interest {
+            background: #f6f7f1;
+            border-left: 3px solid var(--lime);
+            padding: 12px;
+            color: #52645a;
+            font-size: 12px;
+            transition: 0.2s ease;
+        }
+
+        .interest:hover {
+            background: #e9edda;
+        }
+
+        /* Responsive layout */
+
+        @media (max-width: 800px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid var(--line);
+                padding: 30px;
+            }
+
+            .content {
+                padding: 32px 27px;
+            }
+
+            .hero {
+                padding: 35px 28px;
+            }
+        }
+
+        @media (max-width: 450px) {
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero h2 {
+                font-size: 17px;
+            }
+
+            .intro-label {
+                font-size: 10px;
+                letter-spacing: 1px;
+            }
+
+            .project-focus {
+                grid-template-columns: 1fr;
+            }
+
+            .interest-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card {
+                padding: 20px;
+            }
+        }
+
+        /* Print styling */
+
+        @media print {
+
+            @page {
+                size: A4;
+                margin: 9mm;
+            }
+
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .resume {
+                max-width: 100%;
+                box-shadow: none;
+            }
+
+            .hero,
+            .sidebar,
+            .project-card,
+            .award-icon,
+            .gpa,
+            .year {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            .hero {
+                padding: 30px 35px;
+            }
+
+            .main-layout {
+                grid-template-columns: 32% 68%;
+            }
+
+            .sidebar {
+                padding: 25px 20px;
+            }
+
+            .content {
+                padding: 25px;
+            }
+
+            .education-item,
+            .award-item,
+            .project-card {
+                break-inside: avoid;
+            }
+
+            a {
+                text-decoration: none;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="resume">
+
+    <!-- Personal introduction -->
+
+    <header class="hero">
+
+        <div class="hero-content">
+
+            <div class="brand">
+                Academic Portfolio
+            </div>
+
+            <div class="intro-label">
+                Student · Research Enthusiast · Developer
+            </div>
+
+            <h1>Hosen Sakhawat</h1>
+
+            <h2>
+                Artificial Intelligence Undergraduate
+            </h2>
+
+            <p class="hero-description">
+                An Artificial Intelligence student at Yunnan University
+                with a strong interest in machine learning, emerging
+                technologies and research-driven innovation. Focused on
+                exploring practical applications of AI, particularly
+                in agricultural technology.
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <div class="main-layout">
+
+        <!-- Left sidebar -->
+
+        <aside class="sidebar">
+
+            <!-- Contact information -->
+
+            <section class="section">
+
+                <h2 class="section-number">
+                    01 / CONTACT
+                </h2>
+
+                <div class="contact-item">
+
+                    <span class="contact-label">Email</span>
+
+                    <div class="contact-value">
+
+                        <a href="mailto:shakawatshowmik@gmail.com">
+                            shakawatshowmik@gmail.com
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="contact-item">
+
+                    <span class="contact-label">GitHub</span>
+
+                    <div class="contact-value">
+
+                        <a href="https://github.com/Sakhawat-Hosen111"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            github.com/Sakhawat-Hosen111
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="contact-item">
+
+                    <span class="contact-label">
+                        Chinese Name
+                    </span>
+
+                    <div class="contact-value">
+                        恩乐
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Educational background -->
+
+            <section class="section">
+
+                <h2 class="section-number">
+                    02 / EDUCATION
+                </h2>
+
+                <!-- University -->
+
+                <article class="education-item">
+
+                    <h3>
+                        Bachelor's Degree in Artificial Intelligence
+                    </h3>
+
+                    <p>Yunnan University (云南大学)</p>
+
+                    <p>School of Software</p>
+
+                    <p>Kunming, China</p>
+
+                    <div class="education-meta">
+
+                        <span class="year">
+                            2024 – Present
+                        </span>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Higher secondary education -->
+
+                <article class="education-item">
+
+                    <h3>
+                        Higher Secondary Certificate (HSC)
+                    </h3>
+
+                    <p>
+                        BAF Shaheen College Chittagong
+                    </p>
+
+                    <p>Science Group</p>
+
+                    <p>Chattogram, Bangladesh</p>
+
+                    <div class="education-meta">
+
+                        <span class="year">
+                            2023
+                        </span>
+
+                        <span class="gpa">
+                            GPA 5.00 / 5.00
+                        </span>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Secondary school education -->
+
+                <article class="education-item">
+
+                    <h3>
+                        Secondary School Certificate (SSC)
+                    </h3>
+
+                    <p>
+                        Halishahar Al-Haj Mohabbat Ali
+                        City Corp. High School
+                    </p>
+
+                    <p>Science Group</p>
+
+                    <p>Chattogram, Bangladesh</p>
+
+                    <div class="education-meta">
+
+                        <span class="year">
+                            2021
+                        </span>
+
+                        <span class="gpa">
+                            GPA 5.00 / 5.00
+                        </span>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Junior school education -->
+
+                <article class="education-item">
+
+                    <h3>
+                        Junior School Certificate (JSC)
+                    </h3>
+
+                    <p>
+                        Halishahar Al-Haj Mohabbat Ali
+                        City Corp. High School
+                    </p>
+
+                    <p>Chattogram, Bangladesh</p>
+
+                    <div class="education-meta">
+
+                        <span class="year">
+                            2018
+                        </span>
+
+                        <span class="gpa">
+                            GPA 4.71 / 5.00
+                        </span>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- Technical skills -->
+
+            <section class="section">
+
+                <h2 class="section-number">
+                    03 / TECHNICAL SKILLS
+                </h2>
+
+                <div class="skill-group">
+
+                    <h3>Programming</h3>
+
+                    <ul class="skill-list">
+
+                        <li class="skill">Python</li>
+                        <li class="skill">Java</li>
+                        <li class="skill">SQL</li>
+
+                    </ul>
+
+                </div>
+
+                <div class="skill-group">
+
+                    <h3>AI &amp; Machine Learning</h3>
+
+                    <ul class="skill-list">
+
+                        <li class="skill">PyTorch</li>
+                        <li class="skill">Machine Learning</li>
+                        <li class="skill">Deep Learning</li>
+                        <li class="skill">Computer Vision</li>
+
+                    </ul>
+
+                </div>
+
+                <div class="skill-group">
+
+                    <h3>Web Development</h3>
+
+                    <ul class="skill-list">
+
+                        <li class="skill">HTML</li>
+                        <li class="skill">CSS</li>
+                        <li class="skill">Flask</li>
+
+                    </ul>
+
+                </div>
+
+                <div class="skill-group">
+
+                    <h3>Database &amp; Tools</h3>
+
+                    <ul class="skill-list">
+
+                        <li class="skill">MySQL</li>
+                        <li class="skill">Git</li>
+                        <li class="skill">GitHub</li>
+                        <li class="skill">VS Code</li>
+
+                    </ul>
+
+                </div>
+
+            </section>
+
+
+            <!-- Languages -->
+
+            <section class="section">
+
+                <h2 class="section-number">
+                    04 / LANGUAGES
+                </h2>
+
+                <div class="language-item">
+
+                    <span>Bengali</span>
+
+                    <span class="language-level">
+                        Native
+                    </span>
+
+                </div>
+
+                <div class="language-item">
+
+                    <span>English</span>
+
+                </div>
+
+                <div class="language-item">
+
+                    <span>Chinese</span>
+
+                    <span class="language-level">
+                        HSK 4
+                    </span>
+
+                </div>
+
+            </section>
+
+        </aside>
+
+
+        <!-- Main content -->
+
+        <main class="content">
+
+            <!-- About me -->
+
+            <section class="content-section">
+
+                <div class="heading-row">
+
+                    <span class="number">01.</span>
+
+                    <h2>About Me</h2>
+
+                    <div class="heading-line"></div>
+
+                </div>
+
+                <p class="profile-text">
+                    I am an undergraduate student majoring in
+                    Artificial Intelligence at the School of
+                    Software, Yunnan University. My academic
+                    interests include programming, machine learning,
+                    deep learning and intelligent software systems.
+                </p>
+
+                <p class="profile-text">
+                    I enjoy exploring new technologies and research
+                    opportunities, especially how AI can be applied
+                    to practical challenges. I am particularly
+                    interested in the intersection of artificial
+                    intelligence and agriculture, where technology
+                    can improve access to information and support
+                    better decision-making.
+                </p>
+
+            </section>
+
+
+            <!-- Featured project -->
+
+            <section class="content-section">
+
+                <div class="heading-row">
+
+                    <span class="number">02.</span>
+
+                    <h2>Featured Project</h2>
+
+                    <div class="heading-line"></div>
+
+                </div>
+
+                <article class="project-card">
+
+                    <div class="project-top">
+
+                        <span class="project-category">
+                            AI × Agriculture
+                        </span>
+
+                        <span class="status">
+                            Ongoing
+                        </span>
+
+                    </div>
+
+                    <h3>AgriMind</h3>
+
+                    <p class="project-subtitle">
+                        AI-Powered Agricultural Assistance Platform
+                    </p>
+
+                    <p class="project-description">
+                        AgriMind is an AI-powered agricultural
+                        assistance platform designed to make
+                        agricultural information and practical
+                        farming guidance more accessible.
+
+                        The project explores how artificial
+                        intelligence and multilingual information
+                        services can support farmers in accessing
+                        relevant agricultural knowledge.
+                    </p>
+
+                    <div class="project-focus">
+
+                        <div class="focus-item">
+
+                            <h4>
+                                01 / Intelligent Assistance
+                            </h4>
+
+                            <p>
+                                Exploring AI-based agricultural
+                                question answering and farming guidance.
+                            </p>
+
+                        </div>
+
+                        <div class="focus-item">
+
+                            <h4>
+                                02 / Crop Information
+                            </h4>
+
+                            <p>
+                                Exploring crop-related information
+                                and image-based agricultural analysis.
+                            </p>
+
+                        </div>
+
+                        <div class="focus-item">
+
+                            <h4>
+                                03 / Multilingual Accessibility
+                            </h4>
+
+                            <p>
+                                Supporting multilingual access
+                                to agricultural knowledge.
+                            </p>
+
+                        </div>
+
+                        <div class="focus-item">
+
+                            <h4>
+                                04 / Practical Impact
+                            </h4>
+
+                            <p>
+                                Exploring ways AI can support
+                                farming decisions and information access.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- Academic achievements -->
+
+            <section class="content-section">
+
+                <div class="heading-row">
+
+                    <span class="number">03.</span>
+
+                    <h2>Academic Recognition</h2>
+
+                    <div class="heading-line"></div>
+
+                </div>
+
+                <div class="award-item">
+
+                    <div class="award-icon" aria-hidden="true">
+                        ★
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Yunnan University President's Scholarship
+                        </h3>
+
+                        <p>
+                            Academic scholarship recognition.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="award-item">
+
+                    <div class="award-icon" aria-hidden="true">
+                        ✦
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Dayi Excellent International Student Scholarship
+                        </h3>
+
+                        <p>
+                            International student scholarship recognition.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Research interests -->
+
+            <section class="content-section">
+
+                <div class="heading-row">
+
+                    <span class="number">04.</span>
+
+                    <h2>Research Interests</h2>
+
+                    <div class="heading-line"></div>
+
+                </div>
+
+                <ul class="interest-grid">
+
+                    <li class="interest">
+                        Artificial Intelligence Applications
+                    </li>
+
+                    <li class="interest">
+                        Machine Learning &amp; Deep Learning
+                    </li>
+
+                    <li class="interest">
+                        AI in Agriculture
+                    </li>
+
+                    <li class="interest">
+                        Explainable Artificial Intelligence
+                    </li>
+
+                    <li class="interest">
+                        Computer Vision
+                    </li>
+
+                    <li class="interest">
+                        Intelligent Systems
+                    </li>
+
+                </ul>
+
+            </section>
+
+
+            <!-- Career objective -->
+
+            <section class="content-section">
+
+                <div class="heading-row">
+
+                    <span class="number">05.</span>
+
+                    <h2>Career Direction</h2>
+
+                    <div class="heading-line"></div>
+
+                </div>
+
+                <p class="profile-text">
+                    My goal is to pursue advanced studies and research
+                    in Artificial Intelligence, develop my technical
+                    and research capabilities, and contribute to
+                    innovative projects that connect emerging
+                    technologies with real-world needs.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
