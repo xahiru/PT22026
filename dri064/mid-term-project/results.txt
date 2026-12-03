@@ -1,0 +1,6 @@
+Model: sshleifer/distilbart-cnn-12-6
+Samples: 20
+rouge1: 0.3479
+rouge2: 0.1502
+rougeL: 0.2645
+rougeLsum: 0.2898

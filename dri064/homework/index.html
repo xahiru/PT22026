@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lena Varga – Full-Stack Developer (Fictional CV)</title>
+  <style>
+    :root {
+      --ink: #14213d;
+      --muted: #4a5568;
+      --paper: #ffffff;
+      --page: #e8eef4;
+      --accent: #0f766e;
+      --line: #cfd9e3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      background: var(--page);
+      color: var(--ink);
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .cv {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--paper);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(20, 33, 61, 0.12);
+    }
+    header {
+      background: var(--ink);
+      color: #fff;
+      padding: 2.5rem 2.5rem 2rem;
+    }
+    header h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+    }
+    header p.title {
+      margin: 0.25rem 0 0;
+      font-size: 1.15rem;
+      color: #9fd8d2;
+    }
+    .layout { display: grid; grid-template-columns: 17rem 1fr; }
+    aside {
+      padding: 2rem 1.75rem 2.5rem 2.5rem;
+      border-right: 1px solid var(--line);
+    }
+    main { padding: 2rem 2.5rem 2.5rem 2rem; }
+    h2 {
+      margin: 0 0 0.75rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.3rem;
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.25rem;
+    }
+    h3 { margin: 0; font-size: 1.05rem; }
+    section { margin-bottom: 2rem; }
+    section:last-child { margin-bottom: 0; }
+    ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+    li { margin-bottom: 0.3rem; }
+    aside ul { list-style: none; padding: 0; }
+    aside li { margin-bottom: 0.5rem; }
+    .skill-group { margin-bottom: 1rem; }
+    .skill-group h3 { font-size: 0.95rem; color: var(--muted); font-weight: 600; }
+    .entry { margin-bottom: 1.4rem; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry .meta { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .entry p { margin: 0.4rem 0 0; }
+    a { color: var(--accent); }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    footer {
+      padding: 1rem 2.5rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    @media (max-width: 720px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { border-right: none; border-bottom: 1px solid var(--line); padding: 1.5rem; }
+      main { padding: 1.5rem; }
+      header { padding: 2rem 1.5rem 1.5rem; }
+      header h1 { font-size: 2.1rem; }
+      footer { padding: 1rem 1.5rem; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .cv { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cv">
+
+    <header>
+      <h1>Lena Varga</h1>
+      <p class="title">Full-Stack Developer</p>
+    </header>
+
+    <div class="layout">
+
+      <aside>
+        <section id="contact">
+          <h2>Contact</h2>
+          <ul>
+            <li>Email: <a href="mailto:lena.varga@example.com">lena.varga@example.com</a></li>
+            <li>Phone: +00 555 0142</li>
+            <li>Location: Northbridge, Examplia</li>
+            <li>Portfolio: <a href="https://lenavarga.example.com">lenavarga.example.com</a></li>
+          </ul>
+        </section>
+
+        <section id="skills">
+          <h2>Technical Skills</h2>
+
+          <div class="skill-group">
+            <h3>Languages</h3>
+            <ul>
+              <li>JavaScript / TypeScript</li>
+              <li>Python</li>
+              <li>SQL</li>
+              <li>HTML &amp; CSS</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Frameworks</h3>
+            <ul>
+              <li>React</li>
+              <li>Node.js / Express</li>
+              <li>Django</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Tools</h3>
+            <ul>
+              <li>Git &amp; GitHub</li>
+              <li>Docker</li>
+              <li>PostgreSQL</li>
+              <li>Figma</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Languages spoken</h3>
+            <ul>
+              <li>English (fluent)</li>
+              <li>Hungarian (native)</li>
+            </ul>
+          </div>
+        </section>
+      </aside>
+
+      <main>
+        <section id="profile">
+          <h2>Profile</h2>
+          <p>
+            Full-stack developer with five years of experience building web
+            applications for education and logistics teams. I enjoy turning
+            messy requirements into simple, reliable interfaces, and I care
+            about clean code, accessibility, and clear documentation.
+          </p>
+        </section>
+
+        <section id="education">
+          <h2>Education</h2>
+
+          <div class="entry">
+            <h3>B.Sc. in Computer Science</h3>
+            <p class="meta">University of Northbridge, Examplia &ndash; Graduated 2020</p>
+            <ul>
+              <li>Graduated with honors; final project on route-planning algorithms.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <h3>M.Sc. in Software Engineering</h3>
+            <p class="meta">Lakeview Institute of Technology, Examplia &ndash; Graduated 2022</p>
+            <ul>
+              <li>Thesis: improving accessibility testing in web applications.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="experience">
+          <h2>Work Experience</h2>
+
+          <div class="entry">
+            <h3>Full-Stack Developer, BrightPath Software</h3>
+            <p class="meta">2022 &ndash; Present</p>
+            <ul>
+              <li>Built a scheduling dashboard in React and Node.js used by 40 schools.</li>
+              <li>Reduced page load time by 35% by optimizing database queries.</li>
+              <li>Mentored two junior developers and led weekly code reviews.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <h3>Junior Web Developer, Harbor Logistics</h3>
+            <p class="meta">2020 &ndash; 2022</p>
+            <ul>
+              <li>Developed an internal shipment-tracking tool with Django and PostgreSQL.</li>
+              <li>Wrote automated tests that cut release bugs by half.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="projects">
+          <h2>Projects</h2>
+
+          <div class="entry">
+            <h3>StudyBuddy</h3>
+            <p class="meta">React, Express, PostgreSQL</p>
+            <p>A study-planner app that lets students set goals, track progress, and share notes with classmates.</p>
+          </div>
+
+          <div class="entry">
+            <h3>GreenRoute</h3>
+            <p class="meta">Python, Django</p>
+            <p>A delivery-route planner that suggests shorter routes to lower fuel use for small businesses.</p>
+          </div>
+
+          <div class="entry">
+            <h3>Open-Source Contributor</h3>
+            <p class="meta">JavaScript</p>
+            <p>Fixed accessibility issues and improved documentation in several community web projects.</p>
+          </div>
+        </section>
+      </main>
+
+    </div>
+
+    <footer>
+      This CV uses a fictional identity and invented details for a course homework assignment.
+    </footer>
+  </div>
+</body>
+</html>
