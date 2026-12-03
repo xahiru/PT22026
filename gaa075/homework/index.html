@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Fred – Software Developer CV</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      color: #2d3748;
+      background: #edf2f7;
+      padding: 24px;
+    }
+
+    .cv {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+
+    header {
+      background: #2b6cb0;
+      color: #fff;
+      padding: 32px 40px;
+    }
+
+    header h1 { font-size: 2.2rem; }
+    header .title { font-size: 1.2rem; opacity: 0.9; margin-bottom: 8px; }
+
+    main { padding: 16px 40px 32px; }
+
+    section { margin-top: 24px; }
+
+    h2 {
+      color: #2b6cb0;
+      border-bottom: 2px solid #bee3f8;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+
+    h3 { font-size: 1.05rem; }
+
+    .entry { margin-bottom: 16px; }
+    .meta { color: #718096; font-size: 0.9rem; }
+
+    ul { margin-left: 22px; }
+
+    .skills { list-style: none; margin-left: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .skills li {
+      background: #ebf8ff;
+      color: #2c5282;
+      padding: 4px 12px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+    }
+
+    table { border-collapse: collapse; width: 100%; }
+    td { padding: 4px 0; vertical-align: top; }
+    td:first-child { width: 120px; font-weight: bold; }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #718096;
+      padding: 12px;
+      background: #f7fafc;
+    }
+
+    @media (max-width: 600px) {
+      header, main { padding-left: 20px; padding-right: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cv">
+
+    <header>
+      <h1>Alex Fred</h1>
+      <p class="title">Full-Stack Software Developer</p>
+    </header>
+
+    <main>
+
+      <section id="profile">
+        <h2>Profile</h2>
+        <p>
+          Detail-oriented full-stack developer with five years of experience building
+          responsive web applications and RESTful APIs. Passionate about clean code,
+          user-friendly design, and continuous learning. Enjoys working in agile teams
+          and mentoring junior developers.
+        </p>
+      </section>
+
+      <section id="education">
+        <h2>Education</h2>
+
+        <div class="entry">
+          <h3>M.Sc. in Computer Science</h3>
+          <p class="meta">Northbridge University, Aurelia &ndash; Graduated 2021</p>
+          <p>Thesis: <em>Scalable Recommendation Systems for Small Online Shops</em></p>
+        </div>
+
+        <div class="entry">
+          <h3>B.Sc. in Information Technology</h3>
+          <p class="meta">Lakeview Institute of Technology, Aurelia &ndash; Graduated 2019</p>
+          <p>Graduated with honors; member of the Programming Club.</p>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2>Technical Skills</h2>
+
+        <h3>Programming Languages</h3>
+        <ul class="skills">
+          <li>Python</li>
+          <li>JavaScript</li>
+          <li>Java</li>
+          <li>SQL</li>
+          <li>HTML &amp; CSS</li>
+        </ul>
+
+        <h3 style="margin-top: 12px;">Frameworks &amp; Libraries</h3>
+        <ul class="skills">
+          <li>React</li>
+          <li>Node.js / Express</li>
+          <li>Django</li>
+          <li>Bootstrap</li>
+        </ul>
+
+        <h3 style="margin-top: 12px;">Tools &amp; Other</h3>
+        <ul class="skills">
+          <li>Git &amp; GitHub</li>
+          <li>Docker</li>
+          <li>PostgreSQL</li>
+          <li>Linux</li>
+          <li>Agile / Scrum</li>
+        </ul>
+      </section>
+
+      <section id="experience">
+        <h2>Work Experience</h2>
+
+        <div class="entry">
+          <h3>Software Developer &ndash; BrightPath Solutions</h3>
+          <p class="meta">March 2022 &ndash; Present</p>
+          <ul>
+            <li>Developed and maintained a customer portal used by over 10,000 users.</li>
+            <li>Reduced page load time by 35% through code optimization and caching.</li>
+            <li>Led code reviews and introduced automated testing practices.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <h3>Junior Web Developer &ndash; PixelCraft Studio</h3>
+          <p class="meta">August 2019 &ndash; February 2022</p>
+          <ul>
+            <li>Built responsive websites for local small businesses.</li>
+            <li>Collaborated with designers to turn mockups into working pages.</li>
+            <li>Fixed bugs and wrote documentation for client projects.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+
+        <div class="entry">
+          <h3>TaskNest &ndash; To-Do Web App</h3>
+          <p>
+            A collaborative task manager with user accounts, shared boards, and due-date
+            reminders. Built with React, Node.js, and PostgreSQL.
+          </p>
+        </div>
+
+        <div class="entry">
+          <h3>BookBuddy &ndash; Library Catalogue System</h3>
+          <p>
+            A Django application that lets students search, reserve, and review books.
+            Includes an admin dashboard and a REST API.
+          </p>
+        </div>
+
+        <div class="entry">
+          <h3>WeatherLens &ndash; Forecast Dashboard</h3>
+          <p>
+            A JavaScript dashboard displaying weather forecasts with interactive charts
+            and a saved-locations feature.
+          </p>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact Information</h2>
+        <table>
+          <tr><td>Email:</td><td><a href="mailto:alex.fred@example.com">alex.fred@example.com</a></td></tr>
+          <tr><td>Phone:</td><td>+000 555 0100 (fictional)</td></tr>
+          <tr><td>Location:</td><td>Springfield, Aurelia (fictional)</td></tr>
+          <tr><td>Website:</td><td>www.alexfred.example.com</td></tr>
+        </table>
+      </section>
+
+    </main>
+
+    <footer>
+      This CV is entirely fictional and was created for Homework 3.
+    </footer>
+
+  </div>
+</body>
+</html>
