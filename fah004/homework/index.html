@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fahim MD — Resume</title>
+    <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --ivory: #f6f2ec; --paper: #fff; --ink: #1f2933;
+            --line: #e7e0d6; --gold: #a68a56; --navy: #23394d;
+        }
+        body {
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            background: var(--ivory); color: var(--ink);
+            padding: 48px 18px; line-height: 1.7;
+        }
+        .resume {
+            max-width: 920px; margin: 0 auto; background: var(--paper);
+            border-radius: 18px; overflow: hidden;
+            box-shadow: 0 18px 50px rgba(31,41,51,0.10);
+            display: grid; grid-template-columns: 300px 1fr;
+        }
+        .sidebar { background: var(--navy); color: #f3efe8; padding: 42px 30px; }
+        .sidebar .avatar {
+            width: 92px; height: 92px; border-radius: 50%; border: 2px solid var(--gold);
+            background: linear-gradient(135deg, #3a556b, #a68a56);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Playfair Display', serif; font-size: 34px; color: #fff; margin-bottom: 22px;
+        }
+        .sidebar h1 { font-family: 'Playfair Display', serif; font-size: 27px; margin-bottom: 6px; }
+        .sidebar .role { font-size: 13.5px; color: #d8c9a8; margin-bottom: 28px; }
+        .side-block { margin-bottom: 28px; }
+        .side-block h2 {
+            font-size: 12px; text-transform: uppercase; letter-spacing: 2.2px;
+            color: var(--gold); margin-bottom: 12px;
+            border-bottom: 1px solid rgba(216,201,168,0.35); padding-bottom: 6px;
+        }
+        .side-block ul { list-style: none; }
+        .side-block li { font-size: 13.5px; margin-bottom: 9px; color: #ece5d9; }
+        .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+        .skills span {
+            font-size: 12.5px; background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(216,201,168,0.25); padding: 5px 11px;
+            border-radius: 999px; color: #f1ead9;
+        }
+        .main { padding: 42px 40px; }
+        .main section { margin-bottom: 30px; }
+        .main h2 {
+            font-family: 'Playfair Display', serif; font-size: 21px; color: var(--navy);
+            margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+        }
+        .main h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+        .main p { color: #3d4a57; font-size: 14.5px; }
+        .entry { margin-bottom: 18px; }
+        .entry:last-child { margin-bottom: 0; }
+        .entry h3 { font-size: 15.5px; color: var(--ink); font-weight: 600; }
+        .entry .meta { font-size: 13px; color: var(--gold); margin: 2px 0 6px; }
+        .entry ul { padding-left: 20px; color: #3d4a57; font-size: 14px; }
+        .entry li { margin-bottom: 5px; }
+        @media (max-width: 720px) {
+            .resume { grid-template-columns: 1fr; }
+            .sidebar { padding: 32px 26px; }
+            .main { padding: 30px 26px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume">
+        <aside class="sidebar">
+            <div class="avatar">FM</div>
+            <h1>FAHIM MD</h1>
+            <div class="role">AI Undergraduate · Computer Vision &amp; Multimodal AI</div>
+
+            <div class="side-block">
+                <h2>Contact</h2>
+                <ul>
+                    <li>Email: fahimynu2024@163.com</li>
+                    <li>Phone: +86 12187432449</li>
+                    <li>Nationality: Bangladeshi </li>
+                    <li>Location: Kunming, China</li>
+                    <li>GitHub: github.com/fahim-web789</li>
+                </ul>
+            </div>
+
+            <div class="side-block">
+                <h2>Skills</h2>
+                <div class="skills">
+                    <span>Python</span><span>PyTorch</span><span>OpenCV</span><span>CLIP</span>
+                    <span>Deep Learning</span><span>Computer Vision</span><span>Git</span>
+                    <span>HTML / CSS</span><span>SQL</span><span>Linux</span>
+                </div>
+            </div>
+
+            <div class="side-block">
+                <h2>Languages</h2>
+                <ul>
+                    <li>English — Professional</li>
+                    <li>Bengali — Native</li>
+                    <li>Chinese — Intermediate</li>
+                    <li>Hindi — Intermediate</li>
+                    <li>Urdu — Intermediate</li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="main">
+            <section>
+                <h2>Profile</h2>
+                <p>Artificial Intelligence junior year student focused on computer vision, multimodal deep learning, and practical AI application development. Interested in building visual search systems and image understanding models, with hands-on experience working with CLIP, PyTorch and OpenCV. Comfortable turning research ideas into clean, runnable projects.</p>
+            </section>
+
+            <section>
+                <h2>Education</h2>
+                <div class="entry">
+                    <h3>Bachelor of Artificial Intelligence</h3>
+                    <div class="meta">Yunnan University · 2024 – 2028 (Expected)</div>
+                    <ul>
+                        <li>Core coursework: machine learning, computer vision, data structures, databases and deep learning.</li>
+                        <li>Active in AI skill competitions and hands-on vision project development.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section>
+                <h2>Projects</h2>
+                <div class="entry">
+                    <h3>VisualCommerce AI — Multimodal Product Search</h3>
+                    <div class="meta">Personal project · 2026</div>
+                    <ul>
+                        <li>Built an image-to-image e-commerce retrieval system based on CLIP embeddings.</li>
+                        <li>Processed product images, extracted feature vectors and matched similar items in a search pipeline.</li>
+                    </ul>
+                </div>
+                <div class="entry">
+                    <h3>Ethnic Costume Vision Dataset</h3>
+                    <div class="meta">Course research project · 2025 – 2026</div>
+                    <ul>
+                        <li>Collected and cleaned multi-ethnic clothing images from public sources with metadata.</li>
+                        <li>Organized balanced train and test splits for clothing classification and recognition models.</li>
+                    </ul>
+                </div>
+                <div class="entry">
+                    <h3>Chest X-ray Multimodal Analysis (Study Project)</h3>
+                    <div class="meta">Research exploration · 2026</div>
+                    <ul>
+                        <li>Explored medical image understanding with MedCLIP-style approaches for visual question answering.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section>
+                <h2>Experience &amp; Awards</h2>
+                <div class="entry">
+                    <h3>Part-time online English Tutor</h3>
+                    <div class="meta">Kids &amp; Teens · 2024 – Present</div>
+                    <ul>
+                        <li>Prepared lesson materials and guided students in speaking, reading and vocabulary practice.</li>
+                    </ul>
+                </div>
+                <div class="entry">
+                    <h3>Third Prize — Cross-border E-commerce Skills Competition</h3>
+                    <div class="meta">Guandu District · 2026</div>
+                    <ul>
+                        <li>Completed a team-based e-commerce workflow covering product presentation and data organisation.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
