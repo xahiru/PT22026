@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="NEHAL_20243120040">
+  <title>Layla Haddad | Curriculum Vitae</title>
+  <!-- Homework 3 - Professional Training 2 (Fall 2026)
+       Student: NEHAL_20243120040
+       NOTE: All names, schools, companies and contact details below are fictional. -->
+  <style>
+    :root {
+      --main: #1f3a5f;
+      --accent: #2a9d8f;
+      --light: #f4f6f8;
+      --text: #2b2b2b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .cv {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+    header {
+      background: var(--main);
+      color: #fff;
+      padding: 36px 40px;
+    }
+    header h1 { margin: 0; font-size: 2.2rem; letter-spacing: 1px; }
+    header .title { margin: 6px 0 0; font-size: 1.1rem; color: #cfe3f5; }
+    main { padding: 10px 40px 30px; }
+    section { margin-top: 26px; }
+    h2 {
+      color: var(--main);
+      font-size: 1.25rem;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+    h3 { margin: 0; font-size: 1.05rem; }
+    .meta { color: #666; font-size: 0.92rem; margin: 2px 0 6px; }
+    .item { margin-bottom: 16px; }
+    ul { margin: 6px 0 0; padding-left: 20px; }
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px 24px;
+    }
+    .skills h3 { font-size: 0.98rem; color: var(--accent); }
+    .tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags li {
+      background: #e8f4f2;
+      color: #1d6f66;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+    }
+    address { font-style: normal; }
+    address p { margin: 4px 0; }
+    a { color: var(--accent); }
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #888;
+      padding: 14px;
+      border-top: 1px solid #eee;
+    }
+    @media (max-width: 600px) {
+      header, main { padding-left: 20px; padding-right: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cv">
+
+    <!-- 1. Full name and profile -->
+    <header>
+      <h1>Layla Haddad</h1>
+      <p class="title">Junior Software Engineer &mdash; Machine Learning &amp; Web Applications</p>
+    </header>
+
+    <main>
+      <section id="profile">
+        <h2>Profile</h2>
+        <p>
+          Motivated software engineer with a background in computer science and a strong interest
+          in natural language processing and educational technology. Experienced in building
+          Python back-ends, training small machine-learning models and turning them into
+          friendly web applications. Enjoys clean code, version control and working in teams.
+        </p>
+      </section>
+
+      <!-- 2. Educational background -->
+      <section id="education">
+        <h2>Education</h2>
+        <div class="item">
+          <h3>Master of Science in Software Engineering</h3>
+          <p class="meta">Northbridge Institute of Technology &middot; 2024 &ndash; 2026</p>
+          <ul>
+            <li>Thesis: <em>Lightweight Grammar Correction Models for Language Learners</em></li>
+            <li>GPA: 3.8 / 4.0</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>Bachelor of Science in Computer Science</h3>
+          <p class="meta">Silverlake University &middot; 2019 &ndash; 2023</p>
+          <ul>
+            <li>Graduated with honours; capstone project on student attendance analytics</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3. Technical skills -->
+      <section id="skills">
+        <h2>Technical Skills</h2>
+        <div class="skills">
+          <div>
+            <h3>Programming Languages</h3>
+            <ul class="tags">
+              <li>Python</li><li>JavaScript</li><li>Java</li><li>SQL</li><li>HTML/CSS</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Frameworks &amp; Libraries</h3>
+            <ul class="tags">
+              <li>Flask</li><li>Streamlit</li><li>PyTorch</li><li>scikit-learn</li><li>React</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Tools</h3>
+            <ul class="tags">
+              <li>Git &amp; GitHub</li><li>Docker</li><li>VS Code</li><li>Linux</li><li>Jupyter</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Other Skills</h3>
+            <ul class="tags">
+              <li>Unit testing</li><li>Data visualization</li><li>Technical writing</li><li>Teamwork</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Projects and work experience -->
+      <section id="experience">
+        <h2>Work Experience</h2>
+        <div class="item">
+          <h3>Software Engineering Intern &mdash; BrightPath Learning Labs</h3>
+          <p class="meta">June 2025 &ndash; September 2025</p>
+          <ul>
+            <li>Built REST API endpoints in Flask for an online quiz platform.</li>
+            <li>Wrote unit tests that raised code coverage from 55% to 82%.</li>
+            <li>Collaborated with a team of five using Git branches and pull requests.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>Teaching Assistant (Part-time) &mdash; Silverlake University</h3>
+          <p class="meta">2022 &ndash; 2023</p>
+          <ul>
+            <li>Supported introductory programming labs for about 60 first-year students.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+        <div class="item">
+          <h3>WriteRight &mdash; Grammar Feedback Assistant</h3>
+          <p class="meta">Python &middot; Streamlit &middot; Transformers</p>
+          <p>A web app that corrects English sentences, explains each correction and tracks learner progress with charts.</p>
+        </div>
+        <div class="item">
+          <h3>CampusEats &mdash; Canteen Ordering Website</h3>
+          <p class="meta">HTML &middot; CSS &middot; JavaScript &middot; Flask</p>
+          <p>A responsive website where students can view daily menus and pre-order meals.</p>
+        </div>
+        <div class="item">
+          <h3>SkyNote &mdash; Weather Dashboard</h3>
+          <p class="meta">JavaScript &middot; Chart.js</p>
+          <p>An interactive dashboard that visualizes a week of (sample) weather data.</p>
+        </div>
+      </section>
+
+      <!-- 5. Contact information (fictional) -->
+      <section id="contact">
+        <h2>Contact</h2>
+        <address>
+          <p><strong>Email:</strong> <a href="mailto:layla.haddad@example.com">layla.haddad@example.com</a></p>
+          <p><strong>Phone:</strong> +00 123 456 7890</p>
+          <p><strong>Location:</strong> 12 Example Street, Faketown</p>
+          <p><strong>GitHub:</strong> <a href="https://github.com/example-user">github.com/example-user</a></p>
+        </address>
+      </section>
+    </main>
+
+    <footer>
+      All information on this page is fictional &middot; Homework 3 &middot; NEHAL_20243120040
+    </footer>
+  </div>
+</body>
+</html>
