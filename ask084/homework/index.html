@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahmad Noori – Software Engineer CV</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f3f5f9;
+      color: #222;
+      margin: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #1f3a5f;
+      color: #fff;
+      text-align: center;
+      padding: 36px 20px;
+    }
+    header img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,.35);
+    }
+    header h1 { margin: 14px 0 0; font-size: 2.4rem; }
+    header h2 { margin: 6px 0 0; font-weight: 400; color: #bcd0ea; font-size: 1.2rem; }
+    main { max-width: 860px; margin: 30px auto; padding: 0 16px; }
+    section {
+      background: #fff;
+      border-radius: 8px;
+      padding: 22px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    }
+    section h3 {
+      margin-top: 0;
+      color: #1f3a5f;
+      border-bottom: 2px solid #1f3a5f;
+      padding-bottom: 6px;
+    }
+    h4 { margin: 14px 0 2px; }
+    .meta { color: #666; font-size: .92rem; margin: 0 0 6px; }
+    ul { padding-left: 22px; margin: 6px 0; }
+    .skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .skills li {
+      background: #e4ecf7;
+      color: #1f3a5f;
+      padding: 4px 12px;
+      border-radius: 14px;
+      font-size: .9rem;
+    }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e3e3e3; vertical-align: top; }
+    a { color: #1f5fbf; }
+    footer { text-align: center; color: #777; font-size: .85rem; padding: 20px; }
+    @media (max-width: 600px) { section { padding: 18px; } header h1 { font-size: 1.8rem; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="profile.png" alt="Profile photo of Ahmad Noori">
+    <h1>Ahmad Noori</h1>
+    <h2>Full-Stack Software Engineer</h2>
+  </header>
+
+  <main>
+
+    <section id="profile">
+      <h3>Profile</h3>
+      <p>
+        Motivated software engineer with experience building web applications, REST APIs and
+        data-driven tools. Comfortable working across the stack with JavaScript, Python and SQL,
+        and committed to clean, readable code, version control best practices and teamwork.
+        Currently looking for opportunities to grow as a developer on collaborative,
+        real-world products.
+      </p>
+    </section>
+
+    <section id="education">
+      <h3>Educational Background</h3>
+
+      <h4>Master of Science in Computer Science</h4>
+      <p class="meta">Zhejiang University &middot; 2023 &ndash; 2025</p>
+      <ul>
+        <li>Coursework: Algorithms, Distributed Systems, Machine Learning, Database Systems</li>
+        <li>Capstone: web-based recommendation engine for an online bookstore</li>
+      </ul>
+
+      <h4>Bachelor of Science in Software Engineering</h4>
+      <p class="meta">Kabul Polytechnic University &middot; 2019 &ndash; 2023</p>
+      <ul>
+        <li>Coursework: Data Structures, Operating Systems, Computer Networks, Web Development</li>
+        <li>Active member of the university programming club</li>
+      </ul>
+    </section>
+
+    <section id="skills">
+      <h3>Technical Skills</h3>
+
+      <h4>Programming Languages</h4>
+      <ul class="skills">
+        <li>Python</li><li>JavaScript</li><li>TypeScript</li><li>Java</li><li>SQL</li><li>C++</li><li>HTML5 / CSS3</li>
+      </ul>
+
+      <h4>Frameworks &amp; Libraries</h4>
+      <ul class="skills">
+        <li>React</li><li>Node.js / Express</li><li>Django</li><li>Flask</li><li>Bootstrap</li><li>Pandas</li>
+      </ul>
+
+      <h4>Tools &amp; Platforms</h4>
+      <ul class="skills">
+        <li>Git &amp; GitHub</li><li>Docker</li><li>Linux</li><li>PostgreSQL</li><li>MongoDB</li><li>VS Code</li><li>Postman</li>
+      </ul>
+
+      <h4>Languages &amp; Soft Skills</h4>
+      <ul>
+        <li>English, Dari, Pashto</li>
+        <li>Agile / Scrum teamwork, code review and technical writing</li>
+      </ul>
+    </section>
+
+    <section id="experience">
+      <h3>Work Experience</h3>
+
+      <h4>Junior Web Developer</h4>
+      <p class="meta">Freelance &amp; Remote Contracts &middot; 2023 &ndash; Present</p>
+      <ul>
+        <li>Built responsive websites and small business tools using React, Node.js and PostgreSQL.</li>
+        <li>Integrated third-party REST APIs and wrote documentation for client handover.</li>
+        <li>Managed projects on GitHub using feature branches and pull requests.</li>
+      </ul>
+
+      <h4>Software Engineering Intern</h4>
+      <p class="meta">Local Technology Company &middot; Summer 2022</p>
+      <ul>
+        <li>Developed an internal inventory dashboard in Python and Flask.</li>
+        <li>Worked in a small Agile team with weekly sprint reviews.</li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h3>Projects</h3>
+      <table>
+        <thead>
+          <tr><th>Project</th><th>Description</th><th>Technologies</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Task Manager App</td>
+            <td>To-do application with user accounts, reminders and drag-and-drop boards.</td>
+            <td>React, Node.js, PostgreSQL</td>
+          </tr>
+          <tr>
+            <td>Student Study Finder</td>
+            <td>Website that helps students find and join study groups on campus.</td>
+            <td>Django, Bootstrap</td>
+          </tr>
+          <tr>
+            <td>Weather Dashboard</td>
+            <td>Dashboard showing live forecasts and trends using a public weather API.</td>
+            <td>JavaScript, Chart.js</td>
+          </tr>
+          <tr>
+            <td>Course Mid-term Project</td>
+            <td>Project developed for the Professional Training course, version-controlled with Git.</td>
+            <td>See <code>mid-term-project</code> folder</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="contact">
+      <h3>Contact Information</h3>
+      <ul>
+        <li>Email: <a href="mailto:Ahmad33@gmail.com">Ahmad33@gmail.com</a></li>
+        <li>GitHub: <a href="https://github.com/">github.com/your-username</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>&copy; 2026 Ahmad Noori &ndash; CV for Homework 3</footer>
+
+</body>
+</html>
