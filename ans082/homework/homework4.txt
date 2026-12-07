@@ -1,0 +1,6 @@
+https://huggingface.co/spaces/ansari-ai-dev/imagenet-classifier-studio
+
+Homework 4 - Professional Training (PT22026)
+Student: ANSARI MOHAMMAD ESA (ID 20243120082), folder ans082
+App: ImageNet Classifier Studio - a Gradio app that classifies images with ResNet-50 or ConvNeXt-Tiny and can compare the two models side by side
+Hugging Face Space: ansari-ai-dev/imagenet-classifier-studio
