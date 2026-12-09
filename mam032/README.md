@@ -4,6 +4,8 @@
 
 - [Midterm project: EcoWatt AI](mid-term-project/README.md) — Python, Streamlit and machine learning.
 - [Homework 3: fictional HTML CV](homework/index.html) — open the file in a browser.
+- [Homework 4: DataLens](homework/datalens/README.md) — Gradio CSV audit and cleaning application.
+- [Homework 4 live link](homework4.txt) — verified Hugging Face Space URL.
 - `final-project/` — reserved for the final project.
 
 ## View the CV
