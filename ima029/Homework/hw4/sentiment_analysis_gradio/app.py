@@ -31,10 +31,10 @@ def analyze_sentiment(text):
     )
     return label, details, scores["compound"]
 
-with gr.Blocks(title="AI Sentiment Analyzer") as demo:
+with gr.Blocks(title="Sentiment Analyzer") as demo:
     gr.Markdown(
         """
-        # 😊 AI Sentiment Analyzer
+        # 😊 Sentiment Analyzer
         Enter an English sentence or paragraph to identify whether its sentiment is
         **Positive, Negative, or Neutral**.
         """
@@ -43,7 +43,7 @@ with gr.Blocks(title="AI Sentiment Analyzer") as demo:
         with gr.Column():
             text_input = gr.Textbox(
                 label="Your text",
-                placeholder="Example: I really enjoyed this movie. It was amazing!",
+                placeholder="Example: I really enjoyed this function!",
                 lines=6
             )
             analyze_btn = gr.Button("Analyze Sentiment", variant="primary")
