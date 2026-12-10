@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPA Calculator</title>
+  <link rel="stylesheet" href="gpa.css">
+</head>
+<body>
+  <div class="wrap">
+    <h1>GPA Calculator</h1>
+    <p class="sub">Add your courses, pick the letter grades and press <b>Calculate</b>. Uses the common 4.0 scale.</p>
+
+    <!-- courses -->
+    <section class="card">
+      <h2>1. This semester's courses</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Course</th>
+            <th class="col-credits">Credits</th>
+            <th class="col-grade">Grade</th>
+            <th class="col-x"></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="buttons">
+        <button id="addBtn" class="btn">+ Add course</button>
+        <button id="exampleBtn" class="btn">Load example</button>
+        <button id="clearBtn" class="btn">Clear all</button>
+      </div>
+    </section>
+
+    <!-- optional cumulative part -->
+    <section class="card">
+      <h2>2. Previous semesters <span class="optional">(optional)</span></h2>
+      <p class="hint">Fill this in if you also want your cumulative (overall) GPA.</p>
+      <div class="grid3">
+        <label>Current cumulative GPA
+          <input type="number" id="prevGpa" min="0" max="4" step="0.01" placeholder="e.g. 3.2">
+        </label>
+        <label>Credits completed so far
+          <input type="number" id="prevCredits" min="0" step="0.5" placeholder="e.g. 45">
+        </label>
+        <label>Target cumulative GPA
+          <input type="number" id="targetGpa" min="0" max="4" step="0.01" placeholder="e.g. 3.5">
+        </label>
+      </div>
+    </section>
+
+    <button id="calcBtn" class="btn primary big-btn">Calculate</button>
+
+    <!-- results get written in here -->
+    <section class="card result-card" id="resultCard" hidden>
+      <h2>Results</h2>
+      <div id="results"></div>
+    </section>
+
+    <footer>Homework 4 &middot; made with plain HTML, CSS and JavaScript</footer>
+  </div>
+
+  <script src="gpa.js"></script>
+</body>
+</html>

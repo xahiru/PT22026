@@ -1,0 +1,91 @@
+/* simple styles for the GPA calculator */
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #eef1f7;
+  color: #222;
+  margin: 0;
+  padding: 24px 14px 50px;
+}
+
+.wrap { max-width: 780px; margin: 0 auto; }
+
+h1 { margin: 0 0 6px; font-size: 30px; }
+h2 { margin: 0 0 12px; font-size: 19px; }
+.sub { margin: 0 0 18px; color: #555; }
+.optional { font-size: 14px; font-weight: normal; color: #777; }
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+th { text-align: left; font-size: 13px; color: #555; padding: 4px 6px; }
+td { padding: 4px 6px; }
+.col-credits { width: 100px; }
+.col-grade { width: 110px; }
+.col-x { width: 44px; }
+
+input, select {
+  width: 100%;
+  padding: 9px;
+  font-size: 15px;
+  border: 1px solid #b8bdc9;
+  border-radius: 6px;
+  background: #fff;
+}
+input:focus, select:focus { outline: 2px solid #9db0f5; border-color: #3b5bdb; }
+input.bad, select.bad { border-color: #d9480f; background: #fff4ee; }
+
+.btn {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  background: #dde2ef;
+  color: #222;
+  margin: 4px 6px 0 0;
+}
+.btn:hover { background: #cdd4e8; }
+.primary { background: #3b5bdb; color: #fff; }
+.primary:hover { background: #2f4bc0; }
+.big-btn { width: 100%; padding: 13px; font-size: 17px; margin: 0 0 16px; }
+.del { background: #f6d6d6; padding: 7px 11px; margin: 0; }
+.del:hover { background: #efbcbc; }
+
+.hint { margin: 0 0 12px; color: #666; font-size: 14px; }
+.grid3 { display: flex; gap: 12px; flex-wrap: wrap; }
+.grid3 label { flex: 1; min-width: 180px; font-size: 14px; color: #444; }
+.grid3 input { margin-top: 4px; }
+
+/* results */
+.gpa-big { font-size: 38px; font-weight: bold; margin: 2px 0; }
+.gpa-label { color: #666; font-size: 14px; }
+.stats { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+.stat { flex: 1; min-width: 200px; background: #f4f6fc; border-radius: 10px; padding: 12px 14px; }
+.comment { margin: 8px 0 14px; }
+.warn {
+  background: #fff3cd;
+  border-left: 4px solid #e0a800;
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin: 10px 0;
+  font-size: 14px;
+}
+.warn ul { margin: 4px 0 0 18px; padding: 0; }
+.note { background: #e7f5ff; border-left: 4px solid #1c7ed6; border-radius: 4px; padding: 8px 12px; margin: 10px 0; font-size: 14px; }
+.breakdown th, .breakdown td { border-bottom: 1px solid #e3e3e3; padding: 7px 6px; font-size: 14px; }
+
+footer { text-align: center; color: #777; font-size: 13px; margin-top: 22px; }
+
+@media (max-width: 520px) {
+  .col-credits { width: 74px; }
+  .col-grade { width: 84px; }
+  h1 { font-size: 25px; }
+}
