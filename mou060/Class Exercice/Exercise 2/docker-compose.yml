@@ -1,0 +1,30 @@
+services:
+  wordpress:
+    image: wordpress:6.5.3
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: mysql
+      WORDPRESS_DB_USER: wordpress_user
+      WORDPRESS_DB_PASSWORD: wordpress_password
+      WORDPRESS_DB_NAME: wordpress_db
+    depends_on:
+      - mysql
+    volumes:
+      - wp_files:/var/www/html
+
+  mysql:
+    image: mysql:8.3.0
+    environment:
+      MYSQL_DATABASE: wordpress_db
+      MYSQL_USER: wordpress_user
+      MYSQL_PASSWORD: wordpress_password
+      MYSQL_ROOT_PASSWORD: root_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  wp_files:
+    driver: local
+  mysql_data:
+    driver: local

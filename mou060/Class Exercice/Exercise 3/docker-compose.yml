@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  php-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: student_management_php
+    ports:
+      - "8080:80"
+    working_dir: /var/www/html
+    depends_on:
+      mysql-db:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - student-network
+
+  mysql-db:
+    image: mysql:8.2
+    container_name: student_management_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: student_management
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_USER: student_user
+      MYSQL_PASSWORD: studentpassword
+    volumes:
+      - mysql-data:/var/lib/mysql
+    ports:
+      - "3307:3306"
+    networks:
+      - student-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  student-network:
+    driver: bridge
+
+volumes:
+  mysql-data:
