@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Calculator | Homework 4 Project</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        :root {
+            --bg-main: #f7f9fc;
+            --bg-card: #ffffff;
+            --bg-display: #f1f3f6;
+            --text-primary: #1a1a2e;
+            --text-secondary: #64748b;
+            --btn-num: #eef2f7;
+            --btn-num-hover: #dde3ec;
+            --btn-op: #3b82f6;
+            --btn-op-hover: #2563eb;
+            --btn-func: #e2e8f0;
+            --btn-func-hover: #cbd5e1;
+            --btn-equal: #10b981;
+            --btn-equal-hover: #059669;
+            --shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        body.dark {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-display: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --btn-num: #334155;
+            --btn-num-hover: #475569;
+            --btn-op: #2563eb;
+            --btn-op-hover: #1d4ed8;
+            --btn-func: #475569;
+            --btn-func-hover: #64748b;
+            --btn-equal: #059669;
+            --btn-equal-hover: #047857;
+            --shadow: 0 10px 30px rgba(0,0,0,0.35);
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: var(--bg-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: background 0.3s ease;
+        }
+
+        .header-bar {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom:16px;
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        #themeToggle {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: none;
+            background-color: var(--btn-func);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+        #themeToggle:hover {
+            background-color: var(--btn-func-hover);
+        }
+
+        .calculator-container {
+            width:100%;
+            max-width:420px;
+            background-color: var(--bg-card);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow:hidden;
+        }
+
+        .display-area {
+            background-color: var(--bg-display);
+            padding: 24px 20px;
+        }
+
+        .history-text {
+            min-height:22px;
+            text-align:right;
+            font-size:0.95rem;
+            color: var(--text-secondary);
+            word-wrap: break-word;
+        }
+
+        .main-input {
+            width:100%;
+            background:transparent;
+            border:none;
+            text-align:right;
+            font-size:2.4rem;
+            font-weight:500;
+            color: var(--text-primary);
+            outline:none;
+            margin-top:8px;
+        }
+
+        .history-panel {
+            max-height:140px;
+            overflow-y:auto;
+            padding:10px 20px;
+            border-bottom:1px solid var(--btn-func);
+        }
+        .history-item {
+            text-align:right;
+            font-size:0.85rem;
+            color: var(--text-secondary);
+            padding:4px 0;
+            cursor:pointer;
+        }
+        .history-item:hover {
+            color: var(--btn-op);
+        }
+
+        .buttons-grid {
+            display:grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap:12px;
+            padding:20px;
+        }
+
+        button {
+            min-height:60px;
+            font-size:1.15rem;
+            border:none;
+            border-radius:12px;
+            cursor:pointer;
+            transition: all 0.18s ease;
+        }
+        button:active {
+            transform: scale(0.96);
+        }
+
+        .btn-func {
+            background-color: var(--btn-func);
+            color: var(--text-primary);
+        }
+        .btn-func:hover {
+            background-color: var(--btn-func-hover);
+        }
+
+        .btn-num {
+            background-color: var(--btn-num);
+            color: var(--text-primary);
+        }
+        .btn-num:hover {
+            background-color: var(--btn-num-hover);
+        }
+
+        .btn-op {
+            background-color: var(--btn-op);
+            color:#ffffff;
+        }
+        .btn-op:hover {
+            background-color: var(--btn-op-hover);
+        }
+
+        .btn-equal {
+            background-color: var(--btn-equal);
+            color:#ffffff;
+        }
+        .btn-equal:hover {
+            background-color: var(--btn-equal-hover);
+        }
+
+        .span-two {
+            grid-column: span 2;
+        }
+    </style>
+</head>
+<body>
+    <div class="header-bar">
+        <div class="project-title">Smart Calculator Project</div>
+        <button id="themeToggle">Toggle Theme</button>
+    </div>
+
+    <div class="calculator-container">
+        <div class="display-area">
+            <div class="history-text" id="upperHistory"></div>
+            <input class="main-input" id="mainDisplay" readonly>
+        </div>
+        <div class="history-panel" id="historyBox"></div>
+
+        <div class="buttons-grid">
+            <button class="btn-func" onclick="clearAll()">AC</button>
+            <button class="btn-func" onclick="backspace()">⌫</button>
+            <button class="btn-func" onclick="insertPercent()">%</button>
+            <button class="btn-op" onclick="insertChar('/')">/</button>
+
+            <button class="btn-num" onclick="insertChar('7')">7</button>
+            <button class="btn-num" onclick="insertChar('8')">8</button>
+            <button class="btn-num" onclick="insertChar('9')">9</button>
+            <button class="btn-op" onclick="insertChar('*')">×</button>
+
+            <button class="btn-num" onclick="insertChar('4')">4</button>
+            <button class="btn-num" onclick="insertChar('5')">5</button>
+            <button class="btn-num" onclick="insertChar('6')">6</button>
+            <button class="btn-op" onclick="insertChar('-')">-</button>
+
+            <button class="btn-num" onclick="insertChar('1')">1</button>
+            <button class="btn-num" onclick="insertChar('2')">2</button>
+            <button class="btn-num" onclick="insertChar('3')">3</button>
+            <button class="btn-op" onclick="insertChar('+')">+</button>
+
+            <button class="btn-num span-two" onclick="insertChar('0')">0</button>
+            <button class="btn-num" onclick="insertChar('.')">.</button>
+            <button class="btn-equal" onclick="computeResult()">=</button>
+        </div>
+    </div>
+
+    <script>
+        const mainDisplay = document.getElementById('mainDisplay');
+        const upperHistory = document.getElementById('upperHistory');
+        const historyBox = document.getElementById('historyBox');
+        const themeBtn = document.getElementById('themeToggle');
+
+        let calculationHistory = [];
+
+        themeBtn.addEventListener('click', ()=>{
+            document.body.classList.toggle('dark');
+        });
+
+        function insertChar(ch){
+            mainDisplay.value += ch;
+        }
+
+        function clearAll(){
+            mainDisplay.value = '';
+            upperHistory.textContent = '';
+        }
+
+        function backspace(){
+            mainDisplay.value = mainDisplay.value.slice(0,-1);
+        }
+
+        function insertPercent(){
+            mainDisplay.value += '/100';
+        }
+
+        function computeResult(){
+            try {
+                let expr = mainDisplay.value.replace(/×/g,'*');
+                const result = eval(expr);
+                upperHistory.textContent = `${mainDisplay.value} =`;
+                mainDisplay.value = String(result);
+
+                calculationHistory.push(`${upperHistory.textContent} ${result}`);
+                renderHistory();
+            } catch(err){
+                mainDisplay.value = 'Error';
+            }
+        }
+
+        function renderHistory(){
+            historyBox.innerHTML = '';
+            calculationHistory.slice(-8).forEach(item=>{
+                const div = document.createElement('div');
+                div.className = 'history-item';
+                div.textContent = item;
+                div.onclick = ()=>{
+                    const val = item.split('=')[1].trim();
+                    mainDisplay.value = val;
+                };
+                historyBox.appendChild(div);
+            })
+        }
+
+        document.addEventListener('keydown', (e)=>{
+            const allowed = ['0','1','2','3','4','5','6','7','8','9','.','+','-','*','/'];
+            if(allowed.includes(e.key)) insertChar(e.key);
+            if(e.key === 'Enter') computeResult();
+            if(e.key === 'Escape') clearAll();
+            if(e.key === 'Backspace') backspace();
+        })
+    </script>
+</body>
+</html>
