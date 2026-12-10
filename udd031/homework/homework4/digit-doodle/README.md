@@ -56,3 +56,6 @@ requirements.txt runtime dependencies: gradio, numpy, pillow
 
 `train_model.py` is documentation as much as code — rerunning it reproduces
 `model/digit_mlp.npz` exactly.
+
+## Deployed and running in Huggingface: 
+**[https://huggingface.co/spaces/Mejbahuddin/digit-doodle](https://huggingface.co/spaces/Mejbahuddin/digit-doodle)**
