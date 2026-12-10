@@ -1,0 +1,2 @@
+# CSV fixtures use the standard CRLF record terminator.
+*.csv whitespace=cr-at-eol
