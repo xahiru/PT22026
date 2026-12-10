@@ -1,0 +1,13 @@
+Professional Training - Homework 4: Gradio app on Hugging Face Spaces
+Student: HONARJO MOHAMMAD KAZIM
+Student ID: 20243120085
+
+App: PaletteLab - turn any photo into a colour palette (k-means clustering)
+
+Hugging Face Space link:
+https://huggingface.co/spaces/Honarjo/PaletteLab
+
+Direct app link:
+https://honarjo-palettelab.static.hf.space
+
+Source code: https://huggingface.co/spaces/Honarjo/PaletteLab/tree/main
