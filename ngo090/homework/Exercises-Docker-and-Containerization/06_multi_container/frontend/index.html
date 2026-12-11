@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Workspace</p>
+                <h1>Task Management System</h1>
+            </div>
+
+            <nav class="tabs" aria-label="Main navigation">
+                <button class="tab-button active" data-tab="home" type="button">Home</button>
+                <button class="tab-button" data-tab="tasks" type="button">Tasks</button>
+            </nav>
+        </header>
+
+        <section id="home-tab" class="tab-panel active">
+            <div class="welcome-card">
+                <p class="eyebrow">Personal dashboard</p>
+                <h2>Good to see you.</h2>
+                <p>Keep your work organized and make progress one task at a time.</p>
+                <button class="primary" id="home-tasks-button" type="button">View tasks</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total tasks</span>
+                    <strong id="home-task-count">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Completed</span>
+                    <strong id="home-completed-count">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Remaining</span>
+                    <strong id="home-remaining-count">0</strong>
+                </div>
+            </div>
+        </section>
+
+        <section id="tasks-tab" class="tab-panel">
+            <div class="card tasks-card">
+                <div class="tasks-heading">
+                    <div>
+                        <p class="eyebrow">Workspace</p>
+                        <h2>Tasks</h2>
+                        <p id="task-count">Loading tasks...</p>
+                    </div>
+                    <div class="heading-actions">
+                        <button id="refresh-button" class="secondary" type="button">Refresh</button>
+                        <button id="open-add-task" class="primary add-button" type="button">+ Add task</button>
+                    </div>
+                </div>
+
+                <div id="tasks-list" class="tasks-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="task-modal" class="modal" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button id="close-add-task" class="modal-close" type="button" aria-label="Close">×</button>
+            <p class="eyebrow">New task</p>
+            <h2 id="modal-title">Add a task</h2>
+            <p class="modal-description">Create a new task for your workspace.</p>
+
+            <form id="task-form">
+                <label for="title">Task title</label>
+                <input id="title" name="title" type="text" placeholder="e.g. Prepare project presentation" required>
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description" placeholder="Add details about this task"></textarea>
+
+                <button class="primary modal-submit" type="submit">Create task</button>
+                <p id="form-message" class="message"></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
