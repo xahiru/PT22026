@@ -2,6 +2,10 @@
 
 This project is Exercise 3: a PHP and MySQL web application deployed with Docker Compose.
 
+<p align="center">
+  <img src="screenshoots/img2.png" alt="Screenshot" width="600">
+</p>
+
 The application allows users to:
 
 - Add student records

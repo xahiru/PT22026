@@ -2,6 +2,10 @@
 
 This folder contains Exercise 1: a personal portfolio website containerized with Docker and served by Nginx.
 
+<p align="center">
+  <img src="screenshoots/img2.png" alt="Screenshot" width="600">
+</p>
+
 ## Folder structure
 
 ```text

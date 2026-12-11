@@ -2,6 +2,10 @@
 
 This project is Question 6: a multi-container web application using Docker Compose.
 
+<p align="center">
+  <img src="screenshoots/img3.png" alt="Screenshot" width="600">
+</p>
+
 The system is a Task Management System that allows users to:
 
 - Create tasks

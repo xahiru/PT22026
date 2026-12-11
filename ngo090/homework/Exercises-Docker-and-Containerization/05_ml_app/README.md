@@ -4,6 +4,10 @@ This project is Question 5: a Python machine-learning application that classifie
 
 The application uses Flask for the web interface and scikit-learn for the machine-learning model.
 
+<p align="center">
+  <img src="screenshoots/img4.png" alt="Screenshot" width="600">
+</p>
+
 ## Project structure
 
 ```text

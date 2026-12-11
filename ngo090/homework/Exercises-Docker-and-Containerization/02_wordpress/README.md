@@ -2,6 +2,10 @@
 
 This project is Exercise 2: deploying a WordPress website with Docker Compose.
 
+<p align="center">
+  <img src="screenshoots/img2.png" alt="Screenshot" width="600">
+</p>
+
 The application uses two containers:
 
 - **WordPress**: runs the website and is available through the browser.

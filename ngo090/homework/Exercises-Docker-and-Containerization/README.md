@@ -2,7 +2,20 @@
 
 This repository contains the completed practical exercises for Docker and containerization.
 
-The projects progress from a simple static website to a multi-container application.
+## Project gallery
+
+<table>
+  <tr>
+    <td align="center"><img src="01_portfolio/screenshoots/img2.png" alt="Personal portfolio" width="300"><br><sub>Exercise 1: Personal Portfolio</sub></td>
+    <td align="center"><img src="02_wordpress/screenshoots/img2.png" alt="WordPress website" width="300"><br><sub>Exercise 2: WordPress Website</sub></td>
+    <td align="center"><img src="03_web_app/screenshoots/img2.png" alt="Student management system" width="300"><br><sub>Exercise 3: Student Management</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="04_github_profile/profile.png" alt="GitHub profile" width="300"><br><sub>Exercise 4: GitHub Profile</sub></td>
+    <td align="center"><img src="05_ml_app/screenshoots/img4.png" alt="Sentiment analysis" width="300"><br><sub>Exercise 5: Sentiment Analysis</sub></td>
+    <td align="center"><img src="06_multi_container/screenshoots/img3.png" alt="Task management system" width="300"><br><sub>Exercise 6: Task Management</sub></td>
+  </tr>
+</table>
 
 ## Project overview
 
@@ -29,6 +42,7 @@ Exercises-Docker-and-Containerization/
 ```
 
 Each exercise folder contains its own source code, Docker configuration, README, and screenshots where applicable.
+
 
 ## Exercise 1: Personal Portfolio
 
