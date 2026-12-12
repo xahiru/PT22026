@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Management System</title>
+</head>
+<body>
+  <main>
+    <h1>Task Management System</h1>
+
+    <form id="task-form">
+      <label for="title">New task</label>
+      <input id="title" required maxlength="120">
+      <button type="submit">Add task</button>
+    </form>
+
+    <p id="status" role="status"></p>
+    <ul id="tasks"></ul>
+  </main>
+
+  <script>
+    const form = document.querySelector("#task-form");
+    const title = document.querySelector("#title");
+    const list = document.querySelector("#tasks");
+    const statusMessage = document.querySelector("#status");
+
+    async function api(path = "", options = {}) {
+      const response = await fetch("/api/tasks" + path, options);
+
+      if (!response.ok) {
+        throw new Error("The request failed. Check that the containers are running.");
+      }
+
+      if (response.status !== 204) {
+        return response.json();
+      }
+    }
+
+    async function loadTasks() {
+      const tasks = await api();
+      list.replaceChildren();
+
+      for (const task of tasks) {
+        const row = document.createElement("li");
+        row.textContent = `${task.title} (${task.done ? "Complete" : "Open"})`;
+
+        const toggleButton = document.createElement("button");
+        toggleButton.textContent = task.done ? "Reopen" : "Complete";
+        toggleButton.onclick = () => update(() => api(`/${task.id}`, {
+          method: "PATCH"
+        }));
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.onclick = () => update(() => api(`/${task.id}`, {
+          method: "DELETE"
+        }));
+
+        row.append(" ", toggleButton, " ", deleteButton);
+        list.append(row);
+      }
+    }
+
+    async function update(action) {
+      try {
+        statusMessage.textContent = "";
+        await action();
+        await loadTasks();
+      } catch (error) {
+        statusMessage.textContent = error.message;
+      }
+    }
+
+    form.onsubmit = event => {
+      event.preventDefault();
+
+      update(async () => {
+        await api("", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({title: title.value.trim()})
+        });
+        form.reset();
+      });
+    };
+
+    loadTasks().catch(error => {
+      statusMessage.textContent = error.message;
+    });
+  </script>
+</body>
+</html>
