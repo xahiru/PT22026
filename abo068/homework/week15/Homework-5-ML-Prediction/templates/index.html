@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Performance Predictor — a Dockerized Flask and scikit-learn machine learning application.">
+  <meta name="theme-color" content="#12342c">
+  <title>GradeCast &mdash; Student Performance Predictor</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#predictor">Skip to the predictor</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="GradeCast home">
+        <span class="brand-mark" aria-hidden="true">GC</span>
+        <span class="brand-name">GradeCast<small>Student success lab</small></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#predictor">Predictor</a>
+        <a href="#how">How it works</a>
+        <a href="{{ url_for('health') }}" target="_blank" rel="noopener noreferrer">API health <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+
+      <span class="live-pill"><span class="live-dot" aria-hidden="true"></span> Model live</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Week 15 &middot; Machine learning in a container</p>
+          <h1>See where the <em>semester is heading.</em></h1>
+          <p class="hero-lead">
+            Adjust four everyday study habits and get an instant final-score estimate from a
+            trained Random Forest model. It is a small project, but it covers the whole path:
+            data, training, evaluation, a Flask API, and a Docker image.
+          </p>
+        </div>
+
+        <aside class="hero-summary" aria-label="Model summary">
+          <span class="summary-label">This build</span>
+          <h2>A model you can <em>question.</em></h2>
+          <dl class="summary-list">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>Random Forest</dd>
+            </div>
+            <div>
+              <dt>Input features</dt>
+              <dd>{{ features|length }}</dd>
+            </div>
+            <div>
+              <dt>Test R&sup2;</dt>
+              <dd>{{ '%.2f'|format(metrics.test_metrics.r2) }}</dd>
+            </div>
+            <div>
+              <dt>Deployment</dt>
+              <dd>Docker + Gunicorn</dd>
+            </div>
+          </dl>
+          <p class="summary-note">Trained on {{ metrics.dataset.rows|default(0) }} synthetic student records.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="predictor-section" id="predictor" aria-labelledby="predictorTitle">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Try the model</p>
+            <h2 id="predictorTitle">Build a study profile.</h2>
+          </div>
+          <p class="section-lead">
+            Move a slider or type a number. The estimate updates through the Flask API and the
+            saved model; nothing is stored or sent anywhere else.
+          </p>
+        </div>
+
+        <div class="predictor-grid">
+          <section class="panel form-panel" aria-labelledby="profileTitle">
+            <div class="panel-head">
+              <div>
+                <span class="panel-eyebrow">Inputs</span>
+                <h3 id="profileTitle">Your study profile</h3>
+              </div>
+              <span class="input-count">{{ fields|length }} features</span>
+            </div>
+
+            <form id="predictorForm" novalidate>
+              <div class="fields">
+                {% for field in fields %}
+                  {% set limits = feature_limits[field.key] %}
+                  <div class="input-block" data-input-block="{{ field.key }}">
+                    <div class="input-head">
+                      <label for="{{ field.key }}">{{ field.label }}</label>
+                      <div class="number-wrap">
+                        <input
+                          type="number"
+                          id="{{ field.key }}"
+                          name="{{ field.key }}"
+                          value="{{ field.default }}"
+                          min="{{ limits.min }}"
+                          max="{{ limits.max }}"
+                          step="{{ limits.step }}"
+                          inputmode="decimal"
+                          data-number
+                          data-field="{{ field.key }}"
+                          data-unit="{{ field.unit }}"
+                          required
+                          aria-describedby="{{ field.key }}_hint {{ field.key }}_error"
+                        >
+                        <span>{{ field.unit }}</span>
+                      </div>
+                    </div>
+                    <input
+                      type="range"
+                      class="range"
+                      value="{{ field.default }}"
+                      min="{{ limits.min }}"
+                      max="{{ limits.max }}"
+                      step="{{ limits.step }}"
+                      data-range
+                      data-field="{{ field.key }}"
+                      aria-label="Adjust {{ field.label|lower }}"
+                    >
+                    <div class="range-scale" aria-hidden="true">
+                      <span>{{ limits.min }}</span>
+                      <span>{{ limits.max }}</span>
+                    </div>
+                    <p class="field-hint" id="{{ field.key }}_hint">{{ field.hint }}</p>
+                    <p class="field-error" id="{{ field.key }}_error" data-error-for="{{ field.key }}"></p>
+                  </div>
+                {% endfor %}
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="button button-primary" id="predictButton">
+                  <span class="button-label">Predict final score</span>
+                  <span class="button-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+                <button type="button" class="button button-quiet" id="resetButton">Reset sample</button>
+              </div>
+
+              <p class="form-footnote">
+                This is a learning project. A prediction is an estimate, not a decision about a student&rsquo;s ability.
+              </p>
+            </form>
+          </section>
+
+          <section class="panel result-panel" id="resultCard" data-band="on-track" aria-labelledby="resultTitle" aria-live="polite">
+            <div class="result-head">
+              <span class="panel-eyebrow panel-eyebrow-light">Model output</span>
+              <span class="band-badge" id="bandBadge">On track</span>
+            </div>
+
+            <div class="score-area">
+              <div class="score-ring" id="scoreRing" role="img" aria-label="Predicted final score">
+                <div class="score-ring-inner">
+                  <strong id="scoreValue">&mdash;</strong>
+                  <span>out of 100</span>
+                </div>
+              </div>
+              <div class="score-copy">
+                <p class="score-label">Predicted final score</p>
+                <h3 id="resultTitle">On track</h3>
+                <p id="resultMessage">Adjust the profile and the estimate will appear here.</p>
+                <p class="result-error" id="resultError" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="result-divider"></div>
+
+            <div class="importance-block">
+              <div class="importance-head">
+                <h4>What moves the estimate</h4>
+                <span>Feature importance</span>
+              </div>
+              <div class="importance-list">
+                {% for label, importance in metrics.feature_importance.items() %}
+                  <div class="importance-row">
+                    <span class="importance-label">{{ label }}</span>
+                    <div class="importance-track" aria-hidden="true">
+                      <span style="width: {{ '%.1f'|format(importance * 100) }}%"></span>
+                    </div>
+                    <strong>{{ '%.0f'|format(importance * 100) }}%</strong>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="result-divider"></div>
+
+            <dl class="result-stats">
+              <div>
+                <dt>Test MAE</dt>
+                <dd>{{ '%.2f'|format(metrics.test_metrics.mae) }} <small>points</small></dd>
+              </div>
+              <div>
+                <dt>Test RMSE</dt>
+                <dd>{{ '%.2f'|format(metrics.test_metrics.rmse) }} <small>points</small></dd>
+              </div>
+              <div>
+                <dt>Training rows</dt>
+                <dd>{{ metrics.dataset.train_rows|default(0) }}</dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="container">
+        <div class="section-heading section-heading-wide">
+          <div>
+            <p class="section-kicker">Behind the estimate</p>
+            <h2>Small model. <em>Clear process.</em></h2>
+          </div>
+          <p class="section-lead">
+            Every piece is included so the result can be reproduced, inspected, and run on another machine.
+          </p>
+        </div>
+
+        <div class="how-grid">
+          <div class="steps">
+            <article class="step">
+              <span class="step-number">01</span>
+              <div>
+                <h3>Create the data</h3>
+                <p>A fixed-seed generator builds {{ metrics.dataset.rows|default(0) }} synthetic records from four inputs and one final score, with normal noise.</p>
+                <span class="step-tag">data/student_performance.csv</span>
+              </div>
+            </article>
+
+            <article class="step">
+              <span class="step-number">02</span>
+              <div>
+                <h3>Train and evaluate</h3>
+                <p>An 80 / 20 split trains a 300-tree Random Forest. R&sup2;, MAE, and RMSE are recorded on the held-out set and saved beside the model.</p>
+                <span class="step-tag">model/student_performance_model.joblib</span>
+              </div>
+            </article>
+
+            <article class="step">
+              <span class="step-number">03</span>
+              <div>
+                <h3>Serve it from a container</h3>
+                <p>Flask exposes the interface and JSON API; Gunicorn serves the app. The image includes the Python, trained model, templates, and static assets.</p>
+                <span class="step-tag">Dockerfile &middot; requirements.txt</span>
+              </div>
+            </article>
+          </div>
+
+          <aside class="api-card" aria-label="API request example">
+            <div class="api-card-head">
+              <span class="api-dot"></span>
+              <span>POST /api/predict</span>
+              <span class="api-method">Flask</span>
+            </div>
+            <pre><code>curl -X POST http://localhost:8084/api/predict \
+  -H "Content-Type: application/json" \
+  -d '{
+    "study_hours_per_week": 18,
+    "attendance_percent": 92,
+    "previous_exam_score": 80,
+    "sleep_hours_per_night": 7.5
+  }'</code></pre>
+            <div class="api-card-foot">
+              <span>JSON response</span>
+              <span class="api-response">&larr; predicted_score + band</span>
+            </div>
+            <p class="api-note">
+              Validation is repeated on the server for every field, so the API is safe to use
+              without the web form.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">GradeCast <span aria-hidden="true">&middot;</span> Student Performance Predictor</span>
+      <span>Ossama Abouaazza &middot; Yunnan University &middot; Week 15 Homework 5</span>
+      <span class="footer-tech">Flask &middot; scikit-learn &middot; Docker</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
