@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MD Rony Howlader | Software Engineering Student</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <nav class="navbar container">
+
+        <a href="#home" class="logo">RONY<span>.</span></a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+
+<main>
+
+    <!-- HOME SECTION -->
+    <section id="home" class="hero">
+
+        <div class="container hero-content">
+
+            <div class="hero-text">
+
+                <p class="subtitle">WELCOME TO MY PORTFOLIO</p>
+
+                <h1>
+                    Hi, I'm <span>MD Rony Howlader</span>
+                </h1>
+
+                <h2>Software Engineering Student</h2>
+
+                <p class="description">
+                    I am passionate about software development,
+                    machine learning, and building practical
+                    technology solutions.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn primary-btn">
+                        View My Projects
+                    </a>
+
+                    <a href="#contact" class="btn secondary-btn">
+                        Contact Me
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="hero-card">
+                <div class="profile-icon">RH</div>
+                <h3>Software Engineering</h3>
+                <p>Student | Developer | Learner</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <p>GET TO KNOW ME</p>
+                <h2>About Me</h2>
+            </div>
+
+            <div class="about-content">
+
+                <div>
+                    <h3>Hello! I'm Rony.</h3>
+
+                    <p>
+                        I am a Software Engineering student at
+                        Yunnan University, China.
+                        I enjoy learning programming concepts,
+                        developing applications, and exploring
+                        new technologies.
+                    </p>
+
+                    <p>
+                        My academic interests include Python,
+                        C++, Machine Learning, Database Systems,
+                        and Software Development.
+                    </p>
+                </div>
+
+                <div class="skills-box">
+                    <h3>Technical Skills</h3>
+
+                    <div class="skill-list">
+                        <span>Python</span>
+                        <span>C++</span>
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>Machine Learning</span>
+                        <span>SQL</span>
+                        <span>Git</span>
+                        <span>Docker</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="section projects-section">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <p>MY WORK</p>
+                <h2>Academic Projects</h2>
+            </div>
+
+            <div class="project-grid">
+
+                <article class="project-card">
+                    <span class="project-number">01</span>
+                    <h3>Spam Email Detection</h3>
+                    <p>
+                        A machine learning application that
+                        classifies emails as spam or legitimate
+                        messages using Python.
+                    </p>
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>Machine Learning</span>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <span class="project-number">02</span>
+                    <h3>Student Management System</h3>
+                    <p>
+                        An academic application for managing
+                        student information and database records.
+                    </p>
+                    <div class="tags">
+                        <span>C++</span>
+                        <span>Database</span>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <span class="project-number">03</span>
+                    <h3>Image Classification</h3>
+                    <p>
+                        An image classification project developed
+                        using deep learning techniques and PyTorch.
+                    </p>
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>PyTorch</span>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <p>GET IN TOUCH</p>
+                <h2>Contact Me</h2>
+            </div>
+
+            <div class="contact-content">
+
+                <p>
+                    I am always interested in learning,
+                    collaborating, and discussing technology.
+                </p>
+
+                <p class="contact-item">
+                    Email:
+                    <a href="mailto:your.email@example.com">
+                        your.email@example.com
+                    </a>
+                </p>
+
+                <p class="contact-item">
+                    University: Yunnan University, China
+                </p>
+
+                <form id="contactForm" class="contact-form">
+
+                    <input type="text"
+                           id="name"
+                           placeholder="Your Name"
+                           required>
+
+                    <input type="email"
+                           id="email"
+                           placeholder="Your Email"
+                           required>
+
+                    <textarea id="message"
+                              placeholder="Your Message"
+                              rows="5"
+                              required></textarea>
+
+                    <button type="submit" class="btn primary-btn">
+                        Submit Message
+                    </button>
+
+                    <p id="formStatus" role="status"></p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+
+    <div class="container">
+        <p>
+            © <span id="year"></span> MD Rony Howlader.
+            All Rights Reserved.
+        </p>
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

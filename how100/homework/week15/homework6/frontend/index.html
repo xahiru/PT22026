@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rony | Task Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container navbar">
+
+        <a href="#" class="logo">
+            TASK<span>.</span>FLOW
+        </a>
+
+        <div class="header-label">
+            Task Management Dashboard
+        </div>
+
+        <div class="user-profile">
+            <div class="avatar">RH</div>
+            <span>Administrator</span>
+        </div>
+
+    </div>
+</header>
+
+
+<main class="container">
+
+    <!-- Dashboard Heading -->
+
+    <section class="welcome-section">
+
+        <div>
+            <p class="eyebrow">WORKSPACE OVERVIEW</p>
+
+            <h1>Manage Your Tasks</h1>
+
+            <p class="welcome-text">
+                Organize your work, track progress, and
+                accomplish your daily goals.
+            </p>
+        </div>
+
+        <div class="date-box">
+            <span>YOUR WORKSPACE</span>
+            <strong>Task Dashboard</strong>
+        </div>
+
+    </section>
+
+
+    <!-- Statistics -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total Tasks</p>
+            <h2 id="totalTasks">0</h2>
+            <span>All registered tasks</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending Tasks</p>
+            <h2 id="pendingTasks">0</h2>
+            <span>Tasks waiting for completion</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Completed Tasks</p>
+            <h2 id="completedTasks">0</h2>
+            <span>Successfully completed</span>
+        </div>
+
+    </section>
+
+
+    <!-- Main Workspace -->
+
+    <section class="workspace-grid">
+
+
+        <!-- Add Task Form -->
+
+        <div class="panel form-panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <p class="eyebrow">TASK MANAGEMENT</p>
+                    <h2 id="formTitle">Create New Task</h2>
+                </div>
+
+                <span class="panel-icon">+</span>
+
+            </div>
+
+
+            <form id="taskForm">
+
+                <input type="hidden" id="taskId">
+
+                <div class="form-group">
+
+                    <label for="taskTitle">
+                        Task Title
+                    </label>
+
+                    <input
+                        type="text"
+                        id="taskTitle"
+                        placeholder="Enter task title..."
+                        required
+                        maxlength="150"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="taskDescription">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="taskDescription"
+                        placeholder="Describe your task..."
+                        rows="5"
+                    ></textarea>
+
+                </div>
+
+
+                <button type="submit" class="btn primary-btn" id="submitBtn">
+                    + Add Task
+                </button>
+
+                <button type="button" class="btn cancel-btn"
+                        id="cancelEdit" hidden>
+                    Cancel
+                </button>
+
+            </form>
+
+            <p id="formMessage" class="message" role="status"></p>
+
+        </div>
+
+
+        <!-- Task List -->
+
+        <div class="panel tasks-panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <p class="eyebrow">YOUR WORK</p>
+                    <h2>Task List</h2>
+                </div>
+
+                <span id="taskCount" class="task-count">
+                    0 Tasks
+                </span>
+
+            </div>
+
+
+            <!-- Filters -->
+
+            <div class="filter-buttons">
+
+                <button class="filter-btn active" data-filter="all">
+                    All
+                </button>
+
+                <button class="filter-btn" data-filter="pending">
+                    Pending
+                </button>
+
+                <button class="filter-btn" data-filter="completed">
+                    Completed
+                </button>
+
+            </div>
+
+
+            <!-- Task Container -->
+
+            <div id="taskList" class="task-list">
+
+                <div class="empty-state">
+                    Loading tasks...
+                </div>
+
+            </div>
+
+            <p id="apiMessage" class="message" role="status"></p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+
+    <p>
+        © 2026 Rony | Task Management System
+    </p>
+
+    <p>
+        Built with HTML, CSS, JavaScript, Flask and MySQL
+    </p>
+
+</footer>
+
+</body>
+</html>
