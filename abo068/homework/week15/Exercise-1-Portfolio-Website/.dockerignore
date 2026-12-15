@@ -1,0 +1,7 @@
+README.md
+tests/
+screenshots/
+*.md
+.git
+.gitignore
+.DS_Store
