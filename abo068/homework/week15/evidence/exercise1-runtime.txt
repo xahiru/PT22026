@@ -1,0 +1,30 @@
+﻿Exercise 1 - Portfolio runtime and rebuild check
+Date: 2026-12-16T01:01:56.3192153+08:00
+
+$ docker build -t abo068/portfolio:week15 .
+#8 exporting config sha256:c8b328759cc4e92fd45177f3162ad712b3de36fd6e180616df42978f8bc738d0 0.0s done
+#8 exporting attestation manifest sha256:13a860d874aba5f21c4574e15761906304fdf5616a096f3d521a00461b2d3ada 0.0s done
+#8 exporting manifest list sha256:289f1206ed559ae841add86e85eceedbf8d136f393e0409d74146976a334d63c 0.0s done
+#8 naming to docker.io/abo068/portfolio:week15 done
+#8 unpacking to docker.io/abo068/portfolio:week15 0.0s done
+#8 DONE 0.2s
+
+$ docker stop portfolio-week15; docker rm portfolio-week15
+portfolio-week15
+portfolio-week15
+
+$ docker run -d --name portfolio-week15 -p 8081:80 abo068/portfolio:week15
+3f8427572fb18862bcb7ef38888bd92f2f9954c1844d1491da7914bfb803cca2
+
+$ docker ps --filter name=portfolio-week15 --format "table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"
+NAMES              IMAGE                     STATUS                            PORTS
+portfolio-week15   abo068/portfolio:week15   Up 4 seconds (health: starting)   0.0.0.0:8081->80/tcp, [::]:8081->80/tcp
+
+HTTP status:
+200
+
+Container health:
+starting
+
+Container health after health-check window:
+healthy

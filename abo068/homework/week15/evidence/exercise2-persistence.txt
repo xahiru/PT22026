@@ -1,0 +1,72 @@
+﻿Exercise 2 - WordPress persistence check
+Date: 2026-12-16T01:00:19.2576052+08:00
+
+$ docker compose down
+docker :  Container wp-week15-site Stopping 
+At line:1 char:471
++ ... alPath $log -Append -Encoding UTF8; (docker compose down 2>&1) | Out- ...
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container wp-week15-site Stopping :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container wp-week15-site Stopped 
+ Container wp-week15-site Removing 
+ Container wp-week15-site Removed 
+ Container wp-week15-db Stopping 
+ Container wp-week15-db Stopped 
+ Container wp-week15-db Removing 
+ Container wp-week15-db Removed 
+ Network wp-week15-network Removing 
+ Network wp-week15-network Removed 
+
+$ docker compose up -d
+docker :  Network wp-week15-network Creating 
+At line:1 char:631
++ ... lPath $log -Append -Encoding UTF8; (docker compose up -d 2>&1) | Out- ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Network wp-week15-network Creating :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Network wp-week15-network Created 
+ Container wp-week15-db Creating 
+ Container wp-week15-db Created 
+ Container wp-week15-site Creating 
+ Container wp-week15-site Created 
+ Container wp-week15-db Starting 
+ Container wp-week15-db Started 
+ Container wp-week15-db Waiting 
+ Container wp-week15-db Healthy 
+ Container wp-week15-site Starting 
+ Container wp-week15-site Started 
+
+Containers healthy after restart: True
+
+$ docker compose ps
+NAME             IMAGE              COMMAND                  SERVICE     CREATED          STATUS                    PORTS
+wp-week15-db     mysql:8.0          "docker-entrypoint.s…"   db          13 seconds ago   Up 13 seconds (healthy)   3306/tcp, 33060/tcp
+wp-week15-site   wordpress:latest   "docker-entrypoint.s…"   wordpress   13 seconds ago   Up 7 seconds (healthy)    0.0.0.0:8082->80/tcp, [::]:8082->80/tcp
+
+$ docker compose run --rm --no-deps -T --entrypoint wp wpcli db check
+wordpress.wp_commentmeta                           OK
+wordpress.wp_comments                              OK
+wordpress.wp_links                                 OK
+wordpress.wp_options                               OK
+wordpress.wp_postmeta                              OK
+wordpress.wp_posts                                 OK
+wordpress.wp_term_relationships                    OK
+wordpress.wp_term_taxonomy                         OK
+wordpress.wp_termmeta                              OK
+wordpress.wp_terms                                 OK
+wordpress.wp_usermeta                              OK
+wordpress.wp_users                                 OK
+Success: Database checked.
+
+$ docker compose run --rm --no-deps -T --entrypoint wp wpcli post list --post_type=page --post_status=publish --fields=ID,post_title,post_name
+ID	post_title	post_name
+7	Contact	contact
+6	Projects	projects
+5	About	about
+4	Home	home
+
+HTTP status after restart:
+200
