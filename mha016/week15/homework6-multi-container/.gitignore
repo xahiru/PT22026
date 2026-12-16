@@ -1,0 +1,24 @@
+# Local environment overrides (copy from .env.example; never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary dependency-verification directories
+.pip-tmp/
+.verify-deps/

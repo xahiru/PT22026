@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard · CourseReg</title>
+  <meta name="description" content="Student Course Registration System - a multi-container Docker Compose demo (Nginx, Flask, MySQL)." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cpath d='M14 27 32 18l18 9-18 9-18-9Zm8 6v9c5 4 15 4 20 0v-9' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <!-- ================================================================ -->
+    <!-- Sidebar                                                          -->
+    <!-- ================================================================ -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10 12 5 2 10l10 5 10-5Z" />
+            <path d="M6 12v5c3 2 9 2 12 0v-5" />
+          </svg>
+        </div>
+        <div>
+          <p class="brand-name">CourseReg</p>
+          <p class="brand-sub">Registrar's Office</p>
+        </div>
+      </div>
+
+      <p class="nav-label">Menu</p>
+      <nav class="nav" aria-label="Primary navigation">
+        <button class="nav-item active" type="button" data-view="dashboard" aria-controls="view-dashboard" aria-current="page">
+          <span class="nav-item-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            <span>Dashboard</span>
+          </span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="students" aria-controls="view-students">
+          <span class="nav-item-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>Students</span>
+          </span>
+          <span class="nav-count" id="nav-count-students">—</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="courses" aria-controls="view-courses">
+          <span class="nav-item-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+            <span>Courses</span>
+          </span>
+          <span class="nav-count" id="nav-count-courses">—</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="registrations" aria-controls="view-registrations">
+          <span class="nav-item-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="8" y="2" width="8" height="4" rx="1" />
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+              <path d="m9 14 2 2 4-4" />
+            </svg>
+            <span>Registrations</span>
+          </span>
+          <span class="nav-count" id="nav-count-registrations">—</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-card">
+          <span class="sidebar-card-title">Dockerized stack</span>
+          <p>Nginx frontend &rarr; Flask API &rarr; MySQL database on one bridge network.</p>
+        </div>
+        <p class="sidebar-credit">
+          <strong>Mhania Hatim</strong>
+          ID 20243120016 · Homework 6
+        </p>
+      </div>
+    </aside>
+
+    <!-- ================================================================ -->
+    <!-- Main column                                                      -->
+    <!-- ================================================================ -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-titles">
+          <h1 id="view-title">Dashboard</h1>
+          <p id="view-subtitle">Overview of students, courses and registrations</p>
+        </div>
+        <div class="topbar-actions">
+          <span id="health-badge" class="health-badge is-checking" role="status" title="Checking API and database connectivity">
+            <span class="health-dot" aria-hidden="true"></span>
+            <span id="health-label">Checking system…</span>
+          </span>
+          <button id="refresh-btn" class="btn btn-secondary" type="button" title="Reload data from the API">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <path d="M21 3v6h-6" />
+            </svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <noscript>
+          <div class="noscript">CourseReg needs JavaScript to load data from the API. Please enable JavaScript and reload the page.</div>
+        </noscript>
+
+        <div id="app-banner" class="alert alert-error" role="alert" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 8v4" />
+            <path d="M12 16h.01" />
+          </svg>
+          <div class="alert-content">
+            <strong>Something went wrong</strong>
+            <span id="app-banner-text"></span>
+          </div>
+          <button id="retry-btn" class="btn btn-secondary btn-small" type="button">Try again</button>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- Dashboard view                                               -->
+        <!-- ============================================================ -->
+        <section class="view active" id="view-dashboard" data-view="dashboard" aria-label="Dashboard">
+          <div class="stats-grid">
+            <article class="stat-card stat-students">
+              <div class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <div class="stat-content">
+                <p class="stat-label">Students</p>
+                <p class="stat-value" id="stat-students">…</p>
+                <p class="stat-hint">Enrolled in the system</p>
+              </div>
+            </article>
+
+            <article class="stat-card stat-courses">
+              <div class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+              </div>
+              <div class="stat-content">
+                <p class="stat-label">Courses</p>
+                <p class="stat-value" id="stat-courses">…</p>
+                <p class="stat-hint">Available in the catalogue</p>
+              </div>
+            </article>
+
+            <article class="stat-card stat-registrations">
+              <div class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="8" y="2" width="8" height="4" rx="1" />
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                  <path d="m9 14 2 2 4-4" />
+                </svg>
+              </div>
+              <div class="stat-content">
+                <p class="stat-label">Registrations</p>
+                <p class="stat-value" id="stat-registrations">…</p>
+                <p class="stat-hint">Active course enrollments</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="card" aria-labelledby="recent-title">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" id="recent-title">Recent registrations</h2>
+                  <p class="card-subtitle">The latest students enrolled in courses</p>
+                </div>
+                <button class="link-btn" type="button" data-goto="registrations">
+                  View all
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+              <div class="card-body">
+                <div id="recent-registrations" class="recent-list"></div>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="capacity-title">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" id="capacity-title">Course capacity</h2>
+                  <p class="card-subtitle">Seats filled per course</p>
+                </div>
+                <button class="link-btn" type="button" data-goto="courses">
+                  Manage
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+              <div class="card-body">
+                <div id="course-capacity" class="capacity-list"></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- Students view                                                -->
+        <!-- ============================================================ -->
+        <section class="view" id="view-students" data-view="students" aria-labelledby="students-list-title" hidden>
+          <div class="workspace">
+            <section class="card form-card" aria-labelledby="student-form-title">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" id="student-form-title">Add a student</h2>
+                  <p class="card-subtitle">Create a new student record</p>
+                </div>
+              </div>
+              <form id="student-form" class="form" novalidate>
+                <div class="field">
+                  <label for="student-full-name">Full name</label>
+                  <input class="input" id="student-full-name" name="full_name" type="text" maxlength="120" placeholder="e.g. Amina El Idrissi" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="student-email">Email address</label>
+                  <input class="input" id="student-email" name="email" type="email" maxlength="190" placeholder="name@student.university.edu" autocomplete="email" required />
+                </div>
+                <div class="field">
+                  <label for="student-number">Student number</label>
+                  <input class="input" id="student-number" name="student_number" type="text" maxlength="40" placeholder="e.g. 20243120006" autocomplete="off" required />
+                </div>
+                <div class="field">
+                  <label for="student-major">Major</label>
+                  <input class="input" id="student-major" name="major" type="text" maxlength="120" placeholder="e.g. Computer Science" autocomplete="off" required />
+                </div>
+                <p class="form-hint">Email and student number must be unique.</p>
+                <button class="btn btn-primary btn-block" type="submit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14" />
+                    <path d="M5 12h14" />
+                  </svg>
+                  <span>Add student</span>
+                </button>
+              </form>
+            </section>
+
+            <section class="card table-card" aria-labelledby="students-list-title">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" id="students-list-title">All students</h2>
+                  <p class="card-subtitle">Records stored in the <code>students</code> table</p>
+                </div>
+                <span class="count-badge" id="students-count">—</span>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Student</th>
+                      <th scope="col">Student number</th>
+                      <th scope="col">Major</th>
+                      <th scope="col">Courses</th>
+                    </tr>
+                  </thead>
+                  <tbody id="students-tbody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- Courses view                                                 -->
+        <!-- ============================================================ -->
+        <section class="view" id="view-courses" data-view="courses" aria-labelledby="courses-panel-title" hidden>
+          <div class="workspace">
+            <section class="card form-card" aria-labelledby="course-form-title">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" id="course-form-title">Add a course</h2>
+                  <p class="card-subtitle">Create a new course offering</p>
+                </div>
+              </div>
+              <form id="course-form" class="form" novalidate>
+                <div class="field">
+                  <label for="course-code">Course code</label>
+                  <input class="input" id="course-code" name="course_code" type="text" maxlength="20" placeholder="e.g. CS101" autocomplete="off" required />
+                </div>
+                <div class="field">
+                  <label for="course-title">Course title</label>
+                  <input class="input" id="course-title" name="title" type="text" maxlength="150" placeholder="e.g. Algorithms and Data Structures" autocomplete="off" required />
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="course-credits">Credits</label>
+                    <input class="input" id="course-credits" name="credits" type="number" min="1" max="12" step="1" value="3" required />
+                  </div>
+                  <div class="field">
+                    <label for="course-capacity-input">Capacity</label>
+                    <input class="input" id="course-capacity-input" name="capacity" type="number" min="1" max="1000" step="1" value="30" required />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="course-instructor">Instructor</label>
+                  <input class="input" id="course-instructor" name="instructor" type="text" maxlength="120" placeholder="e.g. Dr. Karim Haddad" autocomplete="off" required />
+                </div>
+                <p class="form-hint">Course codes must be unique.</p>
+                <button class="btn btn-primary btn-block" type="submit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14" />
+                    <path d="M5 12h14" />
+                  </svg>
+                  <span>Add course</span>
+                </button>
+              </form>
+            </section>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title" id="courses-panel-title">Course catalogue</h2>
+                  <p class="panel-subtitle">All courses currently offered</p>
+                </div>
+                <span class="count-badge" id="courses-count">—</span>
+              </div>
+              <div id="courses-grid" class="courses-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- Registrations view                                           -->
+        <!-- ============================================================ -->
+        <section class="view" id="view-registrations" data-view="registrations" aria-labelledby="registrations-list-title" hidden>
+          <div class="stack">
+            <section class="card register-card" aria-labelledby="register-title">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" id="register-title">Register a student in a course</h2>
+                  <p class="card-subtitle">Choose an existing student and course, then confirm the enrollment. A student cannot be registered twice in the same course.</p>
+                </div>
+              </div>
+              <form id="registration-form" class="register-form" novalidate>
+                <div class="field">
+                  <label for="registration-student">Student</label>
+                  <select class="select" id="registration-student" name="student_id" required>
+                    <option value="">Loading students…</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="registration-course">Course</label>
+                  <select class="select" id="registration-course" name="course_id" required>
+                    <option value="">Loading courses…</option>
+                  </select>
+                </div>
+                <button class="btn btn-primary" type="submit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14" />
+                    <path d="M5 12h14" />
+                  </svg>
+                  <span>Register student</span>
+                </button>
+              </form>
+            </section>
+
+            <section class="card table-card" aria-labelledby="registrations-list-title">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" id="registrations-list-title">All registrations</h2>
+                  <p class="card-subtitle">Student and course details are joined from both tables</p>
+                </div>
+                <span class="count-badge" id="registrations-count">—</span>
+              </div>
+              <div class="table-wrap">
+                <table class="table table-registrations">
+                  <thead>
+                    <tr>
+                      <th scope="col">Student</th>
+                      <th scope="col">Course</th>
+                      <th scope="col">Credits</th>
+                      <th scope="col">Registered on</th>
+                      <th scope="col" class="cell-actions">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="registrations-tbody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        Student Course Registration System · Homework 6 · Nginx + Flask + MySQL via Docker Compose
+      </footer>
+    </div>
+  </div>
+
+  <!-- Notifications (success / error messages from the API) -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>

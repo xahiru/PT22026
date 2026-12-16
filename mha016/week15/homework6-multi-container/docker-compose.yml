@@ -1,0 +1,107 @@
+name: course-registration
+
+# Student Course Registration System - multi-container stack
+#   frontend (nginx) -> backend (Flask/Gunicorn) -> db (MySQL 8)
+# Only the frontend is published to the host (port 8083 by default).
+# All containers talk to each other over the user-defined bridge network
+# "app-network", using the service names "backend" and "db" as hostnames.
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: course-reg-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpass}
+      MYSQL_DATABASE: ${DB_NAME:-course_reg}
+      MYSQL_USER: ${DB_USER:-course_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-course_pass}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      # Named volume: survives `docker compose down` / `stop` / container restarts.
+      - mysql_data:/var/lib/mysql
+      # Runs once, only when the data directory is empty (first start).
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      # TCP ping (127.0.0.1) only succeeds after the first-time init has finished.
+      test:
+        - CMD-SHELL
+        - mysqladmin ping -h 127.0.0.1 -u root -p"$$MYSQL_ROOT_PASSWORD" --silent
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - app-network
+
+  backend:
+    build:
+      context: ./backend
+    container_name: course-reg-backend
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME:-course_reg}
+      DB_USER: ${DB_USER:-course_user}
+      DB_PASSWORD: ${DB_PASSWORD:-course_pass}
+    expose:
+      - "5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      # /api/health runs SELECT 1 against MySQL, so this also proves backend -> db.
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import sys
+          import urllib.request
+
+          try:
+              with urllib.request.urlopen("http://127.0.0.1:5000/api/health", timeout=3) as response:
+                  sys.exit(0 if response.status == 200 else 1)
+          except Exception:
+              sys.exit(1)
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - app-network
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: course-reg-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-8083}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -q -O /dev/null http://127.0.0.1/ || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - app-network
+
+volumes:
+  mysql_data:
+    # Fixed name so the persistence demo can reference it directly.
+    name: course_registration_mysql_data
+
+networks:
+  app-network:
+    # User-defined bridge network with embedded DNS (service-name resolution).
+    name: app-network
+    driver: bridge

@@ -1,0 +1,11 @@
+.git
+.gitignore
+.dockerignore
+README.md
+screenshots
+venv
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.log

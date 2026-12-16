@@ -1,0 +1,11 @@
+# Local environment overrides (may contain credentials)
+.env
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs created during local testing
+*.log

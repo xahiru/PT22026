@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Performance Predictor - a Dockerized Flask and scikit-learn demo by Mhania Hatim.">
+  <title>Student Performance Predictor | Homework 5</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">SP</span>
+        <span>
+          <strong>Student Performance Predictor</strong>
+          <small>Flask &middot; scikit-learn &middot; Docker</small>
+        </span>
+      </a>
+      <span class="topbar-tag">Homework 5 &middot; Mhania Hatim (20243120016)</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Machine learning in a container</p>
+          <h1>Estimate a final score from <span>study habits</span>.</h1>
+          <p class="hero-lead">
+            Enter six everyday academic indicators and a Random Forest Regressor trained with
+            scikit-learn returns an estimated final score from 0 to 100. The Flask app, model and
+            API all run inside a single Docker container.
+          </p>
+          <ul class="tech-chips" aria-label="Technologies used">
+            <li>Python 3.12</li><li>Flask</li><li>scikit-learn</li><li>Docker</li><li>REST API</li>
+          </ul>
+        </div>
+        <div class="hero-panel" aria-hidden="true">
+          <div class="hero-panel-row"><span>Model</span><strong>{{ model_name }}</strong></div>
+          <div class="hero-panel-row"><span>Task</span><strong>Regression</strong></div>
+          <div class="hero-panel-row"><span>Features</span><strong>6 inputs</strong></div>
+          <div class="hero-panel-row"><span>Output</span><strong>Score 0 - 100</strong></div>
+          <div class="hero-panel-note">
+            <span class="pulse"></span> API ready at <code>/api/predict</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container workspace" aria-label="Prediction workspace">
+      <div class="predict-card">
+        <div class="card-head">
+          <div>
+            <p class="card-kicker">Try a prediction</p>
+            <h2>Student details</h2>
+          </div>
+          <span class="card-hint">All fields required</span>
+        </div>
+
+        <form id="predict-form" class="predict-form" novalidate>
+          <div class="form-grid">
+            {% for feature in features %}
+            <div class="field">
+              <label for="{{ feature.name }}">
+                {{ feature.label }}
+                <span class="unit">{{ feature.unit }}</span>
+              </label>
+              <input
+                type="number"
+                id="{{ feature.name }}"
+                name="{{ feature.name }}"
+                min="{{ feature.min }}"
+                max="{{ feature.max }}"
+                step="{{ feature.step }}"
+                value="{{ feature.default }}"
+                inputmode="decimal"
+                required>
+              <p class="hint">{{ feature.help }}</p>
+              <p class="field-error" data-error-for="{{ feature.name }}"></p>
+            </div>
+            {% endfor %}
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="predict-btn">Predict final score</button>
+            <button type="button" class="btn btn-ghost" id="reset-btn">Reset example values</button>
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <aside class="result-card" id="result-card" data-level="idle" aria-live="polite">
+        <div class="card-head">
+          <div>
+            <p class="card-kicker">Prediction</p>
+            <h2>Estimated result</h2>
+          </div>
+          <span class="model-badge">{{ model_name }}</span>
+        </div>
+
+        <div class="score-ring" id="score-ring" style="--score: 0">
+          <div class="score-inner">
+            <span id="score-value">--</span>
+            <small>out of 100</small>
+          </div>
+        </div>
+
+        <p class="result-message" id="result-message">
+          Fill in the form and press <strong>Predict</strong> to estimate a final score.
+        </p>
+
+        <div class="result-badges">
+          <span class="grade-badge" id="grade-badge" hidden>Grade <strong id="grade-value">-</strong></span>
+          <span class="band-badge" id="band-badge" hidden><span id="band-value">-</span></span>
+        </div>
+
+        <div class="input-summary" id="input-summary" hidden>
+          <h3>Inputs used</h3>
+          <ul id="summary-list"></ul>
+        </div>
+      </aside>
+    </section>
+
+    <section class="container info-section" aria-label="Model information">
+      <div class="section-heading">
+        <p class="card-kicker">Model at a glance</p>
+        <h2>How reliable is this demo?</h2>
+        <p>
+          The figures below are measured on a held-out 20% test split of the synthetic dataset.
+          MAE and RMSE are in points out of 100; a lower value is better.
+        </p>
+      </div>
+
+      <div class="metric-grid">
+        <div class="metric-card">
+          <span>MAE</span>
+          <strong>{% if metrics %}{{ "%.2f"|format(metrics.mae) }}{% else %}--{% endif %}</strong>
+          <small>mean absolute error</small>
+        </div>
+        <div class="metric-card">
+          <span>RMSE</span>
+          <strong>{% if metrics %}{{ "%.2f"|format(metrics.rmse) }}{% else %}--{% endif %}</strong>
+          <small>root mean squared error</small>
+        </div>
+        <div class="metric-card">
+          <span>R&sup2;</span>
+          <strong>{% if metrics %}{{ "%.3f"|format(metrics.r2) }}{% else %}--{% endif %}</strong>
+          <small>variance explained</small>
+        </div>
+        <div class="metric-card">
+          <span>Training rows</span>
+          <strong>{% if dataset %}{{ dataset.train_rows }}{% else %}--{% endif %}</strong>
+          <small>synthetic student records</small>
+        </div>
+      </div>
+
+      <div class="explain-grid">
+        <article class="explain-card">
+          <span class="step">01</span>
+          <h3>Training data</h3>
+          <p>
+            <code>generate_data.py</code> creates 600 synthetic student records with a fixed random
+            seed. The relationships between study habits and final scores are invented for this
+            classroom demo.
+          </p>
+        </article>
+        <article class="explain-card">
+          <span class="step">02</span>
+          <h3>Model</h3>
+          <p>
+            <code>train.py</code> trains a 200-tree Random Forest Regressor and compares it with a
+            Linear Regression baseline. The better-performing forest is saved with joblib and
+            packaged into the Docker image.
+          </p>
+        </article>
+        <article class="explain-card">
+          <span class="step">03</span>
+          <h3>API</h3>
+          <p>
+            The browser sends JSON to <code>POST /api/predict</code>. Flask validates the six fields,
+            asks the model for a prediction and returns the score, a letter grade and a support band
+            as JSON.
+          </p>
+        </article>
+      </div>
+
+      <p class="disclaimer">
+        <strong>Please note:</strong> this is an educational demonstration. The dataset is synthetic
+        and the predictions should not be used for real academic decisions.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Homework 5 &middot; Mhania Hatim &middot; 20243120016</span>
+      <span>Professional Training &middot; Week 15</span>
+    </div>
+  </footer>
+
+  <script id="feature-data" type="application/json">{{ features|tojson }}</script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

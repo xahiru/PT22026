@@ -1,0 +1,80 @@
+# Exercise 2 - WordPress + MySQL deployed with Docker Compose
+# Student: Mhania Hatim (20243120016)
+#
+# Default `docker compose up -d` starts two services:
+#   - db        : MySQL 8.0 database with a persistent volume
+#   - wordpress : WordPress 6.8 on Apache with a persistent volume
+#
+# The optional `wpcli` service (profile "cli") is only used by setup-wordpress.sh
+# to install WordPress and create the pages. It is not started by default.
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: wp_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-wordpress}
+      MYSQL_USER: ${MYSQL_USER:-wordpress}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-wordpress}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+    command: --default-authentication-plugin=mysql_native_password
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    networks:
+      - wordpress_net
+
+  wordpress:
+    image: wordpress:6.8-apache
+    container_name: wp_wordpress
+    restart: unless-stopped
+    ports:
+      - "${WORDPRESS_PORT:-8081}:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: ${MYSQL_USER:-wordpress}
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD:-wordpress}
+      WORDPRESS_DB_NAME: ${MYSQL_DATABASE:-wordpress}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - wordpress_data:/var/www/html
+    networks:
+      - wordpress_net
+
+  # One-off CLI container used by setup-wordpress.sh. Enable with the "cli" profile.
+  wpcli:
+    image: wordpress:cli
+    profiles: ["cli"]
+    user: "33:33"
+    entrypoint: ["wp"]
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: ${MYSQL_USER:-wordpress}
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD:-wordpress}
+      WORDPRESS_DB_NAME: ${MYSQL_DATABASE:-wordpress}
+    volumes:
+      - wordpress_data:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - wordpress_net
+
+volumes:
+  db_data:
+    name: wp_db_data
+  wordpress_data:
+    name: wp_wordpress_data
+
+networks:
+  wordpress_net:
+    name: wp_network
+    driver: bridge
