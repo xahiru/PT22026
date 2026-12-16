@@ -1,0 +1,25 @@
+{
+  "model": "RandomForestRegressor",
+  "features": [
+    "study_hours_per_week",
+    "attendance_percent",
+    "previous_score",
+    "assignments_completed",
+    "sleep_hours_per_night"
+  ],
+  "target": "final_score",
+  "samples": 1000,
+  "training_rows": 800,
+  "test_rows": 200,
+  "random_state": 42,
+  "mae": 3.712,
+  "rmse": 4.747,
+  "r2": 0.8438,
+  "feature_importances": {
+    "study_hours_per_week": 0.338,
+    "attendance_percent": 0.1527,
+    "previous_score": 0.3313,
+    "assignments_completed": 0.1369,
+    "sleep_hours_per_night": 0.0411
+  }
+}

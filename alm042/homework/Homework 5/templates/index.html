@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student performance prediction web application built with Flask, scikit-learn and Docker.">
+  <title>Student Performance Predictor</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-mark">SP</span>
+        <span class="brand-text">
+          <strong>ScoreSense</strong>
+          <span>Student Performance Predictor</span>
+        </span>
+      </a>
+      <span class="pill">Scikit-learn + Flask + Docker</span>
+    </div>
+  </header>
+
+  <main class="container page">
+    <section class="hero">
+      <p class="eyebrow">Machine Learning · Containerized Web App</p>
+      <h1>Student Performance Predictor</h1>
+      <p class="hero-lead">
+        Estimate a student's final score from five simple study habits and academic indicators.
+        The prediction is produced by a trained Random Forest model.
+      </p>
+      <div class="chips" aria-label="Technologies used">
+        <span>scikit-learn</span>
+        <span>Flask</span>
+        <span>Docker</span>
+      </div>
+    </section>
+
+    <section class="predict-grid">
+      <form class="card form-card" method="post" action="{{ url_for('predict') }}">
+        <div class="card-head">
+          <div>
+            <h2>Student details</h2>
+            <p>Enter realistic values and click predict.</p>
+          </div>
+          <span class="step-badge">Step 1</span>
+        </div>
+
+        {% if errors %}
+          <div class="alert alert-error" role="alert">
+            <strong>Please check the form:</strong>
+            <ul>
+              {% for error in errors %}
+                <li>{{ error }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+
+        <div class="form-grid">
+          {% for field in fields %}
+            <div class="field">
+              <label for="{{ field.name }}">
+                {{ field.label }}
+                <span class="unit">{{ field.unit }}</span>
+              </label>
+              <input
+                id="{{ field.name }}"
+                name="{{ field.name }}"
+                type="number"
+                value="{{ inputs[field.name] }}"
+                min="{{ field.min }}"
+                max="{{ field.max }}"
+                step="{{ field.step }}"
+                required
+              >
+              <span class="field-hint">{{ field.hint }}</span>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Predict performance</button>
+          <a class="btn btn-ghost" href="{{ url_for('index') }}">Reset</a>
+        </div>
+        <p class="form-note">The prediction is a model estimate, not an official grade.</p>
+      </form>
+
+      <aside class="card result-card{% if result %} result-card-{{ result.band_key }}{% endif %}">
+        <div class="card-head">
+          <div>
+            <h2>Prediction</h2>
+            <p>Estimated final score out of 100.</p>
+          </div>
+          <span class="step-badge">Step 2</span>
+        </div>
+
+        {% if result %}
+          <div class="result-score">
+            <span class="score-value">{{ result.score }}</span>
+            <span class="score-max">/ 100</span>
+          </div>
+          <span class="band band-{{ result.band_key }}">{{ result.band_label }}</span>
+
+          <div class="progress" aria-label="Predicted score proportion">
+            <div class="progress-bar progress-{{ result.band_key }}" style="width: {{ result.score }}%;"></div>
+          </div>
+
+          <dl class="result-details">
+            {% for field in fields %}
+              <div>
+                <dt>{{ field.label }}</dt>
+                <dd>{{ '%g'|format(result.inputs[field.name]) }} {{ field.unit }}</dd>
+              </div>
+            {% endfor %}
+          </dl>
+        {% else %}
+          <div class="result-empty">
+            <div class="result-placeholder">?</div>
+            <h3>No prediction yet</h3>
+            <p>Fill in the student details on the left and click <strong>Predict performance</strong>.</p>
+          </div>
+        {% endif %}
+      </aside>
+    </section>
+
+    <section class="metrics" aria-label="Model information">
+      <div class="metric">
+        <span class="metric-label">Model</span>
+        <strong>{{ metrics.model }}</strong>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Test R²</span>
+        <strong>{{ '%.3f'|format(metrics.r2) }}</strong>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Mean absolute error</span>
+        <strong>{{ '%.2f'|format(metrics.mae) }} points</strong>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Training data</span>
+        <strong>{{ metrics.samples }} synthetic students</strong>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span>REST API: <code>POST /api/predict</code></span>
+      <span>Health check: <code>GET /health</code></span>
+      <span>Model: <code>student_performance_model.pkl</code></span>
+    </footer>
+  </main>
+</body>
+</html>
