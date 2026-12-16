@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow - a multi-container task management system built with Nginx, Flask and MySQL.">
+  <title>TaskFlow | Task Management System</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">TF</span>
+        <span class="brand-text">
+          <strong>TaskFlow</strong>
+          <span>Task Management System</span>
+        </span>
+      </a>
+      <span class="pill">Nginx + Flask API + MySQL</span>
+    </div>
+  </header>
+
+  <main class="container page">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Multi-container application</p>
+        <h1>Plan it. Track it. Finish it.</h1>
+        <p class="hero-lead">
+          A clean task manager with a static frontend, a Flask REST API and a MySQL database,
+          each running in its own Docker container and connected over a private network.
+        </p>
+        <div class="chips" aria-label="Technologies used">
+          <span>Nginx</span>
+          <span>Flask</span>
+          <span>MySQL</span>
+          <span>Docker Compose</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="container-chip chip-frontend">
+          <span>FRONTEND</span>
+          <strong>Nginx</strong>
+        </div>
+        <div class="container-link"></div>
+        <div class="container-chip chip-backend">
+          <span>BACKEND</span>
+          <strong>Flask API</strong>
+        </div>
+        <div class="container-link"></div>
+        <div class="container-chip chip-db">
+          <span>DATABASE</span>
+          <strong>MySQL</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Task overview">
+      <div class="stat">
+        <span class="stat-label">Total tasks</span>
+        <strong id="stat-total">0</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">To do</span>
+        <strong id="stat-todo">0</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">In progress</span>
+        <strong id="stat-progress">0</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Done</span>
+        <strong id="stat-done">0</strong>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="card task-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Tasks</h2>
+            <p id="task-summary">Loading tasks...</p>
+          </div>
+          <div class="filters" role="tablist" aria-label="Filter tasks">
+            <button class="filter active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter" type="button" data-filter="todo" role="tab" aria-selected="false">To do</button>
+            <button class="filter" type="button" data-filter="in_progress" role="tab" aria-selected="false">In progress</button>
+            <button class="filter" type="button" data-filter="done" role="tab" aria-selected="false">Done</button>
+          </div>
+        </div>
+
+        <div id="task-list" class="task-list" aria-live="polite"></div>
+
+        <div id="empty-state" class="empty" hidden>
+          <div class="empty-icon">✓</div>
+          <h3>No tasks in this view</h3>
+          <p>Add a task on the right or choose another filter.</p>
+        </div>
+      </div>
+
+      <aside class="card form-panel">
+        <div class="panel-head">
+          <div>
+            <h2 id="form-title">Add a task</h2>
+            <p id="form-subtitle">Capture something you need to finish.</p>
+          </div>
+          <span class="step-badge" id="form-mode">New</span>
+        </div>
+
+        <form id="task-form" autocomplete="off">
+          <input id="task-id" type="hidden">
+
+          <div class="field">
+            <label for="task-title">Title <span class="required">*</span></label>
+            <input id="task-title" type="text" maxlength="160" placeholder="e.g. Review the Docker Compose file" required>
+          </div>
+
+          <div class="field">
+            <label for="task-description">Description</label>
+            <textarea id="task-description" rows="3" placeholder="Add a few details..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="task-priority">Priority</label>
+              <select id="task-priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="task-status">Status</label>
+              <select id="task-status">
+                <option value="todo" selected>To do</option>
+                <option value="in_progress">In progress</option>
+                <option value="done">Done</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="task-due">Due date</label>
+            <input id="task-due" type="date">
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="form-submit">Add task</button>
+            <button class="btn btn-ghost" type="button" id="form-cancel" hidden>Cancel edit</button>
+          </div>
+        </form>
+
+        <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+      </aside>
+    </section>
+
+    <footer class="app-footer">
+      <span>
+        API: <code>GET /api/tasks</code> · <code>POST /api/tasks</code> ·
+        <code>PUT /api/tasks/:id</code> · <code>DELETE /api/tasks/:id</code>
+      </span>
+      <span>Three containers: Nginx · Flask · MySQL</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
