@@ -10,6 +10,7 @@ published for this optional exercise.
 - Public profile repository: [HATI2-oss/HATI2-oss](https://github.com/HATI2-oss/HATI2-oss)
 - Contents: `README.md` (the homepage content) and `banner.svg` (a custom banner)
 - Commit: `d67390e Add GitHub profile homepage and banner`
+- Week 15 pull request: [#211](https://github.com/xahiru/PT22026/pull/211)
 
 The homepage includes:
 
