@@ -1,0 +1,55 @@
+
+services:
+  frontend:
+    build: ./frontend
+    container_name: homework6-frontend
+    ports:
+      - "3001:80"
+    depends_on:
+      - backend
+    networks:
+      - task-network
+
+  backend:
+    build: ./backend
+    container_name: homework6-backend
+    ports:
+      - "5001:5000"
+    environment:
+      DB_HOST: db
+      DB_USER: taskuser
+      DB_PASSWORD: taskpass
+      DB_NAME: taskdb
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - task-network
+
+  db:
+    image: mysql:8.0
+    container_name: homework6-database
+    restart: unless-stopped
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: taskdb
+      MYSQL_USER: taskuser
+      MYSQL_PASSWORD: taskpass
+    volumes:
+      - task_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - task-network
+
+volumes:
+  task_data:
+
+networks:
+  task-network:
+    driver: bridge
