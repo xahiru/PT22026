@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReviewLens AI | Sentiment Analysis</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">ReviewLens AI</div>
+        <span class="status">● Model Ready</span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <p class="eyebrow">MACHINE LEARNING APPLICATION</p>
+            <h1>Understand the emotion behind words.</h1>
+            <p>
+                Analyze English product reviews using artificial
+                intelligence and natural language processing.
+            </p>
+        </section>
+
+        <section class="metrics">
+            <div class="card">
+                <strong>Logistic Regression</strong>
+                <span>Machine Learning Model</span>
+            </div>
+
+            <div class="card">
+                <strong>TF-IDF</strong>
+                <span>Feature Extraction</span>
+            </div>
+
+            <div class="card">
+                <strong>Docker</strong>
+                <span>Containerized Deployment</span>
+            </div>
+        </section>
+
+        <div class="workspace">
+
+            <section class="card">
+                <h2>Analyze a Review</h2>
+
+                <form method="POST">
+                    <label for="review">Your product review</label>
+
+                    <textarea id="review" name="review" maxlength="2000" rows="7"
+                        placeholder="Enter your English product review..." required>{{ review }}</textarea>
+
+                    <div class="examples">
+                        <button type="button" onclick="document.getElementById('review').value =
+                        'This product is excellent and I love the quality.'">
+                            Positive example
+                        </button>
+
+                        <button type="button" onclick="document.getElementById('review').value =
+                        'Terrible product and very poor quality.'">
+                            Negative example
+                        </button>
+                    </div>
+
+                    <button class="primary" type="submit">
+                        Analyze Sentiment
+                    </button>
+
+                    <a class="reset" href="/">Clear Review</a>
+                </form>
+
+                {% if error %}
+                <div class="error" role="alert">
+                    {{ error }}
+                </div>
+                {% endif %}
+            </section>
+
+            <section class="card">
+                <h2>Analysis Results</h2>
+
+                {% if result %}
+
+                <p class="muted">Predicted sentiment</p>
+
+                <div class="prediction {{ result.prediction|lower }}">
+                    {{ result.prediction }}
+                </div>
+
+                <div class="confidence">
+                    {{ result.confidence }}%
+                </div>
+
+                <p class="muted">Model probability</p>
+
+                {% if result.uncertain %}
+                <div class="warning">
+                    Low confidence. Interpret this result
+                    with caution.
+                </div>
+                {% endif %}
+
+                <div class="score">
+                    <div class="score-label">
+                        <span>Positive</span>
+                        <span>{{ result.positive }}%</span>
+                    </div>
+
+                    <div class="track">
+                        <div class="positive-bar" style="width: {{ result.positive }}%">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="score">
+                    <div class="score-label">
+                        <span>Negative</span>
+                        <span>{{ result.negative }}%</span>
+                    </div>
+
+                    <div class="track">
+                        <div class="negative-bar" style="width: {{ result.negative }}%">
+                        </div>
+                    </div>
+                </div>
+
+                <p class="muted">
+                    Processing time:
+                    {{ result.processing_time }} ms
+                </p>
+
+                {% else %}
+
+                <div class="placeholder">
+                    <h3>Waiting for your review</h3>
+                    <p>
+                        Enter a product review and click
+                        Analyze Sentiment to display the result.
+                    </p>
+                </div>
+
+                {% endif %}
+            </section>
+
+        </div>
+
+        <section class="card information">
+            <h2>How does it work?</h2>
+
+            <div class="steps">
+                <article>
+                    <h3>01 — Input</h3>
+                    <p>The user enters an English product review.</p>
+                </article>
+
+                <article>
+                    <h3>02 — Process</h3>
+                    <p>TF-IDF transforms the words into numerical features.</p>
+                </article>
+
+                <article>
+                    <h3>03 — Predict</h3>
+                    <p>Logistic Regression predicts positive or negative sentiment.</p>
+                </article>
+            </div>
+
+            <p class="muted">
+                Educational model trained on 60 example reviews.
+                Predictions may be incorrect for unfamiliar,
+                neutral, sarcastic or mixed reviews.
+                Model probabilities are not overall accuracy.
+            </p>
+        </section>
+
+        <footer>
+            <strong>Developed by Alizada Mohammad</strong>
+            <p>Yunnan University — Software Engineering</p>
+            <p>Professional Training | Homework 5</p>
+            <p>Python · Flask · Scikit-learn · Docker</p>
+        </footer>
+
+    </main>
+</body>
+
+</html>

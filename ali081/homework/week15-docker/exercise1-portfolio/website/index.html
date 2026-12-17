@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alizada Mohammad | Software Engineering Student</title>
+<meta name="description" content="Portfolio of Alizada Mohammad, Software Engineering student at Yunnan University, interested in artificial intelligence and software development.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2338BDF8'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='700' text-anchor='middle' fill='%23080F1E' font-family='sans-serif'%3EAM%3C/text%3E%3C/svg%3E">
+<style>
+/* ===== 1. DESIGN TOKENS ===== */
+:root{--bg:#080F1E;--bg2:#111C2E;--card:#162235;--line:rgba(148,163,184,.2);--accent:#38BDF8;--accent2:#818CF8;--ok:#34D399;--text:#F1F5F9;--muted:#A3B1C6;--on:#06101f;--glass:rgba(8,15,30,.78);--shadow:0 12px 32px rgba(0,0,0,.35);--r:16px;
+--font:"Segoe UI",Inter,system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+:root[data-theme="light"]{--bg:#F8FAFC;--bg2:#EEF2F7;--card:#fff;--line:rgba(15,23,42,.13);--accent:#0369A1;--accent2:#4F46E5;--ok:#047857;--text:#0F172A;--muted:#475569;--on:#fff;--glass:rgba(248,250,252,.85);--shadow:0 12px 32px rgba(15,23,42,.08)}
+/* ===== 2. BASE ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;
+background-image:linear-gradient(color-mix(in srgb,var(--line) 45%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--line) 45%,transparent) 1px,transparent 1px),radial-gradient(800px 460px at 90% -4%,color-mix(in srgb,var(--accent2) 24%,transparent),transparent);
+background-size:56px 56px,56px 56px,auto;background-repeat:repeat,repeat,no-repeat;background-position:0 0,0 0,0 0}
+h1,h2,h3,h4{line-height:1.15;margin:0 0 .5em;letter-spacing:-.015em}
+h1{font-size:clamp(2.2rem,8vw,4.4rem);overflow-wrap:anywhere}h2{font-size:clamp(1.6rem,3.6vw,2.3rem)}h3{font-size:1.1rem}h4{font-size:.95rem;margin:1rem 0 .2rem}
+p{margin:0 0 1em;max-width:66ch}ul,ol{margin:0}a{color:var(--accent)}svg{max-width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1160px,92%);margin-inline:auto}
+section{padding:clamp(3.2rem,7vw,5.5rem) 0}.alt{background:color-mix(in srgb,var(--bg2) 88%,transparent)}
+.muted{color:var(--muted)}.note{font-size:.85rem;color:var(--muted)}
+.icon{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em;flex:none}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--on);padding:.6rem 1rem;border-radius:8px;z-index:100}.skip:focus{left:8px}
+.sec-head{margin-bottom:1.8rem}.sec-head p{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.3rem;box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.55rem 1.15rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 .95rem var(--font);text-decoration:none;cursor:pointer;transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on);border:0}
+.chips{list-style:none;padding:0;margin:0}.chips li,.chip{display:inline-block;padding:.15rem .7rem;margin:0 .3rem .4rem 0;border-radius:999px;font-size:.8rem;font-weight:600;background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.status{display:inline-flex;gap:.55rem;align-items:center;font-size:.9rem;font-weight:600;color:var(--ok)}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
+/* Controls that need JavaScript stay hidden when scripts are unavailable */
+.js-only{display:none!important}.js .js-only{display:inline-flex!important}.js .filters.js-only{display:flex!important}.js .icon-btn.js-only{display:grid!important}
+/* ===== 3. NAVIGATION (works without JS: links simply wrap) ===== */
+.nav{position:sticky;top:0;z-index:50;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;min-height:64px}
+.logo{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on);font-weight:800;text-decoration:none}
+.menu{display:flex;flex-wrap:wrap;gap:.1rem;list-style:none;margin:0;padding:0}
+.menu a{display:block;padding:.5rem .75rem;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.9rem}
+.menu a:hover,.menu a.active{color:var(--text)}.menu a.active{background:color-mix(in srgb,var(--accent) 16%,transparent);box-shadow:inset 0 -2px 0 var(--accent)}
+.tools{display:flex;gap:.5rem}.icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);display:grid;place-items:center;cursor:pointer}
+#menuBtn{display:none}:root[data-theme="dark"] .i-moon,:root[data-theme="light"] .i-sun{display:none}
+/* ===== 4. HERO ===== */
+.hero{padding-top:clamp(2.5rem,6vw,5rem)}.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(1.05rem,2.2vw,1.35rem);font-weight:600;margin-bottom:.3rem}.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.hero-art svg{display:block;width:100%;height:auto;max-width:460px;margin-inline:auto}
+.ring{animation:dash 30s linear infinite}.node{animation:pulse 4s ease-in-out infinite}
+@keyframes dash{to{stroke-dashoffset:-200}}@keyframes pulse{50%{opacity:.55}}
+/* ===== 5. ABOUT ===== */
+.about{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem}.stats{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;align-content:start}
+.stat strong{display:block;font-size:2rem;line-height:1.1;color:var(--accent)}.stat span{font-size:.88rem;color:var(--muted)}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1.5rem}.mini h3{font-size:1rem}.mini p{font-size:.9rem;color:var(--muted);margin:0}
+/* ===== 6. TIMELINES ===== */
+.split{display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:start}
+.timeline{list-style:none;margin:0;padding:0 0 0 2rem;position:relative}
+.timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent),var(--accent2));opacity:.6}
+.timeline>li{position:relative;margin-bottom:1rem}.timeline>li::before{content:"";position:absolute;left:-2rem;top:1.5rem;width:24px;height:24px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.date{display:inline-block;font:700 .85rem ui-monospace,Consolas,monospace;color:var(--accent2);margin-bottom:.3rem}
+:root[data-theme="dark"] .date{color:var(--accent2)}.org{font-weight:600;color:var(--accent);margin-bottom:.3rem}.tl-icon{float:right;width:28px;height:28px;color:var(--accent2)}
+.future{border-style:dashed}
+/* ===== 7. SKILLS + DASHBOARD ===== */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}.tile{display:flex;flex-direction:column;gap:.35rem}
+.badge{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:800 .95rem var(--font);color:var(--on);background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.tile h3{margin:.3rem 0 0}.tile .cat{font-size:.8rem;font-weight:700;color:var(--accent2)}.tile p{font-size:.88rem;color:var(--muted);margin:0}
+.interest{margin-top:1rem}
+.dash{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-top:1rem}
+.donut-wrap{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}.donut{width:140px;height:140px;flex:none}
+.legend{list-style:none;padding:0;margin:0;font-size:.9rem}.legend li{display:flex;gap:.5rem;align-items:center;margin-bottom:.3rem}.sw{width:14px;height:14px;border-radius:4px;flex:none}
+.bars{list-style:none;padding:0;margin:0}.bars li{margin-bottom:.8rem;font-size:.9rem}.bars .row{display:flex;justify-content:space-between;gap:.5rem}
+.track{height:12px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}.fill{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+dl.ov{display:grid;grid-template-columns:auto 1fr;gap:.4rem .8rem;margin:0;font-size:.92rem}dl.ov dt{font-weight:700;color:var(--accent);font-size:1.2rem}dl.ov dd{margin:0;align-self:center;color:var(--muted)}
+/* ===== 8. PROJECTS ===== */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem}
+.filters button{min-height:44px;padding:.4rem 1rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 .9rem var(--font);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:1rem}
+.project{padding:0;overflow:hidden;display:flex;flex-direction:column}.project[hidden]{display:none}
+.preview{position:relative;padding-top:24px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,var(--bg2)),color-mix(in srgb,var(--accent2) 20%,var(--bg2)));color:var(--accent)}
+.preview svg{display:block;width:100%;height:128px}
+.preview::before{content:"";position:absolute;left:12px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:14px 0 0 var(--accent2),28px 0 0 var(--ok)}
+.preview::after{content:"Illustration, not a screenshot";position:absolute;right:12px;top:5px;font-size:.68rem;color:var(--muted)}.preview .s{fill:var(--card);stroke:currentColor;stroke-width:2}.preview .f{fill:currentColor}.preview .t{stroke:var(--muted);stroke-width:4;stroke-linecap:round;fill:none}
+.tools-card{margin-top:1rem}.tools-card h3{margin-bottom:.5rem}
+@media (min-width:1025px){.project:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row}.project:last-child:nth-child(3n+1) .preview{flex:0 0 38%;border-bottom:0;border-right:1px solid var(--line)}.project:last-child:nth-child(3n+1) .preview svg{height:100%;min-height:150px}}
+@media (min-width:601px) and (max-width:1024px){.project:last-child:nth-child(2n+1){grid-column:1/-1;flex-direction:row}.project:last-child:nth-child(2n+1) .preview{flex:0 0 40%;border-bottom:0;border-right:1px solid var(--line)}.project:last-child:nth-child(2n+1) .preview svg{height:100%;min-height:150px}}
+.pbody{padding:1.1rem 1.3rem 1.3rem;display:flex;flex-direction:column;flex:1}.pbody p{font-size:.93rem;color:var(--muted)}
+.cat{font-size:.82rem;font-weight:700;color:var(--accent2)}.pbody .btn{margin-top:auto;align-self:flex-start}
+dialog{width:min(580px,calc(100vw - 1.5rem));max-height:90vh;overflow:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--text);padding:1.5rem}
+dialog::backdrop{background:rgba(3,8,20,.68)}dialog p,dialog ul{font-size:.95rem}
+/* ===== 9. EXPERIENCE / LANGUAGES / GOALS / CONTACT ===== */
+.exp{display:grid;grid-template-columns:.9fr 1.1fr;gap:2rem;align-items:start}.exp-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.exp-cards p{font-size:.9rem;color:var(--muted);margin:0}
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.lang{text-align:center;padding:1.6rem 1rem}.lang>.icon{width:52px;height:52px;padding:13px;border-radius:50%;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}.lang .native{display:block;font-size:2rem;font-weight:700;margin:.4rem 0;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.road{list-style:none;padding:0;margin:0 0 1.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s}
+.road li{position:relative;padding-top:2.4rem}.road li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--accent);color:var(--on)}
+.road li::after{content:"";position:absolute;top:15px;left:40px;right:-1rem;height:2px;background:var(--line)}.road li:last-child::after{display:none}
+.road li.next::before{background:var(--card);color:var(--accent);border:2px dashed var(--accent)}.road strong{display:block}.road span{font-size:.85rem;color:var(--muted)}
+.goals{columns:2;gap:2rem;padding-left:1.1rem}.goals li{margin-bottom:.4rem}
+.contact{display:grid;grid-template-columns:1.2fr .8fr;gap:1rem}.mail{font:600 clamp(1rem,3vw,1.45rem) ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.toast{min-height:1.5em;color:var(--ok);font-weight:600}
+footer{border-top:1px solid var(--line);padding:2.2rem 0;background:var(--bg2)}footer .wrap{display:grid;grid-template-columns:1fr auto;gap:1rem}
+footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:.3rem 1rem;padding:0;margin:.6rem 0}.legal{grid-column:1/-1;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1rem;max-width:none}
+/* visibility:hidden removes the button from the tab order while it is invisible */
+#toTop{position:fixed;right:1rem;bottom:1rem;z-index:40;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;background:var(--accent);color:var(--on);border:0}#toTop.show{opacity:1;visibility:visible}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ===== 10. RESPONSIVE ===== */
+@media (max-width:1024px){.tiles{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:repeat(2,1fr)}.dash{grid-template-columns:1fr 1fr}.mini{grid-template-columns:1fr 1fr}.road{grid-template-columns:1fr 1fr}.road li::after{display:none}}
+@media (max-width:860px){
+.js #menuBtn{display:grid}.js .menu{display:none;width:100%;order:3;flex-direction:column;padding-bottom:.6rem}.js .menu.open{display:flex}.js .menu a{padding:.8rem 1rem}
+.hero .wrap,.about,.split,.exp,.contact{grid-template-columns:1fr}.hero-art{max-width:360px}.dash{grid-template-columns:1fr}.langs{grid-template-columns:1fr}}
+@media (max-width:600px){.tiles{grid-template-columns:1fr 1fr}.projects,.exp-cards,.road{grid-template-columns:1fr}.goals{columns:1}footer .wrap{grid-template-columns:1fr}.mini{grid-template-columns:1fr}}
+@media (max-width:360px){.tiles{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+/* ===== 11. PRINT: compact A4 CV (hides decoration, keeps all essentials) ===== */
+@page{size:A4;margin:11mm}
+@media print{
+.js-only,.js .js-only,.js .filters.js-only,.js .icon-btn.js-only{display:none!important}
+:root,:root[data-theme]{--bg:#fff;--bg2:#fff;--card:#fff;--text:#000;--muted:#333;--accent:#0b4f75;--accent2:#333;--line:#bbb;--shadow:none}
+body{background:#fff!important;font-size:9pt;line-height:1.3}.pbody .cat,.pbody .chips,#goals .sec-head p,.timeline .chips{display:none!important}.exp-cards,.timeline{gap:.3rem}#projects .sec-head p,#skills .sec-head p,.contact aside,footer .wrap>div:nth-child(2),.hero p.muted:first-of-type{display:none!important}.tiles{grid-template-columns:repeat(4,1fr)}.langs{grid-template-columns:repeat(3,1fr)}.tile .cat{font-size:7.5pt}h3{font-size:10pt;margin-bottom:.1rem}
+.nav,.skip,.actions,.filters,#filterStatus,.hero-art,#toTop,.btn,dialog,.dash,.road,.interest,.stats,.mini,.preview,.badge,.tl-icon,.future,#about .about>.stats,.lang .icon,footer ul,.status{display:none!important}
+section{padding:.35rem 0;break-inside:auto}.hero{padding-top:0}.alt{background:none}.card,.timeline>li{break-inside:avoid;box-shadow:none;padding:.6rem .8rem}
+.project[hidden]{display:flex!important}.hero .wrap,.about,.split,.exp,.contact{display:block}
+.hero h1 em{color:#000;background:none}h1{font-size:24pt}h2{font-size:14pt;border-bottom:1px solid #999;padding-bottom:2px}
+.projects,.tiles,.exp-cards,.langs{grid-template-columns:1fr 1fr;gap:.4rem}.tile p{display:none}.lang .native{font-size:12pt;color:#000;background:none;display:inline}.lang{padding:.3rem}
+a{color:#000;text-decoration:none}.dash-h{display:none}footer{padding:.3rem 0}footer .wrap>div:first-child{display:none!important}.legal{padding-top:.3rem;font-size:8pt}.sec-head{margin-bottom:.4rem}.mail{margin:0}.contact .card p.note{margin:0}h2{break-after:avoid}.pbody p,.exp-cards p,.lang h3,.mail{font-size:8.5pt!important}.pbody h3{font-size:9.5pt}.card{padding:.35rem .6rem!important}.goals{font-size:9pt}.tiles{grid-template-columns:repeat(4,1fr)!important}.langs{grid-template-columns:repeat(3,1fr)!important}.timeline>li{margin-bottom:.3rem}.timeline::before,.timeline>li::before{display:none}.timeline{padding-left:0}.tile{padding:.4rem .6rem!important}p{margin-bottom:.4em}.pbody{padding:.5rem .8rem}.pbody p{margin:.2rem 0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-5.5A8 8 0 1 1 21 12z"/></symbol>
+</svg>
+
+<header class="nav"><div class="wrap">
+<a class="logo" href="#home" aria-label="Alizada Mohammad, back to home">AM</a>
+<nav aria-label="Main navigation" style="display:contents"><ul class="menu" id="menu">
+<li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#education">Education</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#languages">Languages</a></li><li><a href="#goals">Goals</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<div class="tools">
+<button class="icon-btn js-only" id="themeBtn" type="button" aria-label="Switch to light theme"><svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+<button class="icon-btn" id="menuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+</div></div></header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="home" aria-labelledby="hero-title"><div class="wrap">
+<div>
+<p class="status">Software Engineering Undergraduate</p>
+<p class="muted" style="margin-bottom:.2rem">Hello, I’m</p>
+<h1 id="hero-title"><em>Alizada Mohammad</em></h1>
+<p class="role">Software Engineering Student</p>
+<p class="muted" style="margin-bottom:.3rem">Aspiring AI Engineer &amp; Software Developer</p>
+<p>Software Engineering student passionate about artificial intelligence, innovative technologies, and building intelligent software solutions.</p>
+<p class="note">Yunnan University · Bachelor’s degree in Software Engineering, 2024–2028</p>
+<div class="actions"><a class="btn primary" href="#projects">View projects</a><button class="btn js-only" type="button" data-print><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print CV</button><a class="btn" href="#contact">Contact</a></div>
+</div>
+<div class="hero-art">
+<svg viewBox="0 0 400 400" role="img" aria-labelledby="orb-t"><title id="orb-t">Technology orbit around the initials AM, connecting artificial intelligence, software engineering, programming, databases, innovation and computer vision</title>
+<defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent2)"/></linearGradient></defs>
+<circle cx="200" cy="200" r="130" fill="none" stroke="url(#g)" stroke-width="1.5" stroke-dasharray="6 8" class="ring"/>
+<circle cx="200" cy="200" r="80" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+<g stroke="url(#g)" stroke-opacity=".45" stroke-width="1.5"><path d="M200 200L330 200M200 200L265 312.6M200 200L135 312.6M200 200L70 200M200 200L135 87.4M200 200L265 87.4M330 200L265 312.6L135 312.6L70 200L135 87.4L265 87.4Z" fill="none"/></g>
+<g fill="var(--card)" stroke="url(#g)" stroke-width="2.5" class="node"><circle cx="330" cy="200" r="15"/><circle cx="265" cy="312.6" r="15"/><circle cx="135" cy="312.6" r="15"/><circle cx="70" cy="200" r="15"/><circle cx="135" cy="87.4" r="15"/><circle cx="265" cy="87.4" r="15"/></g>
+<g font-size="12" font-weight="600" fill="var(--text)" text-anchor="middle" font-family="Segoe UI,sans-serif"><text x="330" y="232">Vision</text><text x="265" y="344">Innovation</text><text x="135" y="344">Databases</text><text x="70" y="232">Programming</text><text x="135" y="63">Software</text><text x="265" y="63">AI</text></g>
+<g stroke="var(--accent)" stroke-width="2" fill="none" stroke-linecap="round"><path d="M324 200h12M330 194v12" opacity="0"/><path d="M259 87h12M265 81v12"/><path d="M127 87l8-6 8 6"/><path d="M322 196h16v8h-16z"/></g>
+<circle cx="200" cy="200" r="50" fill="var(--card)" stroke="url(#g)" stroke-width="3"/>
+<text x="200" y="214" text-anchor="middle" font-size="38" font-weight="800" fill="var(--text)" font-family="Segoe UI,sans-serif">AM</text></svg>
+</div></div></section>
+
+<!-- ABOUT -->
+<section id="about" aria-labelledby="about-t"><div class="wrap">
+<div class="sec-head"><h2 id="about-t">About me</h2></div>
+<div class="about"><div><p>I am a Software Engineering student at Yunnan University with a strong passion for artificial intelligence, software development, and technological innovation. After completing high school in 2021, I began my undergraduate studies in Software Engineering in 2024.</p>
+<p>I enjoy discovering new technologies, learning new concepts, and applying my knowledge to practical projects. My goal is to continue my studies in artificial intelligence and software engineering and become a professional engineer capable of developing intelligent, innovative, and useful software solutions.</p></div>
+<div class="stats" aria-label="Profile summary">
+<p class="card stat"><strong data-n="projects">7</strong><span>academic projects</span></p><p class="card stat"><strong data-n="skills">8</strong><span>technical skills</span></p>
+<p class="card stat"><strong data-n="langs">3</strong><span>spoken languages</span></p><p class="card stat"><strong>2028</strong><span>expected graduation</span></p></div></div>
+<div class="mini">
+<article class="card"><h3>Passion for innovation</h3><p>I like finding new technologies and turning ideas into working software.</p></article>
+<article class="card"><h3>Interest in AI</h3><p>I am drawn to computer vision, language analysis, and intelligent assistants.</p></article>
+<article class="card"><h3>Software engineering studies</h3><p>My degree builds the foundations of programming, databases, and system design.</p></article>
+<article class="card"><h3>Professional development</h3><p>I want to keep learning and gain practical experience in the field.</p></article></div>
+</div></section>
+
+<!-- EDUCATION -->
+<section id="education" class="alt" aria-labelledby="edu-t"><div class="wrap">
+<div class="sec-head"><h2 id="edu-t">Educational background</h2></div>
+<div class="split"><ol class="timeline">
+<li><article class="card"><svg class="icon tl-icon" aria-hidden="true"><use href="#i-cap"/></svg><span class="date">2024–2028</span><h3>Bachelor’s degree in Software Engineering</h3><p class="org">Yunnan University</p><p class="muted" style="margin-bottom:.4rem">Current status: undergraduate student. Expected graduation: 2028.</p><ul class="chips"><li>Software Engineering</li><li>Artificial Intelligence</li><li>Programming</li><li>Database Systems</li><li>Intelligent Software Applications</li></ul></article></li>
+<li><article class="card"><svg class="icon tl-icon" aria-hidden="true"><use href="#i-cap"/></svg><span class="date">2021</span><h3>High school graduation</h3></article></li></ol>
+<aside class="card future" aria-label="Future goal"><span class="date">Future goal</span><h3>Further study in AI and Software Engineering</h3><p class="muted" style="margin:0">An aspiration, not an existing qualification.</p></aside></div></div></section>
+
+<!-- SKILLS + DASHBOARD -->
+<section id="skills" aria-labelledby="sk-t"><div class="wrap">
+<div class="sec-head"><h2 id="sk-t">Technical skills</h2><p>Eight confirmed technologies. No proficiency scores are claimed.</p></div>
+<div class="tiles">
+<article class="card tile" data-group="prog"><span class="badge" aria-hidden="true">Py</span><h3>Python</h3><span class="cat">Programming language</span><p>General-purpose language widely used for AI and scripting.</p></article>
+<article class="card tile" data-group="prog"><span class="badge" aria-hidden="true">Jv</span><h3>Java</h3><span class="cat">Programming language</span><p>Object-oriented language for applications and enterprise software.</p></article>
+<article class="card tile" data-group="prog"><span class="badge" aria-hidden="true">C</span><h3>C</h3><span class="cat">Programming language</span><p>Low-level language close to the hardware and operating systems.</p></article>
+<article class="card tile" data-group="prog"><span class="badge" aria-hidden="true">C++</span><h3>C++</h3><span class="cat">Programming language</span><p>Systems language for performance-sensitive software.</p></article>
+<article class="card tile" data-group="prog"><span class="badge" aria-hidden="true">Rs</span><h3>Rust</h3><span class="cat">Programming language</span><p>Systems language focused on memory safety.</p></article>
+<article class="card tile" data-group="db"><span class="badge" aria-hidden="true"><svg class="icon" style="width:26px;height:26px" aria-hidden="true"><use href="#i-db"/></svg></span><h3>SQL</h3><span class="cat">Database and query language</span><p>Language for storing, querying, and managing relational data.</p></article>
+<article class="card tile" data-group="fe"><span class="badge" aria-hidden="true">&lt;/&gt;</span><h3>HTML</h3><span class="cat">Frontend technology</span><p>Markup language that structures web pages.</p></article>
+<article class="card tile" data-group="fe"><span class="badge" aria-hidden="true">{ }</span><h3>CSS</h3><span class="cat">Frontend technology</span><p>Style language for layout, color, and responsive design.</p></article></div>
+
+<p class="card interest"><strong>Areas of interest (not listed as skills):</strong> artificial intelligence, computer vision, natural language processing, and database systems.</p>
+
+<h3 class="dash-h" style="margin-top:2.2rem">Technical portfolio dashboard</h3>
+<div class="dash">
+<article class="card"><h4 style="margin-top:0">Projects by category</h4>
+<div class="donut-wrap"><svg class="donut" id="donut" viewBox="0 0 42 42" role="img" aria-label="Donut chart of 7 projects: Artificial Intelligence 4 projects, 57.1 percent; Management Systems 3 projects, 42.9 percent"><circle id="dnAI" cx="21" cy="21" r="15.9155" fill="none" stroke="var(--accent)" stroke-width="6" stroke-dasharray="57.14 42.86" stroke-dashoffset="25"/><circle id="dnMS" cx="21" cy="21" r="15.9155" fill="none" stroke="var(--accent2)" stroke-width="6" stroke-dasharray="42.86 57.14" stroke-dashoffset="-32.14"/></svg>
+<ul class="legend"><li><span class="sw" style="background:var(--accent)"></span><span id="lgAI">Artificial Intelligence: 4 (57.1%)</span></li><li><span class="sw" style="background:var(--accent2)"></span><span id="lgMS">Management Systems: 3 (42.9%)</span></li></ul></div>
+<p class="note" style="margin:.6rem 0 0">Shows project categories, not professional expertise.</p></article>
+<article class="card"><h4 style="margin-top:0">Confirmed technologies per category</h4>
+<ul class="bars"><li data-bar="prog"><div class="row"><span>Programming languages</span><strong>5</strong></div><div class="track" aria-hidden="true"><span class="fill" style="width:100%"></span></div></li>
+<li data-bar="db"><div class="row"><span>Database and query</span><strong>1</strong></div><div class="track" aria-hidden="true"><span class="fill" style="width:20%"></span></div></li>
+<li data-bar="fe"><div class="row"><span>Frontend technologies</span><strong>2</strong></div><div class="track" aria-hidden="true"><span class="fill" style="width:40%"></span></div></li></ul><p class="note" style="margin:.2rem 0 0">Counts of confirmed technologies, taken from the skill cards. Not proficiency levels.</p></article>
+<article class="card"><h4 style="margin-top:0">Academic overview</h4>
+<dl class="ov"><dt data-n="projects">7</dt><dd>academic projects</dd><dt data-n="skills">8</dt><dd>confirmed technical skills</dd><dt data-n="langs">3</dt><dd>spoken languages</dd><dt>2028</dt><dd>expected graduation</dd></dl></article></div>
+</div></section>
+
+<!-- PROJECTS -->
+<section id="projects" class="alt" aria-labelledby="pr-t"><div class="wrap">
+<div class="sec-head"><h2 id="pr-t">Featured projects</h2><p>Seven academic projects. Previews are illustrations, not screenshots, and none is a deployed product.</p></div>
+<div class="filters js-only" role="group" aria-label="Filter projects by category">
+<button type="button" data-filter="all" aria-pressed="true">All projects (7)</button><button type="button" data-filter="ai" aria-pressed="false">Artificial Intelligence (4)</button><button type="button" data-filter="ms" aria-pressed="false">Management Systems (3)</button></div>
+<p class="note" id="filterStatus" aria-live="polite">Showing all 7 projects.</p>
+<div class="projects">
+<article class="card project" data-cat="ai" data-id="img"><div class="preview"><svg viewBox="0 0 300 136" role="img" aria-label="Illustration: an image with classification labels"><rect class="s" x="30" y="18" width="130" height="100" rx="10"/><path class="f" d="M40 108l35-45 25 30 20-22 30 37z" opacity=".55"/><circle class="f" cx="128" cy="42" r="9"/><rect class="s" x="185" y="26" width="85" height="24" rx="12"/><rect class="s" x="185" y="62" width="85" height="24" rx="12"/><rect class="s" x="185" y="98" width="85" height="24" rx="12"/><circle class="f" cx="198" cy="38" r="5"/><path class="t" d="M212 38h42M212 74h30M212 110h36"/></svg></div>
+<div class="pbody"><span class="cat">AI · Computer Vision</span><h3>Image Classification</h3><p>An academic image classification project focused on recognizing and categorizing images using artificial intelligence techniques.</p><ul class="chips"><li>Academic project</li></ul><button class="btn js-only" type="button" data-details>Project details</button></div></article>
+<article class="card project" data-cat="ms" data-id="stu"><div class="preview"><svg viewBox="0 0 300 136" role="img" aria-label="Illustration: a table of student records"><rect class="s" x="28" y="14" width="244" height="108" rx="10"/><path class="t" d="M28 40h244"/><circle class="f" cx="52" cy="62" r="8"/><circle class="f" cx="52" cy="88" r="8" opacity=".7"/><circle class="f" cx="52" cy="112" r="0"/><path class="t" d="M70 62h70M160 62h40M222 62h30M70 88h56M160 88h50M222 88h24"/><path class="t" d="M44 27h40M150 27h30M222 27h20"/></svg></div>
+<div class="pbody"><span class="cat">Software Engineering · Management Systems</span><h3>Student Management System</h3><p>A software application designed to organize and manage student information and academic records.</p><ul class="chips"><li>Academic project</li></ul><button class="btn js-only" type="button" data-details>Project details</button></div></article>
+<article class="card project" data-cat="ai" data-id="sen"><div class="preview"><svg viewBox="0 0 300 136" role="img" aria-label="Illustration: a text sample classified as positive or negative"><rect class="s" x="24" y="18" width="150" height="100" rx="10"/><path class="t" d="M40 42h110M40 62h90M40 82h100"/><rect class="s" x="196" y="22" width="80" height="42" rx="21"/><path d="M216 44h20M226 34v20" stroke="var(--ok)" stroke-width="4" stroke-linecap="round"/><rect class="s" x="196" y="76" width="80" height="42" rx="21"/><path d="M216 97h20" stroke="var(--accent2)" stroke-width="4" stroke-linecap="round"/></svg></div>
+<div class="pbody"><span class="cat">AI · Natural Language Processing</span><h3>Sentiment Analysis</h3><p>A machine learning project designed to analyze text and classify sentiment as positive or negative.</p><ul class="chips"><li>Academic project</li></ul><button class="btn js-only" type="button" data-details>Project details</button></div></article>
+<article class="card project" data-cat="ai" data-id="obj"><div class="preview"><svg viewBox="0 0 300 136" role="img" aria-label="Illustration: a camera view with bounding boxes around two objects"><rect class="s" x="30" y="12" width="240" height="112" rx="10"/><path class="f" d="M30 124l70-52 50 38 40-30 80 44z" opacity=".35"/><rect x="64" y="38" width="70" height="56" rx="4" fill="none" stroke="var(--ok)" stroke-width="3"/><rect x="64" y="24" width="46" height="14" rx="3" fill="var(--ok)"/><rect x="176" y="62" width="64" height="48" rx="4" fill="none" stroke="var(--accent2)" stroke-width="3" stroke-dasharray="6 4"/><rect x="176" y="48" width="40" height="14" rx="3" fill="var(--accent2)"/></svg></div>
+<div class="pbody"><span class="cat">AI · Computer Vision</span><h3>Object Detection</h3><p>An academic computer vision project focused on identifying objects within images using artificial intelligence techniques.</p><ul class="chips"><li>Academic project</li></ul><button class="btn js-only" type="button" data-details>Project details</button></div></article>
+<article class="card project" data-cat="ms" data-id="gds"><div class="preview"><svg viewBox="0 0 300 136" role="img" aria-label="Illustration: product boxes arranged in an inventory grid"><g class="s"><rect x="28" y="18" width="70" height="46" rx="8"/><rect x="108" y="18" width="70" height="46" rx="8"/><rect x="188" y="18" width="84" height="46" rx="8"/><rect x="28" y="74" width="70" height="46" rx="8"/><rect x="108" y="74" width="70" height="46" rx="8"/></g><path class="f" d="M40 30h26v14H40zM120 30h26v14h-26zM200 30h26v14h-26z" opacity=".6"/><path class="t" d="M40 54h40M120 54h30M200 54h50M40 108h30M120 108h40"/><rect class="s" x="188" y="74" width="84" height="46" rx="8" stroke-dasharray="5 4"/><path d="M216 97h28M230 83v28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+<div class="pbody"><span class="cat">Software Engineering · Management Systems</span><h3>Goods Management System</h3><p>A management application designed to organize goods, product information, categories, and suppliers.</p><ul class="chips"><li>Academic project</li></ul><button class="btn js-only" type="button" data-details>Project details</button></div></article>
+<article class="card project" data-cat="ms" data-id="res"><div class="preview"><svg viewBox="0 0 300 136" role="img" aria-label="Illustration: a restaurant menu beside an order ticket"><rect class="s" x="24" y="14" width="140" height="108" rx="10"/><path class="t" d="M40 38h60M40 62h70M40 86h50M40 108h60"/><path class="f" d="M130 38h22M130 62h22M130 86h22" opacity=".7"/><path class="s" d="M190 14h86v108l-10-8-11 8-11-8-11 8-11-8-11 8-11-8z"/><path class="t" d="M202 38h56M202 58h40M202 78h50"/><circle class="f" cx="204" cy="100" r="5"/></svg></div>
+<div class="pbody"><span class="cat">Software Engineering · Management Systems</span><h3>Restaurant Ordering Management System</h3><p>A software system designed to support restaurant ordering processes and organize restaurant-related information.</p><ul class="chips"><li>Academic project</li></ul><button class="btn js-only" type="button" data-details>Project details</button></div></article>
+<article class="card project" data-cat="ai" data-id="agt"><div class="preview"><svg viewBox="0 0 300 136" role="img" aria-label="Illustration: an assistant chat beside a task checklist"><rect class="s" x="24" y="14" width="150" height="108" rx="10"/><rect class="f" x="38" y="28" width="86" height="20" rx="10" opacity=".7"/><rect class="s" x="68" y="58" width="92" height="20" rx="10"/><rect class="f" x="38" y="88" width="64" height="20" rx="10" opacity=".7"/><rect class="s" x="192" y="14" width="84" height="108" rx="10"/><path d="M204 38l6 6 10-12M204 66l6 6 10-12" stroke="var(--ok)" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="204" y="92" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path class="t" d="M228 38h36M228 66h30M228 98h34"/></svg></div>
+<div class="pbody"><span class="cat">AI · Intelligent Applications</span><h3>University AI Agent</h3><p>An intelligent academic assistant project designed to help university students manage study-related activities and improve academic productivity.</p><ul class="chips"><li>Academic project</li></ul><button class="btn js-only" type="button" data-details>Project details</button></div></article>
+</div></div></section>
+
+<dialog id="dlg" aria-labelledby="dlgT"><h2 id="dlgT" style="font-size:1.4rem"></h2><p class="cat" id="dlgC"></p>
+<h3 style="font-size:.95rem">Purpose</h3><p id="dP"></p><h3 style="font-size:.95rem">Problem addressed</h3><p id="dQ"></p><h3 style="font-size:.95rem">General approach</h3><p id="dA"></p><h3 style="font-size:.95rem">Learning objectives</h3><ul id="dL"></ul>
+<p class="note">Details are intentionally general. No results, performance figures, or deployment are claimed.</p><button class="btn primary" type="button" id="dlgX">Close</button></dialog>
+
+<!-- EXPERIENCE -->
+<section id="experience" aria-labelledby="ex-t"><div class="wrap"><div class="exp"><div class="sec-head"><h2 id="ex-t">Learning through practical projects</h2><p>Although I have not yet entered the professional workforce, I have developed practical software engineering and artificial intelligence skills through university coursework and academic projects. These projects have helped me understand software development, problem-solving, database management, and the application of artificial intelligence.</p></div>
+<div class="exp-cards"><article class="card"><h3>Artificial intelligence projects</h3><p>Image classification, sentiment analysis, object detection, and a university AI agent.</p></article><article class="card"><h3>Software development projects</h3><p>Applications designed around real-world workflows.</p></article><article class="card"><h3>Database and management systems</h3><p>Student, goods, and restaurant ordering systems.</p></article><article class="card"><h3>Continuous technical learning</h3><p>Ongoing study of programming languages and new technologies.</p></article></div></div></div></section>
+
+<!-- LANGUAGES -->
+<section id="languages" class="alt" aria-labelledby="la-t"><div class="wrap">
+<div class="sec-head"><h2 id="la-t">Language abilities</h2></div>
+<div class="langs"><article class="card lang"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span class="native" lang="fa">فارسی / دری</span><h3>Persian / Dari</h3></article><article class="card lang"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span class="native" lang="en">English</span><h3>English</h3></article><article class="card lang"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span class="native" lang="zh">中文</span><h3>Chinese</h3></article></div></div></section>
+
+<!-- GOALS -->
+<section id="goals" aria-labelledby="go-t"><div class="wrap">
+<div class="sec-head"><h2 id="go-t">Career goals</h2><p>My long-term objective is to become a professional engineer specializing in Artificial Intelligence and Software Engineering. Steps 2 to 4 are future plans, not completed achievements.</p></div>
+<ol class="road"><li><strong>Current studies</strong><span>In progress: Bachelor’s degree, 2024–2028</span></li><li class="next"><strong>Technical development</strong><span>Planned: deeper AI and software engineering skills</span></li><li class="next"><strong>Practical experience</strong><span>Planned: gain industry experience</span></li><li class="next"><strong>AI and software career</strong><span>Goal: professional engineer</span></li></ol>
+<ul class="goals"><li>Continue studying Artificial Intelligence</li><li>Develop stronger software engineering skills</li><li>Learn emerging technologies</li><li>Build intelligent and innovative applications</li><li>Gain practical industry experience</li><li>Continue my academic and professional development</li></ul>
+</div></section>
+
+<!-- CONTACT -->
+<section id="contact" class="alt" aria-labelledby="co-t"><div class="wrap">
+<div class="sec-head"><h2 id="co-t">Contact</h2></div>
+<div class="contact"><article class="card"><h3>Email</h3>
+<p class="mail"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> <a href="mailto:alizada@example.com" id="emailText">alizada@example.com</a></p>
+<button class="btn primary js-only" type="button" id="copyBtn"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy email</button><p class="toast" id="copyMsg" role="status"></p>
+<p class="note" style="margin:0">Placeholder address. No contact form is used and no visitor data is collected.</p></article>
+<aside class="card"><h3>Status</h3><p>Undergraduate student, Yunnan University.</p><h3>Professional interests</h3><ul class="chips"><li>Artificial intelligence</li><li>Software engineering</li><li>Computer vision</li><li>Database systems</li></ul></aside></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div><strong>Alizada Mohammad</strong><br><span class="muted">Software Engineering Student · Aspiring AI Engineer &amp; Software Developer</span>
+<nav aria-label="Footer navigation"><ul><li><a href="#about">About</a></li><li><a href="#education">Education</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li></ul></nav></div>
+<div><a class="btn" href="#home">Back to top</a></div><p class="legal">Personal portfolio of Alizada Mohammad. Project previews are illustrations, not screenshots of real applications.</p></div></footer>
+<button class="icon-btn" id="toTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+
+<script>
+/* ===== JAVASCRIPT: progressive enhancement only; all CV content works without it ===== */
+(function () {
+  var root = document.documentElement, $ = function (id) { return document.getElementById(id); };
+  root.classList.add("js");
+
+  /* 1. Theme: only "dark" or "light" are accepted from storage; otherwise follow the system */
+  var stored = null;
+  try { stored = localStorage.getItem("theme"); } catch (e) {}
+  var theme = (stored === "dark" || stored === "light") ? stored
+    : (window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  function setTheme(t) {
+    root.setAttribute("data-theme", t);
+    $("themeBtn").setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
+  }
+  setTheme(theme);
+  $("themeBtn").addEventListener("click", function () {
+    var n = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    setTheme(n); try { localStorage.setItem("theme", n); } catch (e) {}
+  });
+
+  /* 2. Mobile menu: label and aria-expanded update on every toggle */
+  var menu = $("menu"), mb = $("menuBtn");
+  function setMenu(open) {
+    menu.classList.toggle("open", open);
+    mb.setAttribute("aria-expanded", open);
+    mb.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+  }
+  mb.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
+  menu.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); mb.focus(); } });
+
+  /* 3. Active link: the last section whose top has passed the header (works for short and long sections) */
+  var links = menu.querySelectorAll("a"), secs = document.querySelectorAll("main section[id]"), toTop = $("toTop");
+  function onScroll() {
+    var y = window.scrollY + 120, cur = secs[0].id;
+    secs.forEach(function (s) { if (s.offsetTop <= y) cur = s.id; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = secs[secs.length - 1].id;
+    links.forEach(function (a) {
+      var on = a.getAttribute("href") === "#" + cur;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+    toTop.classList.toggle("show", window.scrollY > 600);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  toTop.addEventListener("click", function () { window.scrollTo({ top: 0 }); });
+
+  /* 4. Project filters (counts are written in the HTML and match the data-cat values) */
+  var fb = document.querySelectorAll("[data-filter]"), cards = document.querySelectorAll(".project");
+  fb.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = b.getAttribute("data-filter"), n = 0;
+      fb.forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      cards.forEach(function (c) { var s = f === "all" || c.getAttribute("data-cat") === f; c.hidden = !s; if (s) n++; });
+      $("filterStatus").textContent = "Showing " + n + " of " + cards.length + " projects.";
+    });
+  });
+
+  /* 5b. Charts and counts are calculated from the page content (the HTML holds correct fallback values) */
+  var total = cards.length, ai = 0;
+  cards.forEach(function (c) { if (c.getAttribute("data-cat") === "ai") ai++; });
+  var ms = total - ai, pa = ai / total * 100, pm = ms / total * 100;
+  $("dnAI").setAttribute("stroke-dasharray", pa + " " + (100 - pa));
+  $("dnMS").setAttribute("stroke-dasharray", pm + " " + (100 - pm)); $("dnMS").setAttribute("stroke-dashoffset", 25 - pa);
+  $("lgAI").textContent = "Artificial Intelligence: " + ai + " (" + pa.toFixed(1) + "%)";
+  $("lgMS").textContent = "Management Systems: " + ms + " (" + pm.toFixed(1) + "%)";
+  $("donut").setAttribute("aria-label", "Donut chart of " + total + " projects: Artificial Intelligence " + ai + " projects, " + pa.toFixed(1) + " percent; Management Systems " + ms + " projects, " + pm.toFixed(1) + " percent");
+  var tiles = document.querySelectorAll(".tile[data-group]"), cnt = { prog: 0, db: 0, fe: 0 }, max = 1;
+  tiles.forEach(function (t) { cnt[t.getAttribute("data-group")]++; });
+  for (var k in cnt) if (cnt[k] > max) max = cnt[k];
+  document.querySelectorAll("[data-bar]").forEach(function (li) {
+    var n = cnt[li.getAttribute("data-bar")];
+    li.querySelector("strong").textContent = n; li.querySelector(".fill").style.width = (n / max * 100) + "%";
+  });
+  var totals = { projects: total, skills: tiles.length, langs: document.querySelectorAll(".lang").length };
+  document.querySelectorAll("[data-n]").forEach(function (e) { e.textContent = totals[e.getAttribute("data-n")]; });
+  fb.forEach(function (b) {
+    var f = b.getAttribute("data-filter"), n = f === "all" ? total : f === "ai" ? ai : ms;
+    b.textContent = b.textContent.replace(/\(\d+\)/, "(" + n + ")");
+  });
+
+  /* 5. Project details dialog: content is written for the dialog, not copied from the card */
+  var D = {
+    img: ["Explore how AI can sort images into categories.", "Computers cannot sort pictures without a trained model.", "Train and apply a model that assigns labels to images.", ["Understand image classification basics", "Practice working with image data", "Learn how model output is interpreted"]],
+    stu: ["Keep student information organized in one system.", "Paper or scattered records are slow to search and easy to lose.", "Model students and records as structured data with create, view, update and delete operations.", ["Practice database design", "Apply object-oriented programming", "Learn to structure a management application"]],
+    sen: ["Classify short texts as positive or negative.", "Reading large amounts of text by hand to judge opinion does not scale.", "Prepare text, train a binary classifier, and test it on unseen text.", ["Learn text preparation for machine learning", "Understand binary classification", "Practice evaluating a model"]],
+    obj: ["Locate and name objects inside an image.", "Classification gives one label, but many images contain several objects.", "Use a detection model that proposes boxes and labels for objects.", ["Understand how detection differs from classification", "Learn what bounding boxes represent", "Practice applying a computer vision model"]],
+    gds: ["Track goods and their details in one place.", "Product, category and supplier information is hard to keep consistent by hand.", "Store goods, categories and suppliers in related tables and provide screens to manage them.", ["Practice relational data modelling", "Learn to connect an interface to a database", "Apply software design principles"]],
+    res: ["Support the flow of restaurant orders.", "Taking and tracking orders on paper can cause mistakes and delays.", "Model menu items and orders, then build screens to create and follow orders.", ["Understand an ordering workflow", "Practice data modelling for a real-world process", "Learn to design for different users"]],
+    agt: ["Help students plan and organize their studies.", "Students juggle tasks, deadlines and notes across many places.", "Combine task management with an intelligent assistant that responds to study-related requests.", ["Explore intelligent applications", "Practice designing a helpful user workflow", "Learn how AI can support productivity"]]
+  };
+  var dlg = $("dlg"), last = null;
+  document.querySelectorAll("[data-details]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var c = b.closest(".project"), d = D[c.getAttribute("data-id")]; last = b;
+      $("dlgT").textContent = c.querySelector("h3").textContent;
+      $("dlgC").textContent = c.querySelector(".cat").textContent;
+      $("dP").textContent = d[0]; $("dQ").textContent = d[1]; $("dA").textContent = d[2];
+      $("dL").innerHTML = d[3].map(function (x) { return "<li>" + x + "</li>"; }).join("");
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    });
+  });
+  function closeDlg() { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+  $("dlgX").addEventListener("click", closeDlg);
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) closeDlg(); });
+  dlg.addEventListener("close", function () { if (last) last.focus(); }); /* also runs after Escape */
+
+  /* 6. Copy email, with a fallback for file:// pages */
+  $("copyBtn").addEventListener("click", function () {
+    var t = $("emailText").textContent, m = $("copyMsg");
+    function done(ok) { m.textContent = ok ? "Email copied." : "Copy failed. Select the address and copy it manually."; setTimeout(function () { m.textContent = ""; }, 3000); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(false); });
+    else { var a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} document.body.removeChild(a); done(ok); }
+  });
+
+  /* 7. Print / Save as PDF */
+  document.querySelectorAll("[data-print]").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
+})();
+</script>
+</body>
+</html>

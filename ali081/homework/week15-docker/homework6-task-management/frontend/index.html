@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Task Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">TaskFlow</div>
+        <span id="connectionStatus" class="status">
+            Connecting...
+        </span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <p class="eyebrow">PRODUCTIVITY WORKSPACE</p>
+            <h1>Organize your work.</h1>
+            <p>Manage your tasks, priorities and deadlines.</p>
+        </section>
+
+        <section class="stats">
+            <div class="card metric">
+                <span>Total Tasks</span>
+                <strong id="totalTasks">0</strong>
+            </div>
+
+            <div class="card metric">
+                <span>Pending</span>
+                <strong id="pendingTasks">0</strong>
+            </div>
+
+            <div class="card metric">
+                <span>In Progress</span>
+                <strong id="progressTasks">0</strong>
+            </div>
+
+            <div class="card metric">
+                <span>Completed</span>
+                <strong id="completedTasks">0</strong>
+            </div>
+        </section>
+
+        <section class="card">
+
+            <h2 id="formTitle">Create New Task</h2>
+
+            <form id="taskForm">
+
+                <input type="hidden" id="taskId">
+
+                <label for="title">Task Title</label>
+                <input type="text" id="title" maxlength="150" placeholder="Enter task title" required>
+
+                <label for="description">Description</label>
+                <textarea id="description" maxlength="5000" rows="3" placeholder="Describe your task"></textarea>
+
+                <div class="form-grid">
+
+                    <div>
+                        <label for="priority">Priority</label>
+                        <select id="priority">
+                            <option>Low</option>
+                            <option selected>Medium</option>
+                            <option>High</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="status">Status</label>
+                        <select id="status">
+                            <option>Pending</option>
+                            <option>In Progress</option>
+                            <option>Completed</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="dueDate">Due Date</label>
+                        <input type="date" id="dueDate">
+                    </div>
+
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="primary" id="saveBtn">
+                        + Create Task
+                    </button>
+                    <button type="button" id="cancelBtn">
+                        Reset
+                    </button>
+                </div>
+            </form>
+
+            <p id="message" role="status" aria-live="polite"></p>
+
+        </section>
+
+        <section class="card">
+
+            <div class="table-header">
+                <h2>My Tasks</h2>
+
+                <div class="filters">
+                    <input type="search" id="search" placeholder="Search tasks..." aria-label="Search tasks">
+
+                    <select id="filter" aria-label="Filter by status">
+                        <option value="All">All Tasks</option>
+                        <option>Pending</option>
+                        <option>In Progress</option>
+                        <option>Completed</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Task</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Due Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="taskList"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="card architecture">
+            <h2>System Architecture</h2>
+
+            <div class="architecture-grid">
+                <div>
+                    <strong>01 — Frontend</strong>
+                    <p>Nginx, HTML, CSS and JavaScript</p>
+                </div>
+
+                <div>
+                    <strong>02 — Backend</strong>
+                    <p>Python Flask REST API</p>
+                </div>
+
+                <div>
+                    <strong>03 — Database</strong>
+                    <p>MySQL with persistent storage</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <strong>Developed by Alizada Mohammad</strong>
+            <p>Yunnan University — Software Engineering</p>
+            <p>Professional Training | Homework 6</p>
+            <p>Docker Compose · Flask · MySQL · Nginx</p>
+        </footer>
+
+    </main>
+</body>
+
+</html>
