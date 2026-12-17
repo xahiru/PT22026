@@ -1,0 +1,43 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-tasks}
+      MYSQL_USER: ${DB_USER:-tasks}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-tasks_dev_password}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_dev_password}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [backend_net]
+
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-tasks}
+      DB_USER: ${DB_USER:-tasks}
+      DB_PASSWORD: ${DB_PASSWORD:-tasks_dev_password}
+    networks: [backend_net, frontend_net]
+
+  frontend:
+    build: ./frontend
+    depends_on: [backend]
+    ports:
+      - "8084:80"
+    networks: [frontend_net]
+
+networks:
+  frontend_net:
+  backend_net:
+
+volumes:
+  db_data:

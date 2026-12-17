@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Student Performance Prediction</title>
+<style>body{font-family:system-ui,sans-serif;max-width:420px;margin:3rem auto}label{display:block;margin:.6rem 0}input,button{width:100%;padding:.5rem;box-sizing:border-box}</style></head>
+<body>
+  <h1>Student Performance Prediction</h1>
+  <form method="post">
+    {% for name, label in [('study_hours','Study hours per day'),('attendance','Attendance (%)'),('previous_score','Previous exam score'),('sleep_hours','Sleep hours')] %}
+    <label>{{ label }}<input type="number" step="any" name="{{ name }}" value="{{ form.get(name, '') }}" required></label>
+    {% endfor %}
+    <button>Predict</button>
+  </form>
+  {% if output %}<h2>Predicted score: {{ output.predicted_score }} ({{ output.result }})</h2>{% endif %}
+  {% if error %}<p style="color:#b91c1c">{{ error }}</p>{% endif %}
+</body>
+</html>

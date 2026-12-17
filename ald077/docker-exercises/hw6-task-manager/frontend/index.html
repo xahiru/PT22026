@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Task Manager</title>
+<style>body{font-family:system-ui,sans-serif;max-width:520px;margin:3rem auto}input,button{padding:.5rem}#title{width:75%}li{display:flex;gap:.6rem;align-items:center;margin:.5rem 0}li span{flex:1}.done{text-decoration:line-through;color:#6b7280}</style></head>
+<body>
+  <h1>Task Manager</h1>
+  <form id="form"><input id="title" placeholder="New task" maxlength="200" required> <button>Add</button></form>
+  <p id="error" style="color:#b91c1c"></p>
+  <ul id="list"></ul>
+  <script src="app.js"></script>
+</body>
+</html>

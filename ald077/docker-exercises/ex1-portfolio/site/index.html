@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <strong>My Portfolio</strong>
+    <div><a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+  </nav>
+  <section id="home">
+    <h1>Hello, I am a Software Engineering Student</h1>
+    <p>I build web applications and deploy them with Docker.</p>
+  </section>
+  <section id="about">
+    <h2>About</h2>
+    <p>I study software engineering. I am interested in web development, containers and machine learning.</p>
+    <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li><li>Docker</li></ul>
+  </section>
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+      <article><h3>Student Management</h3><p>PHP and MySQL CRUD application with Docker Compose.</p></article>
+      <article><h3>Performance Predictor</h3><p>Scikit-learn model served by Flask.</p></article>
+      <article><h3>Task Manager</h3><p>Frontend, REST API and database in three containers.</p></article>
+    </div>
+  </section>
+  <section id="contact">
+    <h2>Contact</h2>
+    <form id="form">
+      <input id="name" placeholder="Your name" required>
+      <input type="email" placeholder="Your email" required>
+      <textarea placeholder="Message" rows="4" required></textarea>
+      <button>Send</button>
+    </form>
+    <p id="status"></p>
+  </section>
+  <footer>&copy; <span id="year"></span> My Portfolio</footer>
+  <script src="script.js"></script>
+</body>
+</html>
