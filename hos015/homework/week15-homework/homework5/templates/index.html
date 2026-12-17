@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Prediction</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 35px 18px; font-family: Arial, sans-serif;
+            background: #f2f5f9; color: #263445;
+        }
+        .container {
+            max-width: 720px; margin: auto; background: white;
+            padding: 30px; border-radius: 12px;
+            box-shadow: 0 5px 22px rgba(25, 45, 70, .08);
+        }
+        h1 { text-align: center; margin: 0 0 8px; color: #243b55; }
+        .subtitle { text-align: center; color: #64748b; margin-bottom: 28px; }
+        label { display: block; margin: 18px 0 7px; font-weight: 600; }
+        input {
+            width: 100%; padding: 12px; border: 1px solid #cbd5e1;
+            border-radius: 6px; font-size: 16px;
+        }
+        button {
+            margin-top: 23px; padding: 12px 20px; border: 0;
+            border-radius: 6px; background: #286090; color: white;
+            font-size: 16px; cursor: pointer;
+        }
+        button:hover { background: #1e496e; }
+        .result, .error {
+            margin-top: 22px; padding: 16px; border-radius: 7px;
+            text-align: center; font-size: 18px;
+        }
+        .result { background: #e8f5ed; color: #17633a; }
+        .error { background: #fff0f0; color: #a52828; }
+        .note { margin-top: 22px; color: #64748b; font-size: 13px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+<main class="container">
+    <h1>Student Performance Prediction</h1>
+    <p class="subtitle">A machine learning demonstration using Scikit-learn and Flask</p>
+
+    <form action="/predict" method="POST">
+        <label for="study_hours">Study Hours per Day (0–10)</label>
+        <input id="study_hours" name="study_hours" type="number"
+               min="0" max="10" step="0.5" required
+               value="{{ values.get('study_hours', '5') if values else '5' }}">
+
+        <label for="attendance">Attendance Percentage (0–100)</label>
+        <input id="attendance" name="attendance" type="number"
+               min="0" max="100" step="1" required
+               value="{{ values.get('attendance', '90') if values else '90' }}">
+
+        <label for="previous_score">Previous Exam Score (0–100)</label>
+        <input id="previous_score" name="previous_score" type="number"
+               min="0" max="100" step="1" required
+               value="{{ values.get('previous_score', '75') if values else '75' }}">
+
+        <button type="submit">Predict Score</button>
+    </form>
+
+    {% if prediction is defined %}
+    <div class="result">
+        Predicted final score: <strong>{{ prediction }} / 100</strong>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <p class="note">
+        Inputs: study hours, attendance, and previous exam score.
+        This educational model is trained on generated demonstration data;
+        predictions are illustrative and are not real academic assessments.
+    </p>
+</main>
+</body>
+</html>

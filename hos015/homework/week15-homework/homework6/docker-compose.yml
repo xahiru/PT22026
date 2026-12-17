@@ -1,0 +1,54 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: h6-task-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: task_db
+      MYSQL_USER: task_user
+      MYSQL_PASSWORD: task_pass_123
+      MYSQL_ROOT_PASSWORD: root_pass_123
+    volumes:
+      - task_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - task-network
+
+  backend:
+    build: ./backend
+    container_name: h6-task-backend
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_NAME: task_db
+      DB_USER: task_user
+      DB_PASSWORD: task_pass_123
+      DB_PORT: 3306
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - task-network
+
+  frontend:
+    build: ./frontend
+    container_name: h6-task-frontend
+    restart: unless-stopped
+    ports:
+      - "8083:80"
+    depends_on:
+      - backend
+    networks:
+      - task-network
+
+volumes:
+  task_db_data:
+
+networks:
+  task-network:
+    driver: bridge
