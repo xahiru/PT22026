@@ -1,0 +1,3 @@
+[submodule "ans082/smartstudy"]
+	path = ans082/smartstudy
+	url = https://github.com/ansari-ai-dev/smartstudy.git
