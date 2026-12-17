@@ -1,0 +1,31 @@
+<!-- wp:html -->
+<p style="margin:0 0 10px;color:#0f766e;font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;">About</p>
+<h1 style="margin:0 0 18px;font-size:40px;line-height:1.15;">A small site with a clean container setup.</h1>
+<p style="margin:0 0 22px;color:#475569;font-size:18px;line-height:1.7;max-width:700px;">This website was built as part of the Docker and Containerization exercises. It shows how WordPress and MySQL can run as independent containers while still behaving like a single application.</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:28px;">
+  <div style="border:1px solid #e2e8f0;border-radius:18px;padding:24px;background:#f8fafc;">
+    <h2 style="margin:0 0 12px;font-size:20px;">The stack</h2>
+    <ul style="margin:0;padding-left:20px;color:#475569;line-height:1.9;">
+      <li>WordPress 6.7 (Apache + PHP)</li>
+      <li>MySQL 8.0</li>
+      <li>Docker Compose</li>
+      <li>Named Docker volumes</li>
+      <li>A dedicated bridge network</li>
+    </ul>
+  </div>
+  <div style="border:1px solid #e2e8f0;border-radius:18px;padding:24px;background:#f8fafc;">
+    <h2 style="margin:0 0 12px;font-size:20px;">How it works</h2>
+    <ol style="margin:0;padding-left:20px;color:#475569;line-height:1.9;">
+      <li>Docker Compose creates the network and volumes.</li>
+      <li>The MySQL container starts and becomes healthy.</li>
+      <li>The WordPress container connects using the service name <code>db</code>.</li>
+      <li>Both containers keep their data in named volumes.</li>
+    </ol>
+  </div>
+</div>
+
+<div style="margin-top:28px;padding:22px 26px;border-radius:18px;background:#f1f5f9;border:1px solid #e2e8f0;color:#334155;">
+  <strong>Note:</strong> The WordPress and MySQL containers can be stopped, removed and recreated without losing the site content because the database is stored in the <code>db_data</code> volume.
+</div>
+<!-- /wp:html -->

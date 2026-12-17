@@ -1,0 +1,30 @@
+<!-- wp:html -->
+<div style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);border-radius:24px;padding:52px 44px;color:#f8fafc;margin-bottom:30px;">
+  <p style="margin:0 0 14px;color:#5eead4;font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Docker + WordPress + MySQL</p>
+  <h1 style="margin:0 0 16px;color:#ffffff;font-size:46px;line-height:1.1;">Almaqtari Studio</h1>
+  <p style="margin:0 0 28px;max-width:620px;color:#cbd5e1;font-size:18px;line-height:1.7;">A simple WordPress website deployed with Docker Compose, backed by a separate MySQL container and persistent volumes.</p>
+  <a href="/services/" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#5eead4;color:#042f2e;font-weight:700;text-decoration:none;margin-right:10px;">Explore services</a>
+  <a href="/contact/" style="display:inline-block;padding:12px 22px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);color:#ffffff;font-weight:600;text-decoration:none;">Get in touch</a>
+</div>
+
+<h2 style="margin:0 0 6px;font-size:28px;">What is inside this project?</h2>
+<p style="margin:0 0 24px;color:#64748b;">Three containers working together as one application.</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;">
+  <div style="border:1px solid #e2e8f0;border-radius:18px;padding:24px;background:#f8fafc;">
+    <div style="width:42px;height:42px;border-radius:12px;background:#ccfbf1;color:#0f766e;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;margin-bottom:14px;">W</div>
+    <h3 style="margin:0 0 8px;font-size:18px;">WordPress + MySQL</h3>
+    <p style="margin:0;color:#64748b;line-height:1.6;">Each service runs in its own container and communicates over a dedicated Docker network.</p>
+  </div>
+  <div style="border:1px solid #e2e8f0;border-radius:18px;padding:24px;background:#f8fafc;">
+    <div style="width:42px;height:42px;border-radius:12px;background:#e0e7ff;color:#4338ca;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;margin-bottom:14px;">D</div>
+    <h3 style="margin:0 0 8px;font-size:18px;">Docker Compose</h3>
+    <p style="margin:0;color:#64748b;line-height:1.6;">One <code>docker-compose.yml</code> file starts the database and the website together.</p>
+  </div>
+  <div style="border:1px solid #e2e8f0;border-radius:18px;padding:24px;background:#f8fafc;">
+    <div style="width:42px;height:42px;border-radius:12px;background:#fef3c7;color:#b45309;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;margin-bottom:14px;">P</div>
+    <h3 style="margin:0 0 8px;font-size:18px;">Persistent Data</h3>
+    <p style="margin:0;color:#64748b;line-height:1.6;">Named volumes keep the database rows and WordPress files when the containers are removed.</p>
+  </div>
+</div>
+<!-- /wp:html -->

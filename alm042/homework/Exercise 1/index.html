@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Abdulrahman Almaqtari, software engineering student and full-stack developer.">
+  <title>Abdulrahman Almaqtari | Software Engineer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="brand" href="#home" aria-label="Home">
+        <span class="brand-mark">AA</span>
+        <span class="brand-dot">.</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a class="nav-link active" href="#home">Home</a></li>
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#projects">Projects</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-glow hero-glow-one"></div>
+      <div class="hero-glow hero-glow-two"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Software Engineering Student</p>
+          <h1>Hi, I'm <span class="gradient-text">Abdulrahman</span>.<br>I build things for the web.</h1>
+          <p class="hero-lead">
+            A full-stack developer who enjoys turning ideas into clean, reliable applications.
+            I work with Python, JavaScript, PHP, MySQL and Docker, and I am always learning
+            something new.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View my projects</a>
+            <a class="btn btn-ghost" href="#contact">Get in touch</a>
+          </div>
+
+          <ul class="hero-meta" aria-label="Quick facts">
+            <li><strong>3+</strong><span>Featured projects</span></li>
+            <li><strong>8+</strong><span>Technologies</span></li>
+            <li><strong>Docker</strong><span>Containerized apps</span></li>
+          </ul>
+        </div>
+
+        <div class="code-window" aria-hidden="true">
+          <div class="window-bar">
+            <span class="window-dot red"></span>
+            <span class="window-dot yellow"></span>
+            <span class="window-dot green"></span>
+            <span class="window-title">developer.js</span>
+          </div>
+          <pre><code><span class="code-purple">const</span> developer = {
+  name: <span class="code-green">'Abdulrahman'</span>,
+  role: <span class="code-green">'Full-Stack Developer'</span>,
+  stack: [
+    <span class="code-green">'Python'</span>,
+    <span class="code-green">'Flask'</span>,
+    <span class="code-green">'PHP'</span>,
+    <span class="code-green">'MySQL'</span>,
+    <span class="code-green">'Docker'</span>
+  ],
+  learning: <span class="code-green">'something new every day'</span>
+};</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">01 &mdash; About</p>
+          <h2>A developer who cares about the details.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              I'm a software engineering student at Yunnan University. I like working across the
+              whole stack: designing a clear interface, building a solid API, and making sure the
+              application runs in the same way anywhere.
+            </p>
+            <p>
+              My recent work includes a text-to-speech studio, a PHP/MySQL student management
+              system, and multi-container applications built with Docker Compose. I enjoy
+              problems that have a practical answer and code that is easy for the next person to
+              understand.
+            </p>
+
+            <div class="skill-group" aria-label="Technical skills">
+              <span class="skill">HTML &amp; CSS</span>
+              <span class="skill">JavaScript</span>
+              <span class="skill">Python</span>
+              <span class="skill">Flask</span>
+              <span class="skill">PHP</span>
+              <span class="skill">MySQL</span>
+              <span class="skill">Docker</span>
+              <span class="skill">Git &amp; GitHub</span>
+              <span class="skill">Linux</span>
+            </div>
+          </div>
+
+          <div class="about-cards">
+            <article class="info-card">
+              <div class="info-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>
+              </div>
+              <div>
+                <h3>Web Development</h3>
+                <p>Responsive interfaces with HTML, CSS and JavaScript.</p>
+              </div>
+            </article>
+
+            <article class="info-card">
+              <div class="info-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10M7 12h10M7 16h6"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg>
+              </div>
+              <div>
+                <h3>Backend &amp; APIs</h3>
+                <p>Python/Flask and PHP services backed by MySQL.</p>
+              </div>
+            </article>
+
+            <article class="info-card">
+              <div class="info-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+              </div>
+              <div>
+                <h3>Containers &amp; Deployment</h3>
+                <p>Dockerfiles and Compose stacks that ship reliably.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">02 &mdash; Projects</p>
+          <h2>Things I have been building.</h2>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-number">01</span>
+              <div class="project-icon accent-mint">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7v10M4 10v4M16 7v10M20 10v4"/></svg>
+              </div>
+            </div>
+            <h3>VoiceForge</h3>
+            <p>
+              A text-to-speech studio with a custom acoustic model and a Kokoro backend.
+              Built with Python, Flask and Docker.
+            </p>
+            <div class="tags">
+              <span>Python</span><span>Flask</span><span>ML</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-number">02</span>
+              <div class="project-icon accent-violet">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>
+              </div>
+            </div>
+            <h3>Student Management System</h3>
+            <p>
+              A PHP and MySQL CRUD application that runs as a two-container Docker
+              Compose stack with a persistent database volume.
+            </p>
+            <div class="tags">
+              <span>PHP</span><span>MySQL</span><span>Docker</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-number">03</span>
+              <div class="project-icon accent-blue">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="10" cy="18" r="1"/></svg>
+              </div>
+            </div>
+            <h3>Task Management System</h3>
+            <p>
+              A multi-container application with an Nginx frontend, a Flask REST API and
+              a MySQL database connected over a Docker network.
+            </p>
+            <div class="tags">
+              <span>Nginx</span><span>Flask</span><span>Compose</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div class="contact-copy">
+            <p class="section-kicker light">03 &mdash; Contact</p>
+            <h2>Let's build something together.</h2>
+            <p>
+              I'm open to internships, freelance work and interesting collaborations.
+              Send me a message and I'll get back to you.
+            </p>
+
+            <ul class="contact-list">
+              <li>
+                <span class="contact-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>
+                </span>
+                <a href="mailto:abdulrahman@example.com">abdulrahman@example.com</a>
+              </li>
+              <li>
+                <span class="contact-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M8 9c1.3 3.5 3 5.2 6.5 6.5M15 8.5c-.7 2.8-2 4.8-4.5 6.5"/></svg>
+                </span>
+                <a href="https://github.com/Abudy512" target="_blank" rel="noreferrer">github.com/Abudy512</a>
+              </li>
+              <li>
+                <span class="contact-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 10-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                </span>
+                <span>Kunming, China</span>
+              </li>
+            </ul>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <div class="field-row">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required>
+            </div>
+            <div class="field-row">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field-row">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell me about your idea..." required></textarea>
+            </div>
+            <button class="btn btn-primary btn-wide" type="submit">Send message</button>
+            <p class="form-note" id="form-note">This form opens your email client.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Abdulrahman Almaqtari. All rights reserved.</p>
+      <p>Built with HTML, CSS &amp; Docker.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
