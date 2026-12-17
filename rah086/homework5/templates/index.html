@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Performance Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Student Performance Predictor</h1>
+    <p>A scikit-learn model served by Flask inside a Docker container.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Enter student details</h2>
+      {% for err in errors %}<p class="error">{{ err }}</p>{% endfor %}
+      <form method="post" class="grid">
+        {% for name, label, low, high in fields %}
+        <label>{{ label }}
+          <input type="number" step="any" name="{{ name }}" min="{{ low }}" max="{{ high }}"
+                 required value="{{ form[name] }}">
+        </label>
+        {% endfor %}
+        <button type="submit">Predict</button>
+      </form>
+    </section>
+
+    {% if result %}
+    <section class="card result {{ 'good' if result.pass_probability >= 0.5 else 'bad' }}">
+      <h2>{{ result.prediction }}</h2>
+      <p>Probability of passing: <strong>{{ (result.pass_probability * 100)|round(1) }}%</strong></p>
+      <div class="bar"><span style="width: {{ result.pass_probability * 100 }}%"></span></div>
+    </section>
+    {% endif %}
+
+    <p class="meta">Model: {{ metrics.model }} | test accuracy {{ metrics.test_accuracy }} |
+      trained on {{ metrics.train_rows }} students</p>
+  </main>
+</body>
+</html>
