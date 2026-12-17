@@ -1,0 +1,36 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: sms_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: students_db
+      MYSQL_USER: student_user
+      MYSQL_PASSWORD: student_pass
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpassword"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    container_name: sms_web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8082:80"
+    environment:
+      DB_HOST: db          # the Compose service name
+      DB_NAME: students_db
+      DB_USER: student_user
+      DB_PASS: student_pass
+
+volumes:
+  mysql_data:

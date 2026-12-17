@@ -1,0 +1,8 @@
+Dockerfile
+.dockerignore
+.git
+__pycache__
+*.pyc
+model/
+screenshots/
+README.md

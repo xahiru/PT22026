@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name | Software Engineering Student</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home">Your Name</a>
+    <nav aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <p class="hero-kicker">Software Engineering, Yunnan University</p>
+      <h1>I build software and ship it in containers.</h1>
+      <p class="hero-text">This page is served by Nginx running inside a Docker container. Edit the text, rebuild the image, and the change goes live.</p>
+      <a class="button" href="#projects">See my projects</a>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>I am a software engineering student interested in web development, databases, and machine learning. I am currently learning Docker and Docker Compose in the Professional Training course.</p>
+      <ul class="skills" id="skills">
+        <li>HTML / CSS / JavaScript</li>
+        <li>Python</li>
+        <li>PHP and MySQL</li>
+        <li>Docker</li>
+        <li>Git and GitHub</li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="project-list">
+        <article class="project">
+          <h3>Portfolio in a container</h3>
+          <p>This website, packaged with a Dockerfile and served by Nginx.</p>
+        </article>
+        <article class="project">
+          <h3>Ghost site with Docker Compose</h3>
+          <p>Ghost and MySQL as two services, with volumes that keep the data.</p>
+        </article>
+        <article class="project">
+          <h3>Student Management System</h3>
+          <p>A PHP and MySQL app to add, view, update, and delete students.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Write to me and I will reply as soon as I can.</p>
+      <form id="contact-form" novalidate>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+        <button class="button" type="submit">Send message</button>
+        <p id="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Served from a Docker container by Nginx.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

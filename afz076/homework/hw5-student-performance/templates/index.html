@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Performance Prediction</title>
+  <style>
+    :root { --ink:#1c2430; --accent:#3b5bdb; --ok:#1f7a4d; --warn:#b3382c; --bg:#f4f6fb; --line:#d4dae6; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+    header { background:var(--accent); color:#fff; padding:1.2rem 6vw; }
+    header h1 { margin:0; font-size:1.5rem; }
+    header p { margin:0.2rem 0 0; opacity:0.9; }
+    main { max-width:560px; margin:0 auto; padding:2rem 6vw; }
+    form { display:grid; gap:0.4rem; background:#fff; border:1px solid var(--line); padding:1.4rem; border-radius:6px; }
+    label { font-weight:600; margin-top:0.5rem; }
+    input { font:inherit; padding:0.55rem; border:1px solid #8c97ab; border-radius:4px; }
+    button { font:inherit; margin-top:1rem; background:var(--accent); color:#fff; border:0; padding:0.7rem 1.2rem; border-radius:4px; cursor:pointer; }
+    button:hover { background:#2f49b3; }
+    :focus-visible { outline:3px solid #e0a100; outline-offset:2px; }
+    .errors { background:#fbe9e7; border:1px solid #e3a39b; padding:0.6rem 1.8rem; border-radius:4px; }
+    .result { margin-top:1.2rem; background:#fff; border:1px solid var(--line); border-left:6px solid var(--ok); padding:1rem 1.2rem; border-radius:4px; }
+    .result .score { font-size:2.4rem; font-weight:700; line-height:1.1; }
+    .result.risk { border-left-color:var(--warn); }
+    .meta { color:#5a6578; font-size:0.9rem; margin-top:1.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Student Performance Prediction</h1>
+    <p>Enter the student's details to predict the final exam score.</p>
+  </header>
+  <main>
+    {% if errors %}
+      <ul class="errors">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+    {% endif %}
+
+    <form method="post" action="/predict">
+      {% for name, (label, low, high) in fields.items() %}
+        <label for="{{ name }}">{{ label }} ({{ low }} to {{ high }})</label>
+        <input id="{{ name }}" name="{{ name }}" type="number" step="any" min="{{ low }}" max="{{ high }}" required value="{{ form.get(name, '') }}">
+      {% endfor %}
+      <button type="submit">Predict score</button>
+    </form>
+
+    {% if result %}
+      <div class="result {{ 'risk' if result.category == 'At risk' else '' }}" role="status">
+        <div>Predicted final score</div>
+        <div class="score">{{ result.score }} / 100</div>
+        <div>Category: <strong>{{ result.category }}</strong></div>
+      </div>
+    {% endif %}
+
+    <p class="meta">
+      Model: Random Forest (Scikit-learn), trained on generated data. Test R&sup2; {{ metrics.r2 }}, mean error {{ metrics.mae }} points.
+      API: <code>POST /api/predict</code> with JSON. Status: <a href="/health">/health</a>
+    </p>
+  </main>
+</body>
+</html>

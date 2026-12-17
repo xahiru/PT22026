@@ -1,0 +1,24 @@
+:root { --ink: #1d2733; --accent: #1f6f8b; --danger: #b3382c; --line: #d5dce3; --bg: #f5f7f9; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+header { background: var(--accent); color: #fff; padding: 1rem 5vw; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 2rem; }
+header h1 { margin: 0; font-size: 1.4rem; }
+header nav { display: flex; gap: 1.2rem; }
+header a { color: #fff; }
+main { max-width: 900px; margin: 0 auto; padding: 2rem 5vw; }
+h2 { margin-top: 0; }
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); }
+th, td { padding: 0.6rem 0.8rem; text-align: left; border-bottom: 1px solid var(--line); }
+th { background: #e8eef2; }
+.actions { display: flex; gap: 0.8rem; align-items: center; }
+.actions form { margin: 0; }
+form { display: grid; gap: 0.4rem; max-width: 460px; }
+label { font-weight: 600; margin-top: 0.5rem; }
+input, select { font: inherit; padding: 0.55rem; border: 1px solid #8d99a5; border-radius: 4px; background: #fff; }
+button { font: inherit; background: var(--accent); color: #fff; border: 0; padding: 0.6rem 1.2rem; border-radius: 4px; cursor: pointer; justify-self: start; margin-top: 1rem; }
+button.danger { background: var(--danger); margin: 0; padding: 0.3rem 0.7rem; }
+a { color: var(--accent); }
+.cancel { margin-left: 1rem; }
+.notice { background: #e2f3e7; border: 1px solid #9ccfae; padding: 0.6rem 0.9rem; border-radius: 4px; }
+.errors { background: #fbe9e7; border: 1px solid #e3a39b; padding: 0.6rem 1.8rem; border-radius: 4px; margin: 0 0 0.5rem; }
+:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }

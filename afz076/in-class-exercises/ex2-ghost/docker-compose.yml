@@ -1,0 +1,40 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: ghost_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: ghostdb
+      MYSQL_USER: ghostuser
+      MYSQL_PASSWORD: ghostpassword
+    volumes:
+      - ghost_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpassword"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  ghost:
+    image: ghost:5
+    container_name: ghost_site
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8081:2368"        # host 8081 -> Ghost's port 2368
+    environment:
+      url: http://localhost:8081
+      database__client: mysql
+      database__connection__host: db       # the Compose service name
+      database__connection__user: ghostuser
+      database__connection__password: ghostpassword
+      database__connection__database: ghostdb
+    volumes:
+      - ghost_content:/var/lib/ghost/content
+
+volumes:
+  ghost_db_data:
+  ghost_content:
