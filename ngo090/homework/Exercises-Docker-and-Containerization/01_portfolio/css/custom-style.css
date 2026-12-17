@@ -1,0 +1,28 @@
+.skills-menu {
+  list-style: none;
+  padding: 0;
+}
+
+.skills-menu li {
+  padding: 12px 20px;
+  margin-bottom: 10px;
+  background: #111;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  letter-spacing: 1px;
+}
+
+.skills-menu li:hover,
+.skills-menu li.active {
+  background: #ffbd39;
+  color: #000;
+}
+
+.skills-content {
+  display: none;
+}
+
+.skills-content.active {
+  display: block;
+}

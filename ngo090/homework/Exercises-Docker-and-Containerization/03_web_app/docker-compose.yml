@@ -1,0 +1,28 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: container/Dockerfile
+    ports:
+      - "8082:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: students
+      DB_USER: student_user
+      DB_PASSWORD: student_password
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: students
+      MYSQL_USER: student_user
+      MYSQL_PASSWORD: student_password
+      MYSQL_ROOT_PASSWORD: root_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+volumes:
+  mysql_data:

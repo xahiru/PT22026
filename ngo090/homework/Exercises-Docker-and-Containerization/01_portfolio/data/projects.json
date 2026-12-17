@@ -1,0 +1,72 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "slug": "logo-illustration",
+      "title": "Logo design & Branding",
+      "category": "Branding",
+      "cover": "images/project-4.png",
+      "description": "A branding project mixing illustration, logo design and visual identity.",
+      "details": "Tools: Illustrator · Photoshop · Figma\nYear: 2024 · Role: Designer",
+      "photos": [
+        "images/person_1.jpg","images/person_2.jpg","images/person_3.jpg","images/person_4.jpg",
+        "images/project-4.png","images/home.jpg","images/r2.png","images/project-6.jpg",
+        "images/computer.jpg","images/project-3.jpg"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "3d-interior",
+      "title": "3D Interior",
+      "category": "3D Design",
+      "cover": "images/home.jpg",
+      "description": "3D modeling and interior visualization for conceptual spaces.",
+      "details": "Tools: Blender · Cinema 4D\nYear: 2023 · Role: 3D Artist",
+      "photos": [
+        "images/home.jpg","images/r2.png","images/project-6.jpg","images/computer.jpg",
+        "images/person_1.jpg","images/person_2.jpg","images/person_3.jpg","images/person_4.jpg",
+        "images/project-3.jpg","images/project-4.png","images/home.jpg","images/r2.png"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "mobile-app",
+      "title": "Mobile App Design",
+      "category": "App Design",
+      "cover": "images/project-6.jpg",
+      "description": "UX/UI work for a modern mobile application — flows, prototyping and visual polish.",
+      "details": "Tools: Figma · React Native\nYear: 2022 · Role: Product Designer",
+      "photos": [
+        "images/project-6.jpg","images/computer.jpg","images/person_1.jpg","images/person_2.jpg",
+        "images/person_3.jpg"
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "web-design",
+      "title": "Web Design & Development",
+      "category": "Web",
+      "cover": "images/computer.jpg",
+      "description": "Full-stack web project including design, front-end and back-end development.",
+      "details": "Tools: HTML/CSS/JS · Node.js\nYear: 2021 · Role: Dev & Designer",
+      "photos": [
+        "images/computer.jpg","images/project-3.jpg","images/project-4.png","images/home.jpg",
+        "images/r2.png","images/person_4.jpg","images/person_1.jpg","images/person_2.jpg"
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "experimental",
+      "title": "Experimental Series",
+      "category": "Mixed",
+      "cover": "images/project-3.jpg",
+      "description": "A mixed set of experiments — textures, motion, visual tests.",
+      "details": "Tools: Photoshop · Blender\nYear: 2025 · Role: Experimentation",
+      "photos": [
+        "images/project-3.jpg","images/project-4.png","images/person_1.jpg","images/person_2.jpg",
+        "images/person_3.jpg","images/person_4.jpg","images/home.jpg","images/r2.png",
+        "images/project-6.jpg"
+      ]
+    }
+  ]
+}
