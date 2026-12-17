@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Task Management System</h1>
+            <p>Organize your daily tasks easily</p>
+        </header>
+
+        <section class="form-card">
+            <h2 id="form-title">Add New Task</h2>
+            <form id="task-form">
+                <input type="text" id="title"
+                       placeholder="Enter task title" required>
+
+                <textarea id="description"
+                          placeholder="Enter task description"></textarea>
+
+                <button type="submit" id="submit-button">
+                    Add Task
+                </button>
+                <button type="button" id="cancel-button" hidden>
+                    Cancel Edit
+                </button>
+            </form>
+        </section>
+
+        <section class="tasks-section">
+            <h2>My Tasks</h2>
+            <div id="task-list">Loading tasks...</div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
