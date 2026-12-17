@@ -1,0 +1,56 @@
+﻿Homework 5 - ML container runtime check
+Date: 2026-12-16T01:01:12.5493860+08:00
+
+$ docker stop ml-predictor-week15; docker start ml-predictor-week15
+ml-predictor-week15
+ml-predictor-week15
+
+Healthy after restart: True
+
+$ docker ps --filter name=ml-predictor-week15 --format "table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"
+NAMES                 IMAGE                               STATUS                   PORTS
+ml-predictor-week15   abo068/student-performance:week15   Up 6 seconds (healthy)   0.0.0.0:8084->5000/tcp, [::]:8084->5000/tcp
+
+$ docker logs --tail 15 ml-predictor-week15
+127.0.0.1 - - [15/Dec/2026:16:58:38 +0000] "GET /api/health HTTP/1.1" 200 176 "-" "Python-urllib/3.12"
+127.0.0.1 - - [15/Dec/2026:16:59:08 +0000] "GET /api/health HTTP/1.1" 200 176 "-" "Python-urllib/3.12"
+127.0.0.1 - - [15/Dec/2026:16:59:38 +0000] "GET /api/health HTTP/1.1" 200 176 "-" "Python-urllib/3.12"
+127.0.0.1 - - [15/Dec/2026:17:00:09 +0000] "GET /api/health HTTP/1.1" 200 176 "-" "Python-urllib/3.12"
+127.0.0.1 - - [15/Dec/2026:17:00:39 +0000] "GET /api/health HTTP/1.1" 200 176 "-" "Python-urllib/3.12"
+127.0.0.1 - - [15/Dec/2026:17:01:10 +0000] "GET /api/health HTTP/1.1" 200 176 "-" "Python-urllib/3.12"
+docker : [2026-12-15 17:01:12 +0000] [1] [INFO] Handling signal: term
+At line:1 char:1367
++ ... ncoding UTF8; (docker logs --tail 15 ml-predictor-week15 2>&1) | Out- ...
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([2026-12-15 17:...ng signal: term:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+127.0.0.1 - - [15/Dec/2026:17:01:19 +0000] "GET /api/health HTTP/1.1" 200 176 "-" "Python-urllib/3.12"
+[2026-12-15 17:01:12 +0000] [7] [INFO] Worker exiting (pid: 7)
+[2026-12-15 17:01:13 +0000] [1] [INFO] Shutting down: Master
+[2026-12-15 17:01:14 +0000] [1] [INFO] Starting gunicorn 27.0.1
+[2026-12-15 17:01:14 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+[2026-12-15 17:01:14 +0000] [1] [INFO] Using worker: gthread
+[2026-12-15 17:01:14 +0000] [7] [INFO] Booting worker with pid: 7
+[2026-12-15 17:01:14 +0000] [1] [INFO] Control socket listening at /home/appuser/.gunicorn/gunicorn.ctl
+
+POST /api/predict after restart
+{
+    "predicted_score":  81.9,
+    "band":  {
+                 "key":  "on-track",
+                 "label":  "On track",
+                 "message":  "The current habits point to a solid result. Small, steady gains can push it higher."
+             },
+    "inputs":  {
+                   "study_hours_per_week":  18.0,
+                   "attendance_percent":  92.0,
+                   "previous_exam_score":  80.0,
+                   "sleep_hours_per_night":  7.5
+               },
+    "model":  "RandomForestRegressor"
+}
+
+GET /api/health
+{"status":"ok","model_loaded":true,"model_type":"RandomForestRegressor","features":["study_hours_per_week","attendance_percent","previous_exam_score","sleep_hours_per_night"]}
+

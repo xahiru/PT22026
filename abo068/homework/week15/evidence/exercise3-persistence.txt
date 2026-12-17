@@ -1,0 +1,72 @@
+﻿Exercise 3 - Student Management persistence check
+Date: 2026-12-16T01:00:47.6917111+08:00
+
+$ docker compose down
+
+$ docker compose up -d --build
+#1 [internal] load local bake definitions
+#1 reading from stdin 673B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 796B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/php:8.3-apache
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 112B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/php:8.3-apache@sha256:28e8ffe3a7265b554113c252d42f1367edcc7f2d4d925f87c31b8529e1e58fcd
+#5 resolve docker.io/library/php:8.3-apache@sha256:28e8ffe3a7265b554113c252d42f1367edcc7f2d4d925f87c31b8529e1e58fcd 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 4.45kB 0.0s done
+#6 DONE 0.0s
+
+#7 [2/5] RUN docker-php-ext-install pdo_mysql
+#7 CACHED
+
+#8 [3/5] RUN a2enmod headers     && printf 'ServerName localhost\n' >> /etc/apache2/apache2.conf
+#8 CACHED
+
+#9 [4/5] WORKDIR /var/www/html
+#9 CACHED
+
+#10 [5/5] COPY src/ /var/www/html/
+#10 DONE 0.0s
+
+#11 exporting to image
+#11 exporting layers 0.1s done
+#11 exporting manifest sha256:0cbcaf72b0c0024ebeac4147c957e04804ce9d86664159d2b694e7148bc9d886 0.0s done
+#11 exporting config sha256:bde18316b3ab295654ecad5f1533a76a49669c4d7dec198beedba190b344dfd8 0.0s done
+#11 exporting attestation manifest sha256:7160fea4594fd00b8ce365ebb7aa3fa28d9d4b165b0124f690790d49303400a9 0.0s done
+#11 exporting manifest list sha256:39b2cb0f4e3c33249cf51bf1c74f848c782712202d36eecbbe2f3a22ae00e397 0.0s done
+#11 naming to docker.io/abo068/student-management:week15 done
+#11 unpacking to docker.io/abo068/student-management:week15 0.0s done
+#11 DONE 0.2s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+
+Containers healthy after restart: True
+
+$ docker compose ps
+NAME               IMAGE                              COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+student-mgmt-app   abo068/student-management:week15   "docker-php-entrypoi…"   app       13 seconds ago   Up 7 seconds (healthy)    0.0.0.0:8083->80/tcp, [::]:8083->80/tcp
+student-mgmt-db    mysql:8.0                          "docker-entrypoint.s…"   db        13 seconds ago   Up 13 seconds (healthy)   3306/tcp, 33060/tcp
+
+$ docker compose exec -T db mysql -ustudent_app -pstudent_pass student_db -e "SELECT COUNT(*) AS total_students FROM students; SELECT student_number, full_name, program, year_of_study, gpa FROM students WHERE full_name='Nora Tan';"
+total_students
+7
+student_number	full_name	program	year_of_study	gpa
+20261120456	Nora Tan	Data Science	2	3.79
+
+HTTP status after restart:
+200
+
+Favicon status:
+200

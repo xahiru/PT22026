@@ -1,0 +1,65 @@
+{
+  "model_type": "RandomForestRegressor",
+  "target": "final_score",
+  "target_label": "Final score",
+  "features": [
+    "study_hours_per_week",
+    "attendance_percent",
+    "previous_exam_score",
+    "sleep_hours_per_night"
+  ],
+  "feature_labels": {
+    "study_hours_per_week": "Study hours / week",
+    "attendance_percent": "Attendance rate",
+    "previous_exam_score": "Previous exam score",
+    "sleep_hours_per_night": "Sleep hours / night"
+  },
+  "feature_limits": {
+    "study_hours_per_week": {
+      "min": 0,
+      "max": 40,
+      "step": 0.5,
+      "unit": "hours"
+    },
+    "attendance_percent": {
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%"
+    },
+    "previous_exam_score": {
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "points"
+    },
+    "sleep_hours_per_night": {
+      "min": 0,
+      "max": 12,
+      "step": 0.25,
+      "unit": "hours"
+    }
+  },
+  "dataset": {
+    "source": "Synthetic data generated with a fixed random seed",
+    "rows": 1200,
+    "train_rows": 960,
+    "test_rows": 240,
+    "test_size": 0.2,
+    "random_state": 42
+  },
+  "test_metrics": {
+    "r2": 0.8545,
+    "mae": 2.6444,
+    "rmse": 3.3382
+  },
+  "feature_importance": {
+    "Study hours / week": 0.6072,
+    "Attendance rate": 0.0894,
+    "Previous exam score": 0.2538,
+    "Sleep hours / night": 0.0495
+  },
+  "trained_at_utc": "2026-12-15T16:50:48+00:00",
+  "scikit_learn_version": "1.10.0",
+  "numpy_version": "2.5.5"
+}
