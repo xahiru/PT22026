@@ -1,0 +1,5 @@
+body { margin: 0; font: 17px system-ui, sans-serif; background: #f3f6fa; color: #172643; }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; padding: 1rem; background: #172643; }
+nav a { color: white; }
+main { max-width: 44rem; margin: auto; padding: 1rem; }
+section { margin: 1rem 0; padding: 1rem 1.5rem; background: white; border-radius: 12px; }
