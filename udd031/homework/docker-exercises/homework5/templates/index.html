@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Performance Prediction</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #eef2f8;
+      color: #222;
+      padding: 40px 16px;
+    }
+    .card {
+      max-width: 520px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    }
+    h1 { font-size: 24px; color: #1f2a44; margin-bottom: 6px; }
+    p.sub { color: #666; margin-bottom: 22px; font-size: 14px; }
+    label { display: block; font-size: 14px; margin-bottom: 6px; font-weight: bold; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #c9d0dd;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 11px;
+      background: #1f2a44;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:hover { background: #33477a; }
+    .result {
+      margin-top: 22px;
+      padding: 16px;
+      background: #e8f4ea;
+      border-left: 4px solid #2e7d32;
+      border-radius: 6px;
+    }
+    .result strong { font-size: 22px; color: #2e7d32; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Student Performance Prediction</h1>
+    <p class="sub">Enter the details below to predict the final score (0 - 100).</p>
+
+    <form action="/predict" method="post">
+      <label for="study_hours">Study hours per week</label>
+      <input type="number" step="0.1" min="0" max="10" id="study_hours" name="study_hours"
+             value="{{ study_hours if study_hours is defined else '' }}" required>
+
+      <label for="attendance">Attendance (%)</label>
+      <input type="number" step="0.1" min="40" max="100" id="attendance" name="attendance"
+             value="{{ attendance if attendance is defined else '' }}" required>
+
+      <label for="previous_score">Previous exam score</label>
+      <input type="number" step="0.1" min="30" max="100" id="previous_score" name="previous_score"
+             value="{{ previous_score if previous_score is defined else '' }}" required>
+
+      <button type="submit">Predict Score</button>
+    </form>
+
+    {% if prediction is defined %}
+    <div class="result">
+      Predicted final score: <strong>{{ prediction }}</strong>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+services:
+  web:
+    build: .
+    container_name: sms-web
+    restart: unless-stopped
+    ports:
+      - "8083:80"
+    environment:
+      DB_HOST: db
+      DB_USER: smsuser
+      DB_PASSWORD: smspassword
+      DB_NAME: student_db
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    container_name: sms-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: student_db
+      MYSQL_USER: smsuser
+      MYSQL_PASSWORD: smspassword
+      MYSQL_ROOT_PASSWORD: rootpassword
+    volumes:
+      - sms_db_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpassword"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  sms_db_data:

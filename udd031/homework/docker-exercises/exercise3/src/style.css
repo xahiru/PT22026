@@ -1,0 +1,92 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f2f4f8;
+  color: #222;
+  padding: 30px 16px;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 8px;
+  padding: 28px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  font-size: 26px;
+  margin-bottom: 20px;
+  color: #1f2a44;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 22px 0 10px;
+  color: #1f2a44;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.form input {
+  padding: 9px 12px;
+  border: 1px solid #c9d0dd;
+  border-radius: 5px;
+  font-size: 14px;
+  flex: 1 1 150px;
+}
+
+.form button {
+  padding: 9px 20px;
+  background: #1f2a44;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.form button:hover {
+  background: #33477a;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid #e3e7ef;
+  font-size: 14px;
+}
+
+th {
+  background: #f7f9fc;
+  color: #1f2a44;
+}
+
+.link {
+  color: #1f5fbf;
+  text-decoration: none;
+  margin-right: 8px;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.danger {
+  color: #c0392b;
+}

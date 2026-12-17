@@ -1,0 +1,4 @@
+# raw MNIST download cache -- only needed when training
+data/mnist/
+__pycache__/
+*.log
