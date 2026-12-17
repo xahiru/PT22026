@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <p class="eyebrow">HOMEWORK 6 · DOCKER COMPOSE</p>
+            <h1>Task Management System</h1>
+            <p class="subtitle">Create, update, track, and manage your tasks.</p>
+        </header>
+
+        <section class="panel">
+            <h2 id="form-heading">Add a Task</h2>
+            <form id="task-form">
+                <label for="title">Task Title</label>
+                <input id="title" name="title" type="text" maxlength="200"
+                       placeholder="Enter task title" required>
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="3"
+                          placeholder="Add a short description"></textarea>
+
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    <option>Pending</option>
+                    <option>In Progress</option>
+                    <option>Completed</option>
+                </select>
+
+                <div class="form-actions">
+                    <button id="submit-button" type="submit">Add Task</button>
+                    <button id="cancel-button" class="secondary" type="button" hidden>Cancel Edit</button>
+                </div>
+                <p id="message" role="status"></p>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="list-heading">
+                <h2>My Tasks</h2>
+                <button id="refresh-button" class="secondary" type="button">Refresh</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Task</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tasks-body">
+                        <tr><td colspan="5">Loading tasks...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <footer>Frontend: Nginx · Backend: Flask REST API · Database: MySQL</footer>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
