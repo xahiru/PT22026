@@ -1,0 +1,59 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: task-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-tasks_db}
+      MYSQL_USER: ${MYSQL_USER:-task_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-task_pass}
+    volumes:
+      - task_db_data:/var/lib/mysql
+    networks:
+      - task-net
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  backend:
+    build:
+      context: ./backend
+      args:
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
+    container_name: task-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${MYSQL_DATABASE:-tasks_db}
+      DB_USER: ${MYSQL_USER:-task_user}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-task_pass}
+      APP_NAME: ${APP_NAME:-Task Management System}
+    ports:
+      - "5001:5000"
+    networks:
+      - task-net
+
+  frontend:
+    build: ./frontend
+    container_name: task-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8082:80"
+    networks:
+      - task-net
+
+volumes:
+  task_db_data:
+
+networks:
+  task-net:
+    driver: bridge

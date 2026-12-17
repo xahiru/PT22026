@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: #f2f4f8; margin: 0; padding: 20px; color: #222; }
+.container { max-width: 900px; margin: auto; background: #fff; padding: 24px 32px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+h1 { color: #1f4e79; margin-top: 0; }
+.status-bar { display: flex; gap: 24px; flex-wrap: wrap; background: #f2f4f8; padding: 10px 14px; border-radius: 6px; margin-bottom: 18px; font-size: 14px; }
+.ok { color: #1a7f37; }
+.bad { color: #b02a37; }
+label { display: block; margin-top: 12px; font-weight: bold; }
+input[type=text], textarea, select { width: 100%; padding: 8px; margin-top: 4px; font-family: inherit; font-size: 14px; }
+.buttons { margin-top: 14px; display: flex; gap: 8px; }
+button { background: #1f4e79; color: #fff; border: none; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-size: 14px; }
+button.secondary { background: #6c757d; }
+button.danger { background: #b02a37; }
+button.small { padding: 5px 10px; font-size: 13px; }
+.message { min-height: 20px; color: #b02a37; margin: 8px 0 0; }
+table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid #ddd; vertical-align: top; }
+th { background: #1f4e79; color: #fff; }
+.badge { padding: 3px 8px; border-radius: 10px; font-size: 12px; white-space: nowrap; }
+.badge.todo { background: #fff3cd; }
+.badge.in_progress { background: #cfe2ff; }
+.badge.done { background: #d9f2e0; }
+.actions { white-space: nowrap; display: flex; gap: 6px; }
