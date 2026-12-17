@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EduPredict student performance prediction dashboard.">
+    <title>EduPredict | Academic Intelligence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+
+<div class="app-shell">
+
+    <header class="topbar">
+        <a class="brand" href="/">
+            <div class="brand-icon">E</div>
+            <div>
+                <strong>EduPredict</strong>
+                <span>ACADEMIC INTELLIGENCE</span>
+            </div>
+        </a>
+
+        <div class="top-actions">
+            <span class="model-status"><i></i> MODEL ACTIVE</span>
+            <a class="api-link" href="/health" target="_blank">API Status ↗</a>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="hero-copy">
+                <div class="eyebrow">STUDENT PERFORMANCE ANALYTICS</div>
+                <h1>Understand progress.<br><span>Explore potential.</span></h1>
+                <p>
+                    Explore an estimated academic outcome using study habits,
+                    attendance and previous academic performance.
+                </p>
+                <div class="demo-note">
+                    <span>ⓘ</span>
+                    Educational demonstration using synthetic data.
+                </div>
+            </div>
+
+            <div class="hero-stat">
+                <div class="stat-label">MODEL PERFORMANCE</div>
+                <div class="stat-number">{{ "%.3f"|format(metrics.r2) }}</div>
+                <div class="stat-caption">R² score · Held-out test set</div>
+                <div class="stat-divider"></div>
+                <div class="stat-bottom">
+                    <span>Training samples</span>
+                    <strong>{{ "{:,}".format(metrics.training_samples) }}</strong>
+                </div>
+                <div class="stat-bottom">
+                    <span>Test samples</span>
+                    <strong>{{ "{:,}".format(metrics.test_samples) }}</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <div class="eyebrow">PREDICTION WORKSPACE</div>
+                <h2>Student assessment</h2>
+            </div>
+            <span class="step-label">01 — INPUT & ANALYSIS</span>
+        </section>
+
+        <div class="dashboard-grid">
+
+            <section class="panel input-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Learning profile</h3>
+                        <p>Enter the student's academic information.</p>
+                    </div>
+                    <span class="panel-number">01</span>
+                </div>
+
+                <form method="POST" action="{{ url_for('predict_form') }}" id="predictionForm">
+
+                    <div class="field">
+                        <div class="field-heading">
+                            <label for="study_hours">Daily study hours</label>
+                            <span>0–10 hours</span>
+                        </div>
+                        <div class="input-container">
+                            <input id="study_hours" name="study_hours"
+                                   type="number" min="0" max="10" step="0.5"
+                                   value="{{ request.form.get('study_hours', defaults.study_hours) }}"
+                                   required>
+                            <span class="input-unit">HRS / DAY</span>
+                        </div>
+                        {% if errors.get('study_hours') %}
+                        <small class="error">{{ errors.get('study_hours') }}</small>
+                        {% endif %}
+                    </div>
+
+                    <div class="field">
+                        <div class="field-heading">
+                            <label for="attendance">Attendance</label>
+                            <span>0–100%</span>
+                        </div>
+                        <div class="input-container">
+                            <input id="attendance" name="attendance"
+                                   type="number" min="0" max="100" step="0.1"
+                                   value="{{ request.form.get('attendance', defaults.attendance) }}"
+                                   required>
+                            <span class="input-unit">PERCENT</span>
+                        </div>
+                        {% if errors.get('attendance') %}
+                        <small class="error">{{ errors.get('attendance') }}</small>
+                        {% endif %}
+                    </div>
+
+                    <div class="field">
+                        <div class="field-heading">
+                            <label for="previous_score">Previous academic score</label>
+                            <span>0–100</span>
+                        </div>
+                        <div class="input-container">
+                            <input id="previous_score" name="previous_score"
+                                   type="number" min="0" max="100" step="0.1"
+                                   value="{{ request.form.get('previous_score', defaults.previous_score) }}"
+                                   required>
+                            <span class="input-unit">/ 100</span>
+                        </div>
+                        {% if errors.get('previous_score') %}
+                        <small class="error">{{ errors.get('previous_score') }}</small>
+                        {% endif %}
+                    </div>
+
+                    <div class="field">
+                        <div class="field-heading">
+                            <label for="assignment_score">Assignment score</label>
+                            <span>0–100</span>
+                        </div>
+                        <div class="input-container">
+                            <input id="assignment_score" name="assignment_score"
+                                   type="number" min="0" max="100" step="0.1"
+                                   value="{{ request.form.get('assignment_score', defaults.assignment_score) }}"
+                                   required>
+                            <span class="input-unit">/ 100</span>
+                        </div>
+                        {% if errors.get('assignment_score') %}
+                        <small class="error">{{ errors.get('assignment_score') }}</small>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-button" id="predictButton">
+                            Generate prediction <span>→</span>
+                        </button>
+                        <button type="button" class="secondary-button" id="sampleButton">
+                            Load sample
+                        </button>
+                    </div>
+                </form>
+
+                <div class="form-footnote">
+                    All four fields are required. Values must be within their specified ranges.
+                </div>
+            </section>
+
+            <div class="right-column">
+
+                <section class="panel result-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <div class="eyebrow">PREDICTION OUTPUT</div>
+                            <h3>Assessment result</h3>
+                        </div>
+                        <span class="result-icon">↗</span>
+                    </div>
+
+                    {% if result %}
+                    <div class="result-content">
+                        <div class="result-label">ESTIMATED ACADEMIC SCORE</div>
+                        <div class="score-value">
+                            {{ "%.2f"|format(result.predicted_score) }}
+                            <span>/ 100</span>
+                        </div>
+
+                        <div class="score-track">
+                            <div class="score-fill" data-score="{{ result.predicted_score }}"></div>
+                        </div>
+
+                        <div class="category-row">
+                            <span>Prediction category</span>
+                            <strong>{{ result.category }}</strong>
+                        </div>
+
+                        <div class="result-disclaimer">
+                            {{ result.message }}
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="empty-state">
+                        <div class="empty-icon">✳</div>
+                        <h4>Your result will appear here</h4>
+                        <p>Enter the student's information and generate a prediction to view the estimated score.</p>
+                    </div>
+                    {% endif %}
+                </section>
+
+                <section class="metrics-section">
+                    <div class="metrics-heading">
+                        <h3>Model evaluation</h3>
+                        <span>HELD-OUT DATA</span>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <span>MAE</span>
+                            <strong>{{ metrics.mae }}</strong>
+                            <small>Mean absolute error</small>
+                        </div>
+
+                        <div class="metric-card">
+                            <span>RMSE</span>
+                            <strong>{{ metrics.rmse }}</strong>
+                            <small>Root mean squared error</small>
+                        </div>
+
+                        <div class="metric-card">
+                            <span>R²</span>
+                            <strong>{{ metrics.r2 }}</strong>
+                            <small>Coefficient of determination</small>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <section class="method-note">
+            <strong>About this model</strong>
+            <p>
+                EduPredict uses a Random Forest Regressor trained on
+                synthetic demonstration data. Its predictions are
+                educational estimates and must not be interpreted as
+                real-world student assessments.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <span>EDUPREDICT · MACHINE LEARNING DEMONSTRATION</span>
+        <span>Built with Python, Flask & Scikit-learn</span>
+    </footer>
+
+</div>
+
+</body>
+</html>
