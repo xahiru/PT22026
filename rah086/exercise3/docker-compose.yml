@@ -1,0 +1,35 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: student-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: students_db
+      MYSQL_USER: student_user
+      MYSQL_PASSWORD: student_pass_123
+      MYSQL_ROOT_PASSWORD: root_pass_123
+    volumes:
+      - student_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_pass_123"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: student-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8082:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: students_db
+      DB_USER: student_user
+      DB_PASSWORD: student_pass_123
+
+volumes:
+  student_db_data:
