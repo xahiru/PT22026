@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Gaara Qusai · Portfolio</title>
+<style>header{padding:38px;background:#12363c;color:white;border-radius:22px;margin-top:26px}header p{color:#cff1eb}header div{max-width:540px}article{flex:1;min-width:min(250px,100%);align-self:stretch;margin:0}#projects{display:flex;gap:15px;flex-wrap:wrap;margin:18px 0}nav a{text-decoration:none}footer{padding:18px 0}</style>
+<main id="home"><nav><b>GQ / 075</b><a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+<header><div><code>SOFTWARE ENGINEERING · YUNNAN UNIVERSITY</code><h1>Gaara Qusai</h1><p>I build small web apps that help students find study resources and explore data.</p></div><a class="btn" href="#projects">View work ↓</a></header>
+<section id="about"><h2>About</h2>I’m exploring how Python, MySQL and Docker fit together, from training a model to serving it in a browser.</section>
+<h2>Projects</h2><div id="projects"></div>
+<footer id="contact"><b>CONTACT</b> &nbsp; <a href="https://github.com/qsymnswr870-pixel">Find me on GitHub ↗</a></footer></main>
+<script>
+const work = {students:['Student directory','Manage enrollment records in PHP and MySQL.'],predict:['Study forecast','Estimate a score with linear regression.'],wordpress:['Campus Notes','Explore a three-page WordPress site backed by MySQL.']};
+for(const [path,[title,description]] of Object.entries(work)){
+  document.querySelector('#projects').insertAdjacentHTML('beforeend',
+    '<article><a href="https://github.com/qsymnswr870-pixel/PT22026/tree/gaa075-week15/gaa075/homework/week15/'+path+'"><strong>'+title+' ↗</strong></a><div>'+description+'</div></article>');
+}
+</script></html>

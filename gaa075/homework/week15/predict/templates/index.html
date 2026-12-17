@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Study forecast</title>
+<main><b>STUDY LAB / LINEAR REGRESSION</b><h1>Study forecast</h1>
+<p>Explore how study time and attendance affect the estimated exam score.</p>
+<section><form method="post">
+<label>Daily study hours<input type="number" name="hours" min="0" max="12" step="0.1" value="{{hours}}" required></label>
+<label>Attendance (%)<input type="number" name="attendance" min="0" max="100" step="0.1" value="{{attendance}}" required></label>
+<button>Estimate score</button></form></section>
+{% if result is not none %}
+<section style="background:#12363c;color:white"><code>ESTIMATED SCORE</code><h1>{{result}} / 100</h1>
+<meter style="width:100%;height:24px" max="100" value="{{result}}"></meter></section>
+{% endif %}
+<p>Classroom demo trained on 12 synthetic records. Estimates outside 1–8 hours or 60–100% attendance extrapolate beyond the sample.</p></main></html>
