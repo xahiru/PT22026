@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Course Registration</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        input, select, button { padding: 8px; margin: 5px; }
+        table { border-collapse: collapse; width: 60%; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1>Student Course Registration System</h1>
+
+    <h2>Register for a Course</h2>
+    <input type="text" id="studentName" placeholder="Student Name" required>
+    <select id="courseSelect"></select>
+    <button onclick="register()">Register</button>
+
+    <h2>Registered Students</h2>
+    <table id="registrationsTable">
+        <tr><th>ID</th><th>Student Name</th><th>Course</th></tr>
+    </table>
+
+    <script>
+        const API = 'http://localhost:5000/api';
+
+        async function loadCourses() {
+            const res = await fetch(API + '/courses');
+            const courses = await res.json();
+            const sel = document.getElementById('courseSelect');
+            sel.innerHTML = '';
+            courses.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.id;
+                opt.textContent = c.name;
+                sel.appendChild(opt);
+            });
+        }
+
+        async function loadRegistrations() {
+            const res = await fetch(API + '/registrations');
+            const regs = await res.json();
+            const table = document.getElementById('registrationsTable');
+            table.innerHTML = '<tr><th>ID</th><th>Student Name</th><th>Course</th></tr>';
+            regs.forEach(r => {
+                const row = table.insertRow();
+                row.insertCell(0).textContent = r.id;
+                row.insertCell(1).textContent = r.student_name;
+                row.insertCell(2).textContent = r.course_name;
+            });
+        }
+
+        async function register() {
+            const name = document.getElementById('studentName').value;
+            const courseId = document.getElementById('courseSelect').value;
+            if (!name) { alert('Please enter a name'); return; }
+            await fetch(API + '/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ student_name: name, course_id: courseId })
+            });
+            document.getElementById('studentName').value = '';
+            loadRegistrations();
+        }
+
+        loadCourses();
+        loadRegistrations();
+    </script>
+</body>
+</html>
