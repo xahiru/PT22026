@@ -1,0 +1,269 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>CourseHub | Academic Management</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <strong>CourseHub</strong>
+                <span>ACADEMIC SYSTEM</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav>
+            <button class="nav-link active" data-view="dashboard" data-title="Overview">
+                <span>◫</span> Dashboard
+            </button>
+            <button class="nav-link" data-view="courses" data-title="Course Catalog">
+                <span>▤</span> Courses
+            </button>
+            <button class="nav-link" data-view="students" data-title="Students">
+                <span>♙</span> Students
+            </button>
+            <button class="nav-link" data-view="registrations" data-title="Registrations">
+                <span>▣</span> Registrations
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot" id="statusDot"></span>
+                <div>
+                    <strong id="statusText">Connecting...</strong>
+                    <small>System connection</small>
+                </div>
+            </div>
+            <div class="sidebar-footer">CourseHub v1.0<br>Academic Management</div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">WORKSPACE / COURSEHUB</span>
+                <h1 id="pageTitle">Overview</h1>
+            </div>
+            <div class="topbar-right">
+                <span class="live-label"><span></span> LIVE SYSTEM</span>
+                <div class="avatar">J</div>
+            </div>
+        </header>
+
+        <div id="notice" class="notice" role="status" hidden></div>
+
+        <!-- DASHBOARD -->
+        <section class="view" id="dashboardView">
+            <div class="hero">
+                <div>
+                    <span class="hero-label">ACADEMIC MANAGEMENT</span>
+                    <h2>Manage your academic<br>activities in one place.</h2>
+                    <p>Monitor courses, students and registrations through a unified dashboard.</p>
+                    <button class="hero-button" data-go="courses">Explore courses →</button>
+                </div>
+                <div class="hero-art">
+                    <div class="art-circle">CH</div>
+                    <div class="art-small">COURSE<br>MANAGEMENT</div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <span class="stat-icon blue">♙</span>
+                    <span class="stat-name">Total Students</span>
+                    <strong id="totalStudents">—</strong>
+                    <small>Registered students</small>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon purple">▤</span>
+                    <span class="stat-name">Total Courses</span>
+                    <strong id="totalCourses">—</strong>
+                    <small>Available courses</small>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon green">▣</span>
+                    <span class="stat-name">Registrations</span>
+                    <strong id="totalRegistrations">—</strong>
+                    <small>Active enrollments</small>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon orange">◷</span>
+                    <span class="stat-name">Available Seats</span>
+                    <strong id="availableSeats">—</strong>
+                    <small>Remaining capacity</small>
+                </article>
+            </div>
+
+            <div class="content-grid">
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Popular Courses</h3>
+                            <p>Available academic courses</p>
+                        </div>
+                        <button class="text-button" data-go="courses">View all →</button>
+                    </div>
+                    <div id="featuredCourses" class="featured-list">
+                        <p class="empty">Loading courses...</p>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent Registrations</h3>
+                            <p>Latest enrollment activity</p>
+                        </div>
+                        <button class="text-button" data-go="registrations">View all →</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>STUDENT</th><th>COURSE</th></tr>
+                            </thead>
+                            <tbody id="recentTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <!-- COURSES -->
+        <section class="view" id="coursesView" hidden>
+            <div class="section-intro">
+                <div>
+                    <h2>Course Catalog</h2>
+                    <p>Browse courses and check enrollment availability.</p>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="toolbar">
+                    <input id="courseSearch" type="search" placeholder="Search by course code or title...">
+                    <span class="record-count" id="courseCount"></span>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>COURSE</th>
+                                <th>INSTRUCTOR</th>
+                                <th>CREDITS</th>
+                                <th>ENROLLED</th>
+                                <th>AVAILABLE</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="coursesTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- STUDENTS -->
+        <section class="view" id="studentsView" hidden>
+            <div class="section-intro">
+                <div>
+                    <h2>Student Management</h2>
+                    <p>View and add students to the academic system.</p>
+                </div>
+            </div>
+            <section class="panel form-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Add New Student</h3>
+                        <p>Enter the student's information.</p>
+                    </div>
+                </div>
+                <form id="studentForm" class="form-grid">
+                    <label>Student Number
+                        <input name="student_number" required maxlength="30" placeholder="ST2026005">
+                    </label>
+                    <label>Full Name
+                        <input name="name" required maxlength="100" placeholder="Student name">
+                    </label>
+                    <label>Email Address
+                        <input name="email" type="email" required maxlength="150" placeholder="student@example.com">
+                    </label>
+                    <button class="primary-button" type="submit">+ Add Student</button>
+                </form>
+            </section>
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Student Directory</h3>
+                        <p>All registered students</p>
+                    </div>
+                    <span class="record-count" id="studentCount"></span>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>ID</th><th>STUDENT NUMBER</th><th>NAME</th><th>EMAIL</th></tr></thead>
+                        <tbody id="studentsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+
+        <!-- REGISTRATIONS -->
+        <section class="view" id="registrationsView" hidden>
+            <div class="section-intro">
+                <div>
+                    <h2>Course Registration</h2>
+                    <p>Enroll students in available academic courses.</p>
+                </div>
+            </div>
+            <section class="panel form-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>New Registration</h3>
+                        <p>Select a student and a course.</p>
+                    </div>
+                </div>
+                <form id="registrationForm" class="form-grid">
+                    <label>Select Student
+                        <select id="studentSelect" name="student_id" required></select>
+                    </label>
+                    <label>Select Course
+                        <select id="courseSelect" name="course_id" required></select>
+                    </label>
+                    <button class="primary-button" type="submit">Register Student →</button>
+                </form>
+            </section>
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Enrollment Records</h3>
+                        <p>Manage existing course registrations.</p>
+                    </div>
+                    <span class="record-count" id="registrationCount"></span>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>ID</th><th>STUDENT</th><th>COURSE</th><th>DATE</th><th>ACTION</th></tr>
+                        </thead>
+                        <tbody id="registrationTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+
+        <footer class="main-footer">
+            <span>COURSEHUB · ACADEMIC MANAGEMENT SYSTEM</span>
+            <span>Powered by Flask, MySQL & Docker</span>
+        </footer>
+    </main>
+</div>
+</body>
+</html>

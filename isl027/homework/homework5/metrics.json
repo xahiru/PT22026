@@ -1,0 +1,9 @@
+{
+  "dataset_type": "synthetic_demo",
+  "training_samples": 2400,
+  "test_samples": 600,
+  "mae": 4.984,
+  "rmse": 6.307,
+  "r2": 0.812,
+  "note": "Synthetic demonstration data, not real student records."
+}
