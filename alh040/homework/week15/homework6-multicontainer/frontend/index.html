@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Task Management System</h1>
+    <p>Frontend (Nginx) &rarr; Backend (Flask REST API) &rarr; Database (MySQL) &middot; NEHAL_20243120040</p>
+  </header>
+
+  <main>
+    <p id="status" class="status">Checking backend...</p>
+
+    <section class="panel">
+      <h2>New task</h2>
+      <form id="task-form">
+        <input id="title" placeholder="Task title" required>
+        <input id="description" placeholder="Description (optional)">
+        <select id="priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <button type="submit">Add task</button>
+      </form>
+    </section>
+
+    <section class="board">
+      <div class="column" data-status="todo"><h3>To Do</h3><div class="list"></div></div>
+      <div class="column" data-status="in_progress"><h3>In Progress</h3><div class="list"></div></div>
+      <div class="column" data-status="done"><h3>Done</h3><div class="list"></div></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Performance Predictor</title>
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; background: #f4f6f8; margin: 0; color: #2b2b2b; }
+    header { background: #1f3a5f; color: #fff; padding: 20px 40px; }
+    header h1 { margin: 0; }
+    header p { margin: 4px 0 0; color: #cfe3f5; }
+    main { max-width: 900px; margin: 24px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .panel { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    label { display: block; margin-bottom: 12px; font-size: 0.92rem; }
+    input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; margin-top: 4px; }
+    button { background: #2a9d8f; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 1rem; }
+    .score { font-size: 3rem; font-weight: bold; color: #1f3a5f; margin: 10px 0; }
+    .pass { color: #2a9d8f; font-weight: bold; }
+    .fail { color: #e76f51; font-weight: bold; }
+    .error { color: #9b2226; background: #fde2e1; padding: 8px; border-radius: 6px; }
+    .note { font-size: 0.85rem; color: #666; }
+    code { background: #f0f3f6; padding: 2px 4px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Student Performance Predictor</h1>
+  <p>Scikit-learn + Flask in Docker &middot; Homework 5 &middot; NEHAL_20243120040</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>Student information</h2>
+    <form method="post">
+      <label>Study hours per week (0-40)
+        <input type="number" step="0.1" name="study_hours" value="{{ values.study_hours or 10 }}" required></label>
+      <label>Attendance % (0-100)
+        <input type="number" step="0.1" name="attendance" value="{{ values.attendance or 85 }}" required></label>
+      <label>Previous exam score (0-100)
+        <input type="number" step="0.1" name="previous_score" value="{{ values.previous_score or 70 }}" required></label>
+      <label>Sleep hours per night (0-14)
+        <input type="number" step="0.1" name="sleep_hours" value="{{ values.sleep_hours or 7 }}" required></label>
+      <label>Assignments completed (0-10)
+        <input type="number" step="1" name="assignments_done" value="{{ values.assignments_done or 8 }}" required></label>
+      <button type="submit">Predict</button>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>Prediction</h2>
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% elif result %}
+      <p>Predicted final exam score:</p>
+      <p class="score">{{ result.predicted_score }}</p>
+      <p>Grade: <strong>{{ result.grade }}</strong> &middot;
+        {% if result.pass %}<span class="pass">PASS</span>{% else %}<span class="fail">FAIL</span>{% endif %}</p>
+    {% else %}
+      <p>Fill in the form and click <strong>Predict</strong>.</p>
+    {% endif %}
+    <hr>
+    <p class="note">Model: RandomForestRegressor trained on 1,000 synthetic student records.
+      Test MAE = {{ mae }} points, R&sup2; = {{ r2 }}.</p>
+    <p class="note">REST API: <code>POST /api/predict</code> with a JSON body.</p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; background: #f4f6f8; color: #2b2b2b; }
+header { background: #1f3a5f; color: #fff; padding: 20px 40px; }
+header h1 { margin: 0; }
+header p { margin: 4px 0 0; color: #cfe3f5; }
+main { max-width: 1100px; margin: 20px auto; padding: 0 20px; }
+.status { padding: 8px 12px; border-radius: 6px; }
+.status.ok { background: #e8f4f2; color: #1d6f66; }
+.status.err { background: #fde2e1; color: #9b2226; }
+.panel { background: #fff; border-radius: 10px; padding: 16px 20px; margin: 16px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.panel h2 { margin-top: 0; color: #1f3a5f; }
+#task-form { display: flex; gap: 10px; flex-wrap: wrap; }
+#task-form input, #task-form select { padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95rem; }
+#title { flex: 1 1 200px; }
+#description { flex: 2 1 300px; }
+button { background: #2a9d8f; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+button:hover { background: #21867a; }
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.column { background: #e9eef3; border-radius: 10px; padding: 12px; min-height: 200px; }
+.column h3 { margin: 4px 0 12px; color: #1f3a5f; }
+.card { background: #fff; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; border-left: 5px solid #999; }
+.card.high { border-left-color: #e76f51; }
+.card.medium { border-left-color: #f4a261; }
+.card.low { border-left-color: #2a9d8f; }
+.card .desc { margin: 4px 0; font-size: 0.9rem; color: #555; }
+.card small { color: #888; }
+.buttons { display: flex; gap: 6px; margin-top: 8px; }
+.buttons button { padding: 4px 10px; font-size: 0.85rem; }
+.buttons .del { background: #e76f51; margin-left: auto; }

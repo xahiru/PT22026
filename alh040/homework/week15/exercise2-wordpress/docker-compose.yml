@@ -1,0 +1,41 @@
+# Exercise 2 - WordPress + MySQL with Docker Compose
+# Student: NEHAL_20243120040
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: wp-mysql
+    restart: unless-stopped
+    environment:                        # demo credentials for the local containers only
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wpuser
+      MYSQL_PASSWORD: wp_pass_2026
+      MYSQL_ROOT_PASSWORD: root_pass_2026
+    volumes:
+      - db_data:/var/lib/mysql          # database records persist here
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  wordpress:
+    image: wordpress:latest
+    container_name: wp-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:80"                       # http://localhost:8000
+    environment:
+      WORDPRESS_DB_HOST: db:3306        # "db" = MySQL service name
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wpuser
+      WORDPRESS_DB_PASSWORD: wp_pass_2026
+    volumes:
+      - wp_data:/var/www/html           # themes, plugins, uploads persist here
+
+volumes:
+  db_data:
+  wp_data:

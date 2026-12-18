@@ -1,0 +1,39 @@
+# Exercise 3 - Student Management System (PHP/Apache + MySQL)
+# Student: NEHAL_20243120040
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: sms-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: school
+      MYSQL_USER: student_app
+      MYSQL_PASSWORD: sms_pass_2026        # demo value for local use only
+      MYSQL_ROOT_PASSWORD: sms_root_2026   # demo value for local use only
+    volumes:
+      - sms_db_data:/var/lib/mysql         # student records persist here
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-psms_root_2026"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .                               # uses the Dockerfile in this folder
+    image: student-management-php
+    container_name: sms-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db                          # Compose service name of MySQL
+      DB_NAME: school
+      DB_USER: student_app
+      DB_PASSWORD: sms_pass_2026
+    ports:
+      - "8081:80"                          # http://localhost:8081
+
+volumes:
+  sms_db_data:

@@ -1,0 +1,60 @@
+# Homework 6 - Task Management System: 3 containers (frontend, backend, database)
+# Student: NEHAL_20243120040
+
+services:
+  database:
+    image: mysql:8.0
+    container_name: tms-database
+    restart: unless-stopped
+    environment:                                            # demo credentials for local containers only
+      MYSQL_DATABASE: taskdb
+      MYSQL_USER: task_user
+      MYSQL_PASSWORD: task_pass_2026
+      MYSQL_ROOT_PASSWORD: task_root_2026
+    volumes:
+      - tms_db_data:/var/lib/mysql                          # persistent task records
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - backend-net
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    image: tms-backend
+    container_name: tms-backend
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:                                            # application configuration
+      DB_HOST: database                                     # service name on backend-net
+      DB_PORT: 3306
+      DB_NAME: taskdb
+      DB_USER: task_user
+      DB_PASSWORD: task_pass_2026
+    networks:
+      - backend-net
+      - frontend-net
+
+  frontend:
+    build: ./frontend
+    image: tms-frontend
+    container_name: tms-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8082:80"                               # http://localhost:8082
+    networks:
+      - frontend-net
+
+networks:
+  frontend-net:      # frontend <-> backend
+  backend-net:       # backend  <-> database (the database is not reachable from the frontend)
+
+volumes:
+  tms_db_data:

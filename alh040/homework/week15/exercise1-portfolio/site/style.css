@@ -1,0 +1,68 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #2b2b2b;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 40px;
+  background: #1f3a5f;
+  color: #fff;
+  z-index: 10;
+}
+.logo { font-weight: bold; font-size: 1.2rem; }
+.nav-links { display: flex; list-style: none; gap: 24px; }
+.nav-links a { color: #fff; text-decoration: none; }
+.nav-links a:hover, .nav-links a.active { color: #7fd1c7; }
+
+.hero {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(135deg, #1f3a5f, #2a9d8f);
+  color: #fff;
+  padding: 40px;
+}
+.hero h1 { font-size: 2.6rem; margin-bottom: 10px; }
+.subtitle { font-size: 1.2rem; margin-bottom: 24px; }
+
+.btn {
+  display: inline-block;
+  background: #f4a261;
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.btn:hover { background: #e76f51; }
+
+.section { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+.section h2 { color: #1f3a5f; margin-bottom: 18px; border-bottom: 3px solid #2a9d8f; display: inline-block; }
+
+.skills { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.skills li { background: #e8f4f2; color: #1d6f66; padding: 4px 12px; border-radius: 14px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.card { border: 1px solid #ddd; border-radius: 10px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.card h3 { color: #2a9d8f; margin-bottom: 8px; }
+
+#contact-form { display: flex; flex-direction: column; gap: 10px; max-width: 500px; }
+#contact-form input, #contact-form textarea { padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+#form-status { margin-top: 10px; color: #2a9d8f; font-weight: bold; }
+.links { margin-top: 14px; }
+
+footer { text-align: center; padding: 20px; background: #f4f6f8; color: #666; font-size: 0.9rem; }

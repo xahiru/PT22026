@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nehal Al-Hammadi | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <span class="logo">Nehal A.</span>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Home -->
+  <section id="home" class="hero">
+    <h1>Hi, I'm Nehal Al-Hammadi</h1>
+    <p class="subtitle">Software Engineering student &middot; AI &amp; Web Development</p>
+    <a href="#projects" class="btn">View my projects</a>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <h2>About Me</h2>
+    <p>
+      I am a software engineering student at the School of Software, Yunnan University
+      (Student ID 20243120040). I enjoy building small, useful applications with Python
+      and the web, and I am learning how to package and deploy them with Git and Docker.
+    </p>
+    <ul class="skills">
+      <li>Python</li><li>HTML/CSS</li><li>JavaScript</li><li>SQL</li>
+      <li>Git &amp; GitHub</li><li>Docker</li><li>Gradio</li><li>Machine Learning</li>
+    </ul>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section">
+    <h2>Projects</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>GrammarCoach</h3>
+        <p>An AI grammar fixer and learning tool built with a Transformer model and Gradio.</p>
+      </article>
+      <article class="card">
+        <h3>Text Insight</h3>
+        <p>A Gradio app that shows text statistics, reading time and readability, deployed on Hugging Face Spaces.</p>
+      </article>
+      <article class="card">
+        <h3>Dockerized Portfolio</h3>
+        <p>This website, served by Nginx inside a Docker container.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <h2>Contact</h2>
+    <form id="contact-form">
+      <input type="text" id="name" placeholder="Your name" required>
+      <input type="email" id="email" placeholder="Your email" required>
+      <textarea id="message" rows="4" placeholder="Your message" required></textarea>
+      <button type="submit" class="btn">Send</button>
+    </form>
+    <p id="form-status"></p>
+    <p class="links">GitHub: <a href="https://github.com/NEHAL-MM2">github.com/NEHAL-MM2</a></p>
+  </section>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Nehal Al-Hammadi &middot; Professional Training 2 &middot; NEHAL_20243120040</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
