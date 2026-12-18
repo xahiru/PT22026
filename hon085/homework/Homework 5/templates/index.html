@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student score predictor · Studyline</title>
+  <link rel="icon" href="{{ url_for('static', filename='logo.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header>
+    <div class="container bar">
+      <div class="brand">
+        <img src="{{ url_for('static', filename='logo.svg') }}" alt="" width="36" height="36">
+        Studyline
+      </div>
+      <button id="info" class="plain" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3v.2"/></svg>
+        How it works
+      </button>
+    </div>
+  </header>
+  <main class="container">
+    <h1>Student score predictor</h1>
+    <p class="lead">Explore how a study profile changes the estimated final exam score.</p>
+    <div class="panels">
+      <form id="profile" class="card inputs">
+        <div class="topline">
+          <h2>Study profile</h2>
+          <button type="reset" class="plain">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6m-6 0a9 9 0 1 1 3 8"/></svg>
+            Reset
+          </button>
+        </div>
+        {% for key, (name, limit, unit) in fields.items() %}
+        <div class="field">
+          <label for="{{ key }}">{{ name }}</label>
+          <span class="numeric">
+            <input name="{{ key }}" id="{{ key }}" type="number" min="0" max="{{ limit }}" step="0.1" required value="{{ inputs[key] }}">
+            {{ unit }}
+          </span>
+          <input type="range" min="0" max="{{ limit }}" value="{{ inputs[key] }}" step="1" aria-label="{{ name }} slider">
+        </div>
+        {% endfor %}
+        <button class="primary" type="submit">Predict score
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+        </button>
+        <p id="error" role="alert"></p>
+      </form>
+      <section class="card results" aria-labelledby="result-title">
+        <div class="topline">
+          <h2 id="result-title">Final exam estimate</h2>
+          <span class="badge" id="status">Example</span>
+        </div>
+        <div class="score" aria-live="polite">
+          <strong id="score">{{ "%.1f"|format(initial.prediction) }}</strong>
+          <span>/ 100</span>
+        </div>
+        <hr>
+        <h3>Weekly study hours vs. score</h3>
+        <p class="caption">All other inputs stay fixed.</p>
+        <svg id="chart" role="img" aria-label="Estimated scores for 0 to 30 study hours per week" viewBox="0 0 440 175">
+          <defs>
+            <linearGradient id="fade" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#b5ed8f" stop-opacity=".3"/>
+              <stop offset="100%" stop-color="#b5ed8f" stop-opacity=".025"/>
+            </linearGradient>
+          </defs>
+          <g id="axes"></g>
+          <path id="area" fill="url(#fade)"/>
+          <path id="curve" fill="none" stroke="#cbfa99" stroke-width="3.5" stroke-linecap="round"/>
+          <path id="guide" stroke="#cbfa99" stroke-dasharray="4,4"/>
+          <circle id="highlight" r="11" fill="#cbfa99" opacity=".32"/>
+          <circle id="marker" r="6" fill="#cbfa99" stroke="#17372e" stroke-width="2"/>
+        </svg>
+        <p class="key" id="legend"></p>
+        <noscript>Enable JavaScript to change the profile and plot predictions.</noscript>
+      </section>
+    </div>
+    <footer>
+      <span>Trained on {{ model.training_rows }} synthetic examples. For classroom use only.</span>
+      <span>{{ model.algorithm }} · scikit-learn</span>
+    </footer>
+  </main>
+  <dialog id="notes" aria-labelledby="notes-title">
+    <form method="dialog">
+      <h2 id="notes-title">How it works</h2>
+      <p>Set weekly study time, attendance and two grades. Select <b>Predict score</b> to see the estimate. The chart varies study time while holding the other values constant.</p>
+      <p>A linear regression learned a weight for each input from {{ model.training_rows }} fictional examples. Its predictions were off by <b>{{ model.mae }} points on average</b> across {{ model.test_rows }} additional synthetic examples.</p>
+      <p>This exercise illustrates a model fitted to invented data. It cannot assess a real student or show that more study time causes a specific improvement. Inputs are used for the calculation only.</p>
+      <button class="primary">Close</button>
+    </form>
+  </dialog>
+  <script type="application/json" id="initial">{{ initial|tojson }}</script>
+</body>
+</html>

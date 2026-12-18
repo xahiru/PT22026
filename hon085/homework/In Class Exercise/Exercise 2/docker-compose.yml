@@ -1,0 +1,47 @@
+name: hon085-journal
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: journal
+      MYSQL_USER: editor
+      MYSQL_PASSWORD: ${JOURNAL_DB_PASSWORD:-journal-local-demo}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - journal_db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u $$MYSQL_USER $$MYSQL_DATABASE -e 'SELECT 1'"]
+      start_period: 25s
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8082:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: journal
+      WORDPRESS_DB_USER: editor
+      WORDPRESS_DB_PASSWORD: ${JOURNAL_DB_PASSWORD:-journal-local-demo}
+      WORDPRESS_CONFIG_EXTRA: |
+        define('DISABLE_WP_CRON', true);
+        define('WP_ENVIRONMENT_TYPE', 'local');
+    volumes:
+      - journal_files:/var/www/html
+      - ./theme:/var/www/html/wp-content/themes/offcampus:ro
+      - ./setup.php:/opt/setup.php:ro
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1/license.txt') === false ? 1 : 0);"]
+      start_period: 15s
+      interval: 5s
+      timeout: 4s
+      retries: 30
+
+volumes:
+  journal_files:
+  journal_db:

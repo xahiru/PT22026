@@ -1,0 +1,8 @@
+*
+!app.py
+!train.py
+!model.json
+!test_app.py
+!requirements.txt
+!templates/
+!static/

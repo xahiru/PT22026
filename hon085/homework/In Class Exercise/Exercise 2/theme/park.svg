@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 480">
+<title>Green Lake in the afternoon</title>
+<defs>
+  <g id="tree"><path d="M0 0v-150" stroke="#162b43" stroke-width="7"/><ellipse cy="-144" rx="39" ry="95" fill="#255d4e"/><path d="M0-151v97m-21-80 21 25 21-30M-14-94 0-80" stroke="#142f42" fill="none" stroke-width="5"/></g>
+  <g id="bird" fill="#1b3249"><path d="M0 0q13-1 23 7 10-16 26-13-16 4-24 21Q14 4 0 0"/></g>
+  <filter id="grain"><feTurbulence baseFrequency=".55" numOctaves="3"/></filter>
+</defs>
+<path fill="#f6c349" d="M0 0h500v480H0z"/>
+<circle cx="310" cy="135" r="85" fill="#fff1c6"/>
+<path fill="#f37544" d="M0 161Q80 105 261 185T500 120V302H0Z"/>
+<path fill="#f35c32" d="M0 190Q110 226 244 198T500 172V295H0Z"/>
+<path fill="#9cb765" d="M0 163Q82 216 200 216T500 170V375H0Z"/>
+<g fill="#204f4b">
+  <circle cx="403" cy="232" r="40"/><circle cx="432" cy="221" r="39"/><circle cx="480" cy="207" r="55"/>
+</g>
+<path fill="#4f9898" d="M0 265h500v215H0Z"/>
+<path fill="#295a71" d="M0 265h500l-18 10-112 5 60 7-136 12-107-9 34-9-197-3Z"/>
+<path d="M63 260C171 260 154 191 249 191S355 260 470 260" fill="none" stroke="#fff5d4" stroke-width="28"/>
+<path d="M66 247C172 247 155 178 249 178S353 247 470 247M67 225C172 225 155 156 249 156S353 225 470 225M147 208v26m31-49v29m35-53v28m36-36v28m38-20v28m35-6v29m32-5v27m34-16v27" fill="none" stroke="#163249" stroke-width="6"/>
+<path d="M85 305h125m94 31h90m-170-15h108m-56 58h145m-95-25h55m-181-5h43m-115-29h54m232-30h72" stroke="#f5e5ae" stroke-width="5" stroke-linecap="round"/>
+<use href="#tree" transform="translate(42 272) scale(1.25)"/><use href="#tree" transform="translate(100 269) scale(.76)"/><use href="#tree" transform="translate(470 270) scale(1.04)"/>
+<use href="#bird" transform="translate(166 76) scale(.85)"/><use href="#bird" transform="translate(221 97) scale(.56)"/>
+<path d="M0 305Q85 335 107 386T295 480H0M500 321Q409 395 363 416T281 480H500Z" fill="#bdd555"/>
+<path fill="#204a42" d="M0 338q68 0 76 85 51-34 89 38 31-10 79 19H0M500 365q-57 0-72 67-62-10-104 48h176Z"/>
+<path d="M0 0h500v480H0Z" filter="url(#grain)" opacity=".25" style="mix-blend-mode:multiply"/>
+</svg>

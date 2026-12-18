@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 500">
+  <title>Dianchi at sunset</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e4cda3"/><stop offset="1" stop-color="#ffe8bc"/></linearGradient>
+    <linearGradient id="lake" x2=".1" y2="1"><stop stop-color="#eed6a4"/><stop offset=".48" stop-color="#8db4a1"/><stop offset="1" stop-color="#347873"/></linearGradient>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" stitchTiles="stitch"/></filter>
+    <path id="pine" d="M0 0l-3-21-14 2 10-8-7 1 9-8-7 1 7-8-5 1 7-9-4 1 7-16 6 16-3-1 7 10-5-1 8 8-7-1 9 8-7-1 9 8-15-2L2 0Z"/>
+    <g id="roof"><path d="M-46 0Q-23 2 0-15 23 2 46 0L37 6H-37Z"/><path d="M-25 3h4v16h-4zm48 0h4v16h-4zM-10 3h20v16h-20Z"/></g>
+    <g id="bird" fill="#1a473f"><path d="M0 0Q9-1 13 4 16-5 29-6 18-3 14 8 8 3 0 0"/></g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H540V360H0Z"/>
+  <circle cx="336" cy="164" r="72" fill="#e3673d"/>
+  <path fill="#f7e5be" d="M8 133h174l-39-4 83-2-89-7-42 5-62-2ZM286 180h242l-55-3 63-4-97-3-58 5-45-1ZM43 202h315l-103-6-23 1-39-4-89 2Z"/>
+  <g><use href="#bird" x="184" y="99"/><use href="#bird" transform="translate(223 119) scale(.7)"/><use href="#bird" transform="translate(156 124) scale(.5)"/></g>
+  <path fill="#bbab8b" d="M0 246 70 183 106 203 136 197 180 226 216 211 249 229 273 221 297 239 355 210 372 214 404 195 426 202 458 168 479 174 540 119V319H0Z"/>
+  <path fill="#799787" d="M0 151 46 159 69 182 96 190 131 218 152 221 178 243 209 245 242 264 266 260 290 268 335 244 395 232 425 211 464 207 488 186 540 173V330H0Z"/>
+  <path fill="#47776b" d="M0 194 44 211 73 218 90 233 132 245 170 271 196 274 241 292 325 282 378 256 395 260 440 232 482 228 540 204V338H0Z"/>
+  <path fill="#255e53" d="M0 240 64 256 131 290 202 306 235 314 0 324M540 251 490 272 467 271 430 290 397 298 312 312 302 324H540"/>
+  <path fill="url(#lake)" d="M0 316H540V500H0Z"/>
+  <path fill="#f7dda0" d="M293 320h74l-35 4 58 4-39 4 28 5-64 4 52 4-38 4 54 4-74 6 55 4-46 6 54 9-103-6 52-6-40-3 19-5-28-2 36-8-35-4 44-7-17-5 43-3-28-3Z"/>
+  <path fill="none" stroke="#f2ddad" stroke-width="2" d="M39 339h139m-53 7h90m205-13h70m-92 5h34M226 372h40m-61 11h61m-82 13h52m48-10h69m-34 11h20m-70 6h53m-129 24h55m9 14h52"/>
+  <g fill="#153f37">
+    <path d="M0 313q28-28 88-4l31-2 67 16 19 12H0Z"/>
+    <g transform="translate(117 263) scale(.88)"><path d="M-1 0v-50h2V0m-31 13h60v6h-60Z"/><use href="#roof" transform="translate(0 -20) scale(.65 1.2)"/><use href="#roof" transform="scale(.85 1)"/><use href="#roof" y="18"/><path d="M-35 36h70v20h-70Z"/></g>
+    <use href="#pine" transform="translate(46 318) scale(1.7)"/><use href="#pine" transform="translate(19 316) scale(2)"/><use href="#pine" x="68" y="318"/><use href="#pine" transform="translate(166 329) scale(.7)"/>
+    <path d="M540 343q-68 13-85 36l-31 9-67 40-118 53-50 19h351Z"/>
+    <use href="#pine" transform="translate(503 397) scale(2.8)"/><use href="#pine" transform="translate(461 406) scale(1.8)"/><use href="#pine" transform="translate(428 407) scale(1.1)"/>
+    <use href="#pine" transform="translate(392 433) scale(.85)"/><use href="#pine" transform="translate(531 412) scale(3.5)"/>
+    <path d="M249 359h37l-6 5h-24Zm17-2v-34l-14 34Zm2 0h13l-13-24Z"/>
+  </g>
+  <path fill="#0d322e" d="M0 383q21-11 47 20l62 24 56 27 132 46H0Zm540-12-55 43-113 22-33 22-114 42h315Z"/>
+  <g fill="#0d322e"><use href="#pine" transform="translate(20 433) scale(1.9)"/><use href="#pine" transform="translate(58 443) scale(1.3)"/><use href="#pine" x="90" y="451"/></g>
+  <path d="M0 0h540v500H0z" filter="url(#paper)" opacity=".24" style="mix-blend-mode:multiply"/>
+</svg>

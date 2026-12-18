@@ -1,0 +1,15 @@
+{
+  "algorithm": "Linear regression",
+  "source": "Synthetic",
+  "seed": 85,
+  "training_rows": 384,
+  "test_rows": 96,
+  "mae": 3.62,
+  "intercept": 1.9943883386,
+  "coefficients": {
+    "hours": 0.6679857294,
+    "attendance": 0.1575105994,
+    "coursework": 0.2868497733,
+    "previous": 0.3562777688
+  }
+}

@@ -1,0 +1,60 @@
+name: hon085-tasks
+
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${TASKS_PORT:-8086}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [daymark]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 3s
+
+  backend:
+    build: ./backend
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGDATABASE: ${POSTGRES_DB:-daymark}
+      PGUSER: ${POSTGRES_USER:-daymark}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-daymark-local-demo}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [daymark]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 6s
+      timeout: 5s
+      retries: 10
+      start_period: 3s
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-daymark}
+      POSTGRES_USER: ${POSTGRES_USER:-daymark}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-daymark-local-demo}
+    volumes:
+      - task_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-tasks.sql:ro
+    networks: [daymark]
+    healthcheck:
+      test: ["CMD-SHELL", "PGPASSWORD=\"$$POSTGRES_PASSWORD\" psql -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\" -c 'SELECT 1 FROM tasks LIMIT 1' >/dev/null"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+      start_period: 5s
+
+volumes:
+  task_data:
+
+networks:
+  daymark:
+    driver: bridge

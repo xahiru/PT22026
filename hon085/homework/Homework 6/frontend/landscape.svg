@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="180" viewBox="0 0 700 180" fill="none">
+  <defs>
+    <g id="tree"><path d="M-13 0C-14-18-7-66 0-66S14-18 13 0Z" fill="#193f41"/><path d="M0-58V1H13C14-12 5-56 0-58" fill="#286253"/></g>
+    <path id="bird" d="M0 0Q7-3 11 4Q15-3 22-1" stroke="#223e43" stroke-width="2" stroke-linecap="round"/>
+    <path id="cloud" d="M0 0Q0-10 15-10C17-30 49-29 53-11Q70-16 79 0Z" fill="#fffaf0"/>
+  </defs>
+  <circle cx="408" cy="95" r="62" fill="#fa8556"/>
+  <path d="M346 91H470M346 98H470M346 105H470M348 112H468M351 119H465" stroke="#ffac73" stroke-width="3"/>
+  <use href="#cloud" transform="translate(228 62) scale(1.21)"/>
+  <use href="#cloud" transform="translate(486 46) scale(.8)"/>
+  <use href="#cloud" transform="translate(581 69) scale(1.45)"/>
+  <use href="#bird" transform="translate(303 30) rotate(-7) scale(.85)"/>
+  <use href="#bird" transform="translate(333 45) rotate(6) scale(.56)"/>
+  <use href="#bird" transform="translate(507 78) rotate(-8)"/>
+  <path d="M108 180Q228 68 323 95T466 106T700 35V180Z" fill="#d1d9ad"/>
+  <path d="M48 180Q162 116 252 129C372 145 370 116 438 107C501 98 540 114 619 99L700 83V180Z" fill="#90b59b"/>
+  <path d="M535 180C549 118 515 89 422 112C504 99 516 144 456 180Z" fill="#fff1cd"/>
+  <path d="M318 180C432 135 468 143 516 123S656 70 700 73V180Z" fill="#488578"/>
+  <path d="M80 180C244 65 282 84 394 131Q443 166 519 180Z" fill="#699968"/>
+  <path d="M246 180C381 153 471 120 537 133S648 164 700 134V180Z" fill="#2d705d"/>
+  <use href="#tree" transform="translate(605 111) scale(.68)"/>
+  <use href="#tree" transform="translate(623 106) scale(1.17)"/>
+  <use href="#tree" transform="translate(649 101) scale(.87)"/>
+  <path d="M419 180Q585 90 700 92V180Z" fill="#193f41"/>
+  <path d="M0 180C102 161 183 119 275 137Q321 147 429 180Z" fill="#417c65"/>
+  <use href="#tree" transform="translate(199 151) scale(.7)"/>
+  <use href="#tree" transform="translate(220 145) scale(1.04)"/>
+  <path d="M80 180Q200 117 328 180Z" fill="#235649"/>
+  <path d="M521 180Q594 129 722 136M542 188Q603 141 728 149M496 180Q608 110 720 124M581 180Q635 158 700 162" stroke="#346051" stroke-width="2"/>
+  <path d="M171 180Q204 149 235 152M198 180Q225 150 262 158M226 180Q258 155 281 165" stroke="#43765a" stroke-width="2"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 480">
+<title>Kickoff at the centre circle</title>
+<defs><clipPath id="clip"><circle r="122"/></clipPath><filter id="grain"><feTurbulence baseFrequency=".52" numOctaves="3"/></filter></defs>
+<path fill="#26715b" d="M0 0h500v480H0Z"/>
+<path stroke="#94bf5d" stroke-width="85" d="M0 30h500M0 200h500M0 370h500"/>
+<g stroke="#ffecae" stroke-width="7" fill="none"><circle cx="250" cy="240" r="196"/><path d="M250 0v480"/></g>
+<ellipse cx="290" cy="317" rx="124" ry="64" fill="#16344a"/>
+<g transform="translate(250 231) rotate(-22)">
+  <circle r="122" fill="#fff5d4"/>
+  <g fill="#1a2b45" clip-path="url(#clip)">
+    <path id="tile" d="M0-43 43-12 25 37H-25L-43-12Z"/>
+    <use href="#tile" y="-119"/><use href="#tile" transform="rotate(72) translate(0 -119)"/><use href="#tile" transform="rotate(144) translate(0 -119)"/><use href="#tile" transform="rotate(216) translate(0 -119)"/><use href="#tile" transform="rotate(288) translate(0 -119)"/>
+    <g stroke="#1a2b45" stroke-width="6"><path d="M0 0v-112M0 0l108-35M0 0l-108-35M0 0l-66 95M0 0l66 95"/></g>
+  </g>
+</g>
+<path d="M0 0h500v480H0Z" filter="url(#grain)" opacity=".23" style="mix-blend-mode:multiply"/>
+</svg>
