@@ -1,0 +1,50 @@
+services:
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: rony-student-app
+
+    restart: unless-stopped
+
+    ports:
+      - "8082:80"
+
+    environment:
+      DB_HOST: db
+      DB_NAME: student_db
+      DB_USER: student_user
+      DB_PASSWORD: student_demo_password
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+
+  db:
+    image: mysql:8.0
+
+    container_name: rony-student-db
+
+    restart: unless-stopped
+
+    environment:
+      MYSQL_DATABASE: student_db
+      MYSQL_USER: student_user
+      MYSQL_PASSWORD: student_demo_password
+      MYSQL_ROOT_PASSWORD: root_demo_password
+
+    volumes:
+      - student_db_data:/var/lib/mysql
+
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+
+volumes:
+  student_db_data:
