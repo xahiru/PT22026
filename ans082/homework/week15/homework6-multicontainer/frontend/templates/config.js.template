@@ -1,0 +1,2 @@
+// Generated at container start by the official nginx image (envsubst) from the API_BASE_URL environment variable.
+window.APP_CONFIG = { API_BASE_URL: "${API_BASE_URL}" };

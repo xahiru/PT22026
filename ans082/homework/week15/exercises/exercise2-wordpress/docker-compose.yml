@@ -1,0 +1,50 @@
+# Exercise 2 - WordPress + MySQL with Docker Compose
+# Credentials come from the .env file (copy .env.example to .env first).
+name: wp-exercise2
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: ex2-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-wordpress}
+      MYSQL_USER: ${MYSQL_USER:-wpuser}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+    volumes:
+      - db_data:/var/lib/mysql          # database records survive restarts
+    networks:
+      - wp_net
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  wordpress:
+    image: wordpress:6.7-apache
+    container_name: ex2-wordpress
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy      # wait until MySQL accepts connections
+    ports:
+      - "${WP_PORT:-8082}:80"           # host 8082 -> container 80
+    environment:
+      WORDPRESS_DB_HOST: db:3306        # "db" is the MySQL service name
+      WORDPRESS_DB_NAME: ${MYSQL_DATABASE:-wordpress}
+      WORDPRESS_DB_USER: ${MYSQL_USER:-wpuser}
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+    volumes:
+      - wp_data:/var/www/html           # website content (themes, plugins, uploads)
+    networks:
+      - wp_net
+
+volumes:
+  db_data:
+  wp_data:
+
+networks:
+  wp_net:

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Manager - Docker Compose demo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <!-- Written at container start from the API_BASE_URL environment variable. -->
+  <script src="config.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div>
+        <h1>Task Manager</h1>
+        <p class="sub">Frontend (Nginx) &rarr; Backend (FastAPI) &rarr; Database (MySQL), each in its own container.</p>
+      </div>
+      <div class="status" aria-live="polite">
+        <span class="pill" id="st-api"><i></i>API</span>
+        <span class="pill" id="st-db"><i></i>Database</span>
+      </div>
+    </header>
+
+    <div id="banner" class="banner" role="alert" hidden></div>
+
+    <section class="stats" id="stats">
+      <div class="stat"><b id="n-total">-</b><span>Total</span></div>
+      <div class="stat"><b id="n-open">-</b><span>Open</span></div>
+      <div class="stat"><b id="n-done">-</b><span>Done</span></div>
+      <div class="stat warn"><b id="n-overdue">-</b><span>Overdue</span></div>
+    </section>
+
+    <section class="card">
+      <h2>New task</h2>
+      <form id="addForm" class="grid" novalidate>
+        <label class="full">Title
+          <input id="title" name="title" maxlength="120" placeholder="What needs to be done?" required>
+        </label>
+        <label class="full">Description <small>(optional)</small>
+          <textarea id="description" name="description" rows="2" maxlength="1000"></textarea>
+        </label>
+        <label>Priority
+          <select id="priority" name="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+        <label>Due date <small>(optional)</small>
+          <input id="due_date" name="due_date" type="date">
+        </label>
+        <div class="full actions">
+          <button type="submit" class="btn primary">Add task</button>
+          <span id="formMsg" class="msg" role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <div class="tabs" role="tablist" aria-label="Filter">
+          <button class="tab active" data-status="all"  role="tab">All</button>
+          <button class="tab"        data-status="open" role="tab">Open</button>
+          <button class="tab"        data-status="done" role="tab">Done</button>
+        </div>
+        <input id="search" type="search" placeholder="Search tasks..." aria-label="Search tasks" maxlength="100">
+      </div>
+      <ul id="list" class="list"></ul>
+      <p id="empty" class="empty" hidden>No tasks to show.</p>
+    </section>
+
+    <footer class="foot">
+      API: <code id="apiUrl"></code> &middot; <a id="docsLink" target="_blank" rel="noopener">/docs</a>
+    </footer>
+  </main>
+
+  <dialog id="editDialog">
+    <form id="editForm" method="dialog" class="grid" novalidate>
+      <h2 class="full">Edit task</h2>
+      <input type="hidden" id="e-id">
+      <label class="full">Title
+        <input id="e-title" maxlength="120" required>
+      </label>
+      <label class="full">Description
+        <textarea id="e-description" rows="3" maxlength="1000"></textarea>
+      </label>
+      <label>Priority
+        <select id="e-priority">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </label>
+      <label>Due date
+        <input id="e-due" type="date">
+      </label>
+      <div class="full actions">
+        <button type="submit" class="btn primary">Save</button>
+        <button type="button" class="btn" id="e-cancel">Cancel</button>
+        <span id="e-msg" class="msg"></span>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript>This page needs JavaScript.</noscript>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ansari Mohammad Esa | Portfolio</title>
+  <meta name="description" content="Personal portfolio of Ansari Mohammad Esa, AI student at Yunnan University.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home">Ansari<span>.</span></a>
+    <button id="menu-btn" class="menu-btn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <nav id="nav" class="nav">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <p class="eyebrow">Hello, I am</p>
+      <h1>Ansari Mohammad Esa</h1>
+      <p class="tagline">Artificial Intelligence student building small, useful machine learning apps.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#projects">See my projects</a>
+        <a class="btn btn-outline" href="#contact">Contact me</a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <h2>About</h2>
+      <div class="about-grid">
+        <p>
+          I am an international student majoring in Artificial Intelligence at
+          Yunnan University (YNU), China. I enjoy turning machine learning ideas
+          into working applications and reading AI research papers to keep up with the field.
+        </p>
+        <ul class="facts">
+          <li><strong>University:</strong> Yunnan University, China</li>
+          <li><strong>Major:</strong> Artificial Intelligence</li>
+          <li><strong>Interests:</strong> Machine learning, computer vision, web apps</li>
+          <li><strong>Tools:</strong> Python, Rust, Docker, Git, Gradio</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>ImageNet Classifier Studio</h3>
+          <p>A Gradio web app on Hugging Face Spaces that classifies images with ResNet-50 or ConvNeXt-Tiny and compares the two models.</p>
+          <p class="tags">Python &middot; Gradio &middot; Transformers</p>
+          <a href="https://huggingface.co/spaces/ansari-ai-dev/imagenet-classifier-studio" target="_blank" rel="noopener">Open the Space &rarr;</a>
+        </article>
+        <article class="card">
+          <h3>SmartStudy</h3>
+          <p>A team project for the Professional Training course: a study assistant built from several Docker containers (web, API, database, ML service).</p>
+          <p class="tags">Docker Compose &middot; FastAPI &middot; MySQL &middot; scikit-learn</p>
+        </article>
+        <article class="card">
+          <h3>Course assignments</h3>
+          <p>Homework and exercises for Professional Training, submitted through GitHub pull requests.</p>
+          <p class="tags">Git &middot; GitHub &middot; Docker</p>
+          <a href="https://github.com/ansari-ai-dev" target="_blank" rel="noopener">My GitHub &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <div>
+          <p>Want to talk about AI, projects or collaboration? Send a message or find me online.</p>
+          <ul class="links">
+            <li><a href="https://github.com/ansari-ai-dev" target="_blank" rel="noopener">GitHub: ansari-ai-dev</a></li>
+            <li><a href="https://huggingface.co/ansari-ai-dev" target="_blank" rel="noopener">Hugging Face: ansari-ai-dev</a></li>
+          </ul>
+        </div>
+        <form id="contact-form" novalidate>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+          <button class="btn" type="submit">Send message</button>
+          <p id="form-status" class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Ansari Mohammad Esa &middot; Served by Nginx in Docker &middot; Version 1.1</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+# Exercise 3 - Student Management System: PHP/Apache + MySQL
+# Credentials come from the .env file (copy .env.example to .env first).
+name: sms-exercise3
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: ex3-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-students_db}
+      MYSQL_USER: ${DB_USER:-student_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+    volumes:
+      - db_data:/var/lib/mysql                                   # records survive restarts
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro    # creates the table on first start
+    networks:
+      - sms_net
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  app:
+    build: ./app                         # uses app/Dockerfile
+    image: student-app:1.0
+    container_name: ex3-php
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-8083}:80"           # host 8083 -> container 80
+    environment:
+      DB_HOST: db                        # the MySQL service name
+      DB_NAME: ${DB_NAME:-students_db}
+      DB_USER: ${DB_USER:-student_user}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    networks:
+      - sms_net
+
+volumes:
+  db_data:
+
+networks:
+  sms_net:

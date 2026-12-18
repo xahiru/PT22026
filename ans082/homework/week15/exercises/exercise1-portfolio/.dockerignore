@@ -1,0 +1,5 @@
+screenshots/
+README.md
+Dockerfile
+.dockerignore
+*.md

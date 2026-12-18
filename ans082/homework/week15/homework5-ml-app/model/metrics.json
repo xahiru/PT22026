@@ -1,0 +1,28 @@
+{
+  "dataset": "sms.tsv",
+  "demo_data_only": false,
+  "messages": 5160,
+  "spam": 642,
+  "ham": 4518,
+  "train_size": 4128,
+  "test_size": 1032,
+  "model": "logistic_regression",
+  "cv_f1_spam": {
+    "naive_bayes": 0.9334,
+    "logistic_regression": 0.9342
+  },
+  "test": {
+    "accuracy": 0.9835,
+    "precision_spam": 0.9302,
+    "recall_spam": 0.9375,
+    "f1_spam": 0.9339,
+    "confusion_matrix": {
+      "true_ham_pred_ham": 895,
+      "true_ham_pred_spam": 9,
+      "true_spam_pred_ham": 8,
+      "true_spam_pred_spam": 120
+    }
+  },
+  "sklearn_version": "1.9.1",
+  "trained_at_utc": "2026-12-17 02:47:48"
+}

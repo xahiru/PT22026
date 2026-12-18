@@ -1,0 +1,74 @@
+# Homework 6 - Task Management app: frontend (Nginx) + backend (FastAPI) + database (MySQL)
+#
+#   browser --8085--> [frontend] ...JS fetch...--8086--> [backend] --3306 (internal only)--> [db]
+#
+# Start:  docker compose up -d --build
+# Stop:   docker compose down          (data is kept in the "db_data" volume)
+# Wipe:   docker compose down -v       (also deletes the database volume!)
+name: taskmgr-hw6
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: hw6-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?Set MYSQL_DATABASE in .env}
+      MYSQL_USER: ${MYSQL_USER:?Set MYSQL_USER in .env}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+    volumes:
+      - db_data:/var/lib/mysql                                  # persistent data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro   # schema + sample rows (first start only)
+    networks:
+      - hw6_net
+    # No "ports:" on purpose: MySQL is reachable only by the backend, inside hw6_net.
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  backend:
+    build: ./backend
+    image: task-backend:1.0
+    container_name: hw6-backend
+    restart: unless-stopped
+    environment:
+      DB_HOST: db                       # service name = DNS name inside the network
+      DB_PORT: "3306"
+      DB_NAME: ${MYSQL_DATABASE}
+      DB_USER: ${MYSQL_USER}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8085,http://127.0.0.1:8085}
+    ports:
+      - "${BACKEND_PORT:-8086}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - hw6_net
+
+  frontend:
+    build: ./frontend
+    image: task-frontend:1.0
+    container_name: hw6-frontend
+    restart: unless-stopped
+    environment:
+      # The browser (not the container) calls the API, so this is the HOST address of the backend.
+      API_BASE_URL: ${API_BASE_URL:-http://localhost:8086}
+    ports:
+      - "${FRONTEND_PORT:-8085}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - hw6_net
+
+networks:
+  hw6_net:
+    driver: bridge
+
+volumes:
+  db_data:
