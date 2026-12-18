@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:smartlib;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+smartlib:
+  security:
+    jwt-secret: dGVzdC1vbmx5LWp3dC1zZWNyZXQtZm9yLXNtYXJ0bGliLXVuaXQtdGVzdHM=
+  admin:
+    email: ""
+    password: ""
+
+ml:
+  service:
+    url: http://ml-service.invalid:8000

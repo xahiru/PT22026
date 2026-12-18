@@ -1,0 +1,11 @@
+target/
+.env
+.env.*
+!.env.example
+*.log
+*.db
+*.mv.db
+.idea/
+*.iml
+.vscode/
+!.mvn/wrapper/maven-wrapper.properties

@@ -1,0 +1,55 @@
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-stacktrace: never
+    include-message: never
+
+spring:
+  application:
+    name: smartlib-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/library_db}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:password}
+  data:
+    web:
+      pageable:
+        max-page-size: 100
+  jpa:
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+smartlib:
+  security:
+    # Base64-encoded secret of at least 256 bits. Override JWT_SECRET in every real deployment.
+    jwt-secret: ${JWT_SECRET:c21hcnRsaWItbG9jYWwtZGV2ZWxvcG1lbnQtc2VjcmV0LWNoYW5nZS1tZQ==}
+    jwt-expiration: ${JWT_EXPIRATION:PT24H}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+  loans:
+    duration: ${LOAN_DURATION:P14D}
+  admin:
+    # Bootstrap administrator, created on startup only when both values are set.
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+    name: ${ADMIN_NAME:Administrator}
+
+ml:
+  service:
+    url: ${ML_SERVICE_URL:http://localhost:8000}
+    connect-timeout: ${ML_CONNECT_TIMEOUT:PT1S}
+    read-timeout: ${ML_READ_TIMEOUT:PT3S}
