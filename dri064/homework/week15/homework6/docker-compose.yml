@@ -1,0 +1,52 @@
+name: week15-tasks
+
+services:
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${APP_PORT:-8084}:80"
+    networks:
+      - task_network
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      DB_HOST: database   # the Compose service name of the MySQL container
+      DB_NAME: ${DB_NAME:-task_db}
+      DB_USER: ${DB_USER:-task_user}
+      DB_PASSWORD: ${DB_PASSWORD:-task_local_pass}
+    networks:
+      - task_network
+
+  database:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-task_db}
+      MYSQL_USER: ${DB_USER:-task_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-task_local_pass}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_local_pass}
+    volumes:
+      - task_data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks:
+      - task_network
+
+networks:
+  task_network:
+    driver: bridge
+
+volumes:
+  task_data:
