@@ -1,0 +1,3 @@
+[submodule "mou060/smartLib"]
+	path = mou060/smartLib
+	url = https://github.com/MouridIbrahim/smartLib.git
