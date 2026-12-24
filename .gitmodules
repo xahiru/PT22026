@@ -1,3 +1,3 @@
-[submodule "sia091/Movie_Recommender"]
-	path = sia091/Movie_Recommender
+[submodule "sia091/final-project/Movie_Recommender"]
+	path = sia091/final-project/Movie_Recommender
 	url = https://github.com/shakil57-max/Movie_Recommender.git
