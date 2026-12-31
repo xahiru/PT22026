@@ -1,0 +1,83 @@
+:root {
+  --bg: #ffffff;
+  --panel: #f1f5f4;
+  --text: #1c2b2a;
+  --muted: #526462;
+  --accent: #0f6b62;
+  --on-accent: #ffffff;
+}
+
+/* script.js adds the "dark" class when the button is clicked */
+.dark {
+  --bg: #14201f;
+  --panel: #1e2e2c;
+  --text: #e8efee;
+  --muted: #a5b6b4;
+  --accent: #6fd0c4;
+  --on-accent: #14201f;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.9rem max(1.25rem, calc((100% - 60rem) / 2));
+  background: var(--bg);
+  border-bottom: 1px solid var(--panel);
+}
+
+.brand { margin-right: auto; font-weight: 700; color: var(--text); text-decoration: none; }
+nav { display: flex; gap: 1.1rem; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--accent); }
+a { color: var(--accent); }
+
+#theme-toggle {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+main { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+section { padding: 3.5rem 0; }
+#home { padding: 6rem 0 4rem; }
+h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.15; }
+h2 { margin: 0 0 1rem; font-size: 1.7rem; }
+.lead { font-size: 1.25rem; color: var(--muted); }
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.3rem;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+}
+
+.skills { display: flex; flex-wrap: wrap; gap: 0.6rem; padding: 0; list-style: none; }
+.skills li { padding: 0.3rem 0.8rem; border-radius: 6px; background: var(--panel); }
+
+#project-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.card { padding: 1.25rem; border-radius: 8px; background: var(--panel); }
+.card h3 { margin: 0 0 0.4rem; }
+.card p { margin: 0 0 0.8rem; color: var(--muted); }
+
+footer { padding: 2rem 1.25rem; text-align: center; color: var(--muted); }

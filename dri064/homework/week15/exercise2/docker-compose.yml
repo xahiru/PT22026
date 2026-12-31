@@ -1,0 +1,57 @@
+name: week15-wordpress
+
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-wordpress}
+      MYSQL_USER: ${DB_USER:-wp_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-wp_local_pass}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_local_pass}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      # 127.0.0.1 forces TCP, so this only passes once MySQL is really ready
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  wordpress:
+    image: wordpress:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${WP_PORT:-8081}:80"
+    environment: &wp_env
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: ${DB_NAME:-wordpress}
+      WORDPRESS_DB_USER: ${DB_USER:-wp_user}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:-wp_local_pass}
+    volumes:
+      - wp_data:/var/www/html
+
+  # Helper that installs WordPress and creates the pages. It only runs with:
+  #   docker compose run --rm setup
+  setup:
+    image: wordpress:cli
+    profiles: ["tools"]
+    user: "33:33"   # same user id as the files in the wordpress container
+    depends_on:
+      - wordpress
+    environment:
+      <<: *wp_env
+      WP_URL: http://localhost:${WP_PORT:-8081}
+      WP_ADMIN_USER: ${WP_ADMIN_USER:-wardiya}
+      WP_ADMIN_PASSWORD: ${WP_ADMIN_PASSWORD:-local-demo-only}
+    volumes:
+      - wp_data:/var/www/html
+      - ./setup.sh:/setup.sh:ro
+    entrypoint: ["sh", "/setup.sh"]
+
+volumes:
+  db_data:
+  wp_data:
